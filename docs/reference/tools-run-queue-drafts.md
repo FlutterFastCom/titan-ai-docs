@@ -47,7 +47,7 @@ audience: both
 - refusals: 400: run_queue_draft_invalid_request · 401: auth_missing_token, auth_malformed_token, auth_invalid_token, auth_expired_token, auth_not_configured · 403: access_not_granted · 404: run_queue_draft_operation_not_found, run_queue_not_found · 503: auth_profile_unavailable, run_queue_unavailable
 
 ## clone_queue_as_draft
-- does: Clone an owned queue as a new draft keyed by a fresh canonical UUID in `operation_id`; the body is exactly `{sourceQueueId}`. Active, paused or completed sources are accepted; draft/ready and stopped sources are refused by different lifecycle codes. Retain the operation_id: after an uncertain response read get_queue_draft_clone_receipt with the same operation_id or retry the identical PUT; a changed request needs a fresh operation_id.
+- does: Clone an owned queue as a new draft keyed by a fresh canonical UUID in `operation_id`; the body is exactly `{sourceQueueId}`. Active, paused, waiting or completed sources are accepted; draft/ready and stopped ones are refused by different codes. Retain the operation_id: after an uncertain response read get_queue_draft_clone_receipt with the same operation_id or retry the identical PUT; a changed request needs a fresh operation_id.
 - input: path { operation_id: string } · body CloneQueueAsDraftRequest { sourceQueueId: string }
 - returns: DraftOperationResponse
 - flags: changes data · destructive: confirm with the user first
