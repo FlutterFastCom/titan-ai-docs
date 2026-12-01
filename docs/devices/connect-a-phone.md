@@ -46,8 +46,9 @@ shows no download, the user takes the installer from whoever gave them Titan.
 ## 3. Plug in the phone and add it (user, any OS)
 1. "Connect the iPhone directly with a USB data cable (not a hub, not a charge-only cable). Unlock it."
 2. "In Titan, open **Devices**, click **Add phone**, click your iPhone under **Available on this computer**, then
-   **Connect and request setup**." First say that this sends the phone to a Titan manager for review and cannot be
-   undone, and get a yes. If the phone is already in the Devices list, skip this. A plugged-in phone is never added by
+   **Connect and request setup**." First say that this sends the phone to a Titan manager for review and that the
+   request cannot be taken back in the app (removing the phone does not stop it), and get a yes. If the phone is
+   already in the Devices list, skip this. A plugged-in phone is never added by
    itself. Adding a phone does not start a run. "Update PC Agent first" → `devices/agent-update`. "Phone limit reached"
    → the user changes the plan in **Settings → Billing** or removes a phone.
 3. "If it asks **Trust This Computer**, tap **Trust** and enter the passcode." In Titan, click **Retry** after that if

@@ -14,12 +14,13 @@ Say "the automation link on the phone".
 2. **User:** "Keep the phone plugged in, unlocked and awake, and leave the PC Agent running while it sets up the
    automation link." Titan installs and starts it by itself; after a failure it tries again by itself, usually within
    seconds, at most ten minutes later.
-3. No build assigned (**WDA app** on the phone's page says **Not assigned**, or the web app says "WDA needs a build" /
-   "Ask an administrator to assign a WDA build"). The user starts the setup: "Open the phone in **Devices**, tab
-   **Phone status**, card **WDA app**, and press **Request setup**." First say that this sends the phone to a Titan
-   manager for review and cannot be undone, and get a yes. No such button but setup steps on the card: the setup was
-   already requested. Manager approval usually takes up to 24 hours and the registration with Apple about a day, sometimes
-   longer. Waiting there is not a fault and nothing needs repair. Once Titan installs the app on the phone, the user
+3. No build assigned (**WDA app** on the phone's page says **Not assigned**, or the web app says
+   "This phone isn’t set up yet." / "Request setup, or contact support if you already did."). The user starts the
+   setup: "Open the phone in **Devices**, tab **Phone status**, card **WDA app**, and press **Request setup**." First
+   say that this sends the phone to a Titan manager for review and that the request cannot be taken back in the app
+   (removing the phone does not stop it), and get a yes. No such button but setup steps on the card: the setup was
+   already requested. Manager approval usually takes up to 24 hours and the registration with Apple usually 12–72
+   hours. Waiting there is not a fault and nothing needs repair. Once Titan installs the app on the phone, the user
    keeps the phone plugged in and the PC Agent open, and does what the card asks (Trust, Developer Mode). **Declined** or
    **Setup failed** → the user contacts Titan support. "Phone limit reached" → the user changes the plan or removes a phone.
 4. `wrong_version` after an install means Titan installed it but could not confirm the app afterwards — not proof of a

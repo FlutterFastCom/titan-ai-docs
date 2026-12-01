@@ -11,12 +11,10 @@ These refuse your own call before anything happens. Never show a code: say the p
 
 | code | meaning | can you fix it | ask the user | only Titan |
 |---|---|---|---|---|
-| `auth_invalid_token` | the connection key is not recognised (wrong, revoked or deleted) | no | "My connection key to your Titan account no longer works. Please create a new one in **Settings → MCP API keys** and update my connection." | — |
-| `auth_malformed_token` | the key could not be read as a key | no | same as above | — |
-| `auth_missing_token` | no key was sent with the call | no | "I'm not connected to your Titan account. Please add your key in my connection settings." | — |
+| `auth_expired_token`, `auth_invalid_token`, `auth_malformed_token`, `auth_missing_token` | a browser sign-in is missing, wrong or expired; your key is never refused with these — a wrong, revoked or missing key is `api_key_invalid` (`explain/errors`) | no | "My connection to your Titan account is not set up correctly. Please check the key in my connection settings." | — |
 | `auth_not_configured` | Titan could not check the key because its sign-in check was unavailable | transient: wait, retry once | — | if it persists |
 | `auth_profile_missing` | the key is valid but the account behind it has no Titan profile | no | "Your Titan account isn't fully set up. Please ask your Titan administrator to check it." | an administrator or Titan fixes the profile |
 | `auth_profile_unavailable` | Titan could not load the account profile just now | transient | — | if it persists |
 | `api_key_unavailable` | Titan could not check or manage keys just now | transient | — | if it persists |
 
-Other sign-in codes (`access_not_granted`, `auth_expired_token`, `api_key_invalid`): `explain/errors`.
+Other sign-in codes (`access_not_granted`, `api_key_invalid`): `explain/errors`.

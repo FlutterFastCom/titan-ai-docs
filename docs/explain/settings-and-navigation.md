@@ -37,7 +37,7 @@ user there.
 | Billing | balance, current plan and its renewal, payments |
 | Invites | invite links for new people (each works once and expires after 7 days; an administrator sets how many) |
 | Sessions | the user's signed-in sessions |
-| MCP API keys | create or revoke the keys that connect an AI assistant like you (see below) |
+| MCP API keys | create, recreate or revoke the keys that connect an AI assistant like you (see below) |
 | Language | interface language: **English** or **Russian**. "Not set" means English. |
 | Encoder | video encoder used when preparing videos: Auto, NVENC, VideoToolbox, Intel QSV, libx264 (CPU). Recommend **Auto** unless the user has a reason. |
 | Encoder → Uniquization level | how strongly videos are made unique before posting: Metadata only, Standard, TikTok Max, TikTok Max + Overlay |
@@ -81,12 +81,25 @@ in the language the user writes in. Russian names of every menu and button: `ref
 Say:
 1. "Open **Settings → MCP API keys** and click **Create key**."
 2. "Give it a name you will recognise, then click **Create**."
-3. "Copy the secret right away — it is shown only once."
+3. "In the **Connect your AI** window press **Copy prompt** and send it to your own AI. To set it up yourself, open
+   **Set it up by hand** and copy the key and the address. The key is shown only once."
 
 Facts to mention only when relevant: at most 5 keys per account; a key reaches only the actions published for keys (the
 MCP tools) — some account pages, such as the Settings page itself, answer a key with `api_key_route_forbidden` — but
 what it can read includes saved Wi-Fi passwords, so keep it private; **Revoke** deletes a key at once and anything using it stops working.
 Never ask the user to paste the key into the chat — it belongs in their AI tool's connection settings.
+
+## A lost API key
+A key is shown only once and nobody can show it again, Titan support included. The user replaces it. Say:
+1. "Open **Settings → MCP API keys** and press **Recreate** in the row of your key, then **Recreate** in the window that
+   asks."
+2. "The new key appears in the **Connect your AI** window, only once: press **Copy prompt** and send it to your own AI,
+   or open **Set it up by hand**."
+
+Tell the user first that the old key stops working at once, so every AI tool that uses it needs the new one — you too,
+if it is the key you are connected with. The name stays the same, and it works with 5 keys already. If the app says
+"Couldn’t recreate the key. Try again.", the old key may already have stopped: press **Recreate** again; only the newest
+key works. Use **Revoke** only when the key is no longer needed at all.
 
 ## Which version is running
 Say: "Open **Settings → System**." It shows the app version and the service version. When the user reports something

@@ -3,7 +3,7 @@ id: explain/errors
 audience: both
 intents: [error, failed, refused, not allowed, what does this error mean, why can't I]
 tools: [wait_seconds]
-error_codes: [access_not_granted, api_key_invalid, api_key_route_forbidden, auth_expired_token, mcp_rate_limited, strategy_authoring_disabled, run_inputs_missing, invalid_resource_binding, resource_row_not_found, resource_in_use, device_not_ready, phone_limit_exceeded, device_trust_pending, usb_detached, screen_asleep, tunnel_failed, wda_not_ready, snapshot_stale, agent_disconnected, strategy_access_revoked, strategy_unavailable, strategy_not_found, bulk_conflict, resource_timeout, run_queue_draft_incomplete, run_queue_limit_exceeded, run_queue_worker_cap_exceeded, run_queue_worker_device_unavailable, user_proxy_dead, publish_post_invalid, payload_too_large, retry_budget_exhausted, phone_return_timeout]
+error_codes: [access_not_granted, api_key_invalid, api_key_route_forbidden, mcp_rate_limited, strategy_authoring_disabled, run_inputs_missing, invalid_resource_binding, resource_row_not_found, resource_in_use, device_not_ready, phone_limit_exceeded, device_trust_pending, usb_detached, screen_asleep, tunnel_failed, wda_not_ready, snapshot_stale, agent_disconnected, strategy_access_revoked, strategy_unavailable, strategy_not_found, bulk_conflict, resource_timeout, run_queue_draft_incomplete, run_queue_limit_exceeded, run_queue_worker_cap_exceeded, run_queue_worker_device_unavailable, user_proxy_dead, publish_post_invalid, payload_too_large, retry_budget_exhausted, phone_return_timeout]
 ---
 # Errors in plain words
 
@@ -14,7 +14,7 @@ the code to the user; say the plain meaning and do the fix.
 | code | say | do |
 |---|---|---|
 | `access_not_granted` | "Your Titan access isn't active (or has expired)." | "Open Titan in your browser. It shows what you can do: choose a plan, request a plan, take the free-trial quiz, or message a manager." You cannot turn access on. While access is active, **Settings → User** shows its end as **Access until** |
-| `api_key_invalid`, `auth_expired_token`, `auth_invalid_token`, `auth_malformed_token` | "My connection key to your Titan account no longer works." | ask them to create a new key in **Settings → MCP API keys** and update your connection |
+| `api_key_invalid` (key wrong, revoked, replaced by **Recreate**, or not sent) | "My connection key to your Titan account no longer works." | ask them to open **Settings → MCP API keys**, press **Recreate** for the key this connection uses (or **Create key** when it is not in the list) and update your connection. A new key refused too: Titan support |
 | `auth_profile_unavailable`, `auth_not_configured`, `api_key_unavailable` | — (temporary: the key is fine) | wait and retry once; do NOT ask for a new key — a new key hits the same outage. Tell the user only if it persists |
 | other `auth_*` | — | see `explain/codes-auth` for the exact meaning before asking the user anything |
 | `api_key_route_forbidden` | — | this action isn't available through a key (often admin-only); don't retry |
@@ -29,7 +29,7 @@ the code to the user; say the plain meaning and do the fix.
 | `resource_row_not_found`, `resource_row_revision_conflict`, `resource_schema_version_mismatch` | "That <account> changed or was removed." | read it again and re-select |
 | `resource_in_use` | "That account is busy in another run." | wait, or use another account |
 | `device_not_ready`, `snapshot_stale`, `agent_disconnected` | "Your phone isn't ready right now." | `devices/index` |
-| `phone_limit_exceeded` | "You have more phones than your plan allows, so Titan stopped work on all of them." | "Remove phones in **Devices** until you are within your plan, or change the plan in **Settings → Billing**." Then start again. A phone Titan will not let them remove: Titan support |
+| `phone_limit_exceeded` | "You have more phones than your plan allows, so Titan stopped work on all of them." | "Remove phones in **Devices** until you are within your plan, or change the plan in **Settings → Billing**." Then start again. If Titan says a phone is in a running queue, stop that batch in **Queues** first |
 | `device_trust_pending`, `usb_detached`, `screen_asleep` | "Unlock the phone / plug it in / tap Trust." | then check again |
 | `tunnel_failed`, `wda_not_ready` | "The phone connection isn't ready." | `devices/tunnel-down`, `devices/automation-bridge` |
 | `strategy_access_revoked`, `strategy_unavailable`, `strategy_not_found` | "That strategy isn't available to you anymore." | ask the person who shared it, or pick another |

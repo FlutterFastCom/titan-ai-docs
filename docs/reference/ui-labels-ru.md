@@ -45,8 +45,10 @@ exactly as written. A label not listed here: describe where it is instead of tra
 | Confirm email | Подтвердить email |
 | Confirm password | Подтвердите пароль |
 | Connect and request setup | Подключить и запросить настройку |
+| Connect your AI | Подключите ИИ |
 | Continue with Google | Продолжить с Google |
 | Copy | Копировать |
+| Copy prompt | Скопировать промпт |
 | Copy prompt for AI | Скопировать запрос для ИИ |
 | Create | Создать |
 | Create key | Создать ключ |
@@ -92,6 +94,7 @@ exactly as written. A label not listed here: describe where it is instead of tra
 | Preparing PC Agent. | Подготовка ПК Агента. |
 | Proxies | Прокси |
 | Queues | Очереди |
+| Recreate | Пересоздать |
 | Register | Зарегистрироваться / Регистрация |
 | Rename | Переименовать |
 | Repair | Исправить |
@@ -108,6 +111,7 @@ exactly as written. A label not listed here: describe where it is instead of tra
 | Send reset link | Отправить ссылку для сброса |
 | Send verification email | Отправить письмо для подтверждения |
 | Sessions | Сессии |
+| Set it up by hand | Настроить вручную |
 | Settings | Настройки |
 | Setup | Настройка |
 | Setup failed | Сбой настройки |
