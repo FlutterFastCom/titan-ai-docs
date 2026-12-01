@@ -18,7 +18,7 @@ tools: [list_adapters, list_adapter_options, list_user_presets, list_user_proxie
 
 ## Tool slips inside a run (what Titan's run AI got back)
 You see these in `list_user_run_steps` and `read_run_transcript`. If the user owns the strategy, the cure is the step's
-instructions (`build/7-improve-it.md`); for a shared strategy say "This needs a fix by the person who made the strategy."
+instructions (`build/7-improve-it`); for a shared strategy say "This needs a fix by the person who made the strategy."
 | code | meaning | can you fix it | only Titan |
 |---|---|---|---|
 | `tool_not_enabled` | the step did not allow the tool its AI tried to use | own strategy: allow that tool in the step | — |
@@ -31,16 +31,16 @@ instructions (`build/7-improve-it.md`); for a shared strategy say "This needs a 
 ## Phone flag
 | code | meaning | can you fix it | ask the user |
 |---|---|---|---|
-| `presence_uncertain` | the PC Agent cannot currently confirm the phone is plugged in | `device_detail` (`devices/index.md`) | "Please check the phone's cable and that the PC Agent is running." |
+| `presence_uncertain` | the PC Agent cannot currently confirm the phone is plugged in | `device_detail` (`devices/index`) | "Please check the phone's cable and that the PC Agent is running." |
 
 ## Titan-side failure (any call or tool)
 | code | meaning |
 |---|---|
-| `internal_error` | something failed on Titan's side; it can come back as a tool reply inside a run or as a plain error on any call. It is not the user's doing: say "this is a problem on Titan's side, not yours", read the current state again before anything else, retry only a read, never repeat a write that may already have applied, and offer `devices/collect-logs.md` |
+| `internal_error` | something failed on Titan's side; it can come back as a tool reply inside a run or as a plain error on any call. It is not the user's doing: say "this is a problem on Titan's side, not yours", read the current state again before anything else, retry only a read, never repeat a write that may already have applied, and offer `devices/collect-logs` |
 
 ## Run-record faults (on a failed run, as its refusal code)
 Titan's own bookkeeping of a run failed; none of these is the user's doing and none can be fixed with your tools. Say
-plainly "this is a problem on Titan's side, not yours", do not retry around it, and offer `devices/collect-logs.md`.
+plainly "this is a problem on Titan's side, not yours", do not retry around it, and offer `devices/collect-logs`.
 | code | meaning |
 |---|---|
 | `invalid_attempt_evidence` | a step's record failed Titan's own consistency check |

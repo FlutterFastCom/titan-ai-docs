@@ -15,7 +15,7 @@ needs one remembered choice.
 Takes the phone's UDID (`deviceId` from `list_devices`, never the numeric `rowId`). It asks the phone for a FRESH full
 list: name, version and the exact app identifier for every app, system apps included, sorted by identifier. `observedAt`
 is when Titan received the list. A failure is a refusal, never an empty list: an empty or missing answer is not proof an
-app is absent. It counts toward the phone-command limit (`devices/control-the-phone.md`), is never cached, and takes no
+app is absent. It counts toward the phone-command limit (`devices/control-the-phone`), is never cached, and takes no
 extra input. Use it to learn the exact identifier before `device_action` `launch_app` / `close_app`.
 
 ## What launching does now
@@ -44,13 +44,13 @@ extra input. Use it to learn the exact identifier before `device_action` `launch
 ## Refusals
 | code | meaning → do |
 |---|---|
-| `app_not_installed` (or `device_command_rejected` with that cause) | the app is not on this phone. The refusal may list same-named apps that Titan does not approve; these never authorize anything. Ask the user to install the app on the phone, then `list_device_apps` again. You cannot install apps (`devices/control-the-phone.md`) |
+| `app_not_installed` (or `device_command_rejected` with that cause) | the app is not on this phone. The refusal may list same-named apps that Titan does not approve; these never authorize anything. Ask the user to install the app on the phone, then `list_device_apps` again. You cannot install apps (`devices/control-the-phone`) |
 | `app_choice_required` | several approved versions are installed, none chosen → the steps above |
 | `app_choice_invalid` | the identifier you sent is not approved, was removed or changed since the list → `list_device_apps` again and send a listed candidate |
 | `invalid_device_apps_request` | extra input, a body on the read, a malformed or unknown member, or an `appName` that is not a Titan catalog name or alias (use `TikTok`, never an identifier) → fix the call; nothing was changed |
 | `device_not_found` | no phone has that identifier; a numeric row id lands here → use the UDID from `list_devices` |
-| `app_catalog_unavailable` | Titan's app list is unavailable right now → wait, try once more, then `explain/device-and-app-codes.md` |
-Other refusals (phone not ready, timeout, too many commands): `explain/device-and-app-codes.md` and `devices/index.md`.
+| `app_catalog_unavailable` | Titan's app list is unavailable right now → wait, try once more, then `explain/device-and-app-codes` |
+Other refusals (phone not ready, timeout, too many commands): `explain/device-and-app-codes` and `devices/index`.
 
 ## Talking to the user
 Say apps by name ("TikTok"), never identifiers. After a choice: "Titan will use the second TikTok on this phone from

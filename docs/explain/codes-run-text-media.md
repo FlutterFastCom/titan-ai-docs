@@ -13,7 +13,7 @@ whether it already posted.
 ## Text writing
 | code | meaning | can you fix it | ask the user | only Titan |
 |---|---|---|---|---|
-| `text_generate_binding_missing` | the step's saved prompt is not properly attached to this run | own strategy: check the step and the run settings pick the saved prompt (`build/7-improve-it.md`), run again | shared strategy: "This needs a fix by the person who made the strategy." | — |
+| `text_generate_binding_missing` | the step's saved prompt is not properly attached to this run | own strategy: check the step and the run settings pick the saved prompt (`build/7-improve-it`), run again | shared strategy: "This needs a fix by the person who made the strategy." | — |
 | `text_generate_run_required` | text writing works only inside a real run and was called outside one | no | — | yes if it appears in a normal run |
 | `text_generate_prompt_not_found` | the saved prompt the step uses no longer exists | own strategy: pick an existing saved prompt in the step | "The text template this strategy uses was deleted. Which one should it use instead?" | — |
 | `text_generate_unavailable` | writing failed: the AI service did not answer or timed out, or its setup (service, proxy, length limit) could not be used | check the AI service (`list_adapters`) and the proxy (`probe_user_proxy`), then run again | if the service is broken: "Your AI service isn't answering. Please check its key or balance in Titan." | if the service is fine |

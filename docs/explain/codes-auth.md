@@ -19,4 +19,4 @@ These refuse your own call before anything happens. Never show a code: say the p
 | `auth_profile_unavailable` | Titan could not load the account profile just now | transient | — | if it persists |
 | `api_key_unavailable` | Titan could not check or manage keys just now | transient | — | if it persists |
 
-Other sign-in codes (`access_not_granted`, `auth_expired_token`, `api_key_invalid`): `explain/errors.md`.
+Other sign-in codes (`access_not_granted`, `auth_expired_token`, `api_key_invalid`): `explain/errors`.

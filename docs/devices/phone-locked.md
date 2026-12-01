@@ -8,7 +8,7 @@ tools: [device_detail, get_device_screen]
 
 You see: screen locked, asleep, or unknown (the web app: "The phone is locked." / "The phone screen is asleep.").
 Unknown is not proof it is locked. A cached screenshot may be old — to see the screen now take a fresh one with
-`get_device_screen` (`control-the-phone.md`).
+`get_device_screen` (`devices/control-the-phone`).
 
 1. **User:** "Wake the iPhone and unlock it yourself, entering the passcode on the phone if asked. Leave it plugged in
    and tap Trust if it asks."

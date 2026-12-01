@@ -10,13 +10,13 @@ error_codes: [devices_unavailable]
 Your tools cannot restart, repair, pair, unlock or install anything on the phone or the PC. Every connection fix is
 either "wait for Titan's automatic recovery" or "ask the user to do one thing", then you look again. Once a phone is
 connected, you can see its screen and do simple things on it (tap, go Home, close an app) — that is for a phone or run
-stuck on the wrong screen, not for connection problems (`devices/control-the-phone.md`).
+stuck on the wrong screen, not for connection problems (`devices/control-the-phone`).
 
 ## First, always
 1. `get_device_summary`, then `list_devices` (small pages) and `device_detail` for the phone in question. Device tools
    take the phone's UDID (`deviceId`), not the numeric `rowId`.
 2. Check freshness before anything else: an old snapshot is not the phone's current state. A phone whose status says
-   `lastKnown` is shown as not ready and its values are the last ones heard (`devices/device-states.md`). Read the
+   `lastKnown` is shown as not ready and its values are the last ones heard (`devices/device-states`). Read the
    phone's `guidance` list too: it names the one next step.
 3. `get_host_deps` — is the PC side healthy?
 
@@ -28,21 +28,23 @@ stuck on the wrong screen, not for connection problems (`devices/control-the-pho
 ## Then pick the page
 | what you see | page |
 |---|---|
-| the user pasted a phone or Systems prompt from Titan's **Ask AI** / **Спросить ИИ** or **Copy prompt for AI** / **Скопировать запрос для ИИ** button | `devices/pasted-ai-prompt.md` |
-| no phones at all, or the user wants to add one | `devices/connect-a-phone.md` |
-| the phone is not in the list, or USB shows detached/unknown | `devices/phone-not-detected.md` |
-| the phone is connected but stuck on a popup or the wrong app, or a run is stuck on the phone | `devices/control-the-phone.md` |
-| everything "disconnected"/"stale", or the phone keeps going offline and online | `devices/offline-or-flapping.md` |
-| USB and trust are fine but the tunnel is not ready (iOS 17+) | `devices/tunnel-down.md` |
-| Windows, phone never enumerates, Apple service problems | `devices/usb-service-windows.md` |
-| the automation bridge (WDA) is not ready, failed, wrong version, not signed | `devices/automation-bridge.md` |
-| screen locked or asleep | `devices/phone-locked.md` |
-| the PC Agent is offline or needs an update | `devices/agent-update.md` |
-| Host Deps shows something missing | `devices/host-deps.md` |
-| still broken after the page's steps | `devices/collect-logs.md` |
-| a phone action or run failed and you need the cause | `devices/agent-diagnostics.md`, `explain/device-and-app-codes.md` |
-| an app is missing, or two versions of an app are installed | `devices/installed-apps.md` |
-| before suggesting anything unusual | `devices/never-do.md` |
+| the user pasted a phone or Systems prompt from Titan's **Ask AI** / **Спросить ИИ** or **Copy prompt for AI** / **Скопировать запрос для ИИ** button | `devices/pasted-ai-prompt` |
+| no phones at all, or the user wants to add one | `devices/connect-a-phone` |
+| the phone is not in the list, or USB shows detached/unknown | `devices/phone-not-detected` |
+| the phone is connected but stuck on a popup or the wrong app, or a run is stuck on the phone | `devices/control-the-phone` |
+| everything "disconnected"/"stale", or the phone keeps going offline and online | `devices/offline-or-flapping` |
+| USB and trust are fine but the tunnel is not ready (iOS 17+) | `devices/tunnel-down` |
+| Windows, phone never enumerates, Apple service problems | `devices/usb-service-windows` |
+| the automation bridge (WDA) is not ready, failed, wrong version, not signed | `devices/automation-bridge` |
+| screen locked or asleep | `devices/phone-locked` |
+| the PC Agent is offline or needs an update | `devices/agent-update` |
+| the **Systems** tab of **PC Agent** shows something missing | `devices/host-deps` |
+| a new phone waits for setup, or its setup was declined or failed | `devices/automation-bridge` step 3 |
+| "Phones are locked" / more phones than the plan allows | `explain/errors` (`phone_limit_exceeded`) |
+| still broken after the page's steps | `devices/collect-logs` |
+| a phone action or run failed and you need the cause | `devices/agent-diagnostics`, `explain/device-and-app-codes` |
+| an app is missing, or two versions of an app are installed | `devices/installed-apps` |
+| before suggesting anything unusual | `devices/never-do` |
 
 ## How to talk about it
 Say what the user should do with their hands, one thing at a time: "Unlock the iPhone and keep it on the desk —

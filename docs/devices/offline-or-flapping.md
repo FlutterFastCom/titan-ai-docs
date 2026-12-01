@@ -15,8 +15,8 @@ tools: [get_host_deps, list_devices, device_detail]
 3. **User:** "Check the computer is online and that no firewall or VPN on the computer blocks Titan. Keep the phone
    plugged in, unlocked and awake."
 4. **You:** look again. If one phone keeps flipping between online and offline while others are fine, check its USB
-   (`phone-not-detected.md` steps 1–2).
-5. Still dropping after these: `collect-logs.md`.
+   (`devices/phone-not-detected` steps 1–2).
+5. Still dropping after these: `devices/collect-logs`.
 
 Never suggest making a new pairing code, and never two agents on one computer — two copies on one pairing knock each
 other offline. A leftover lock file is not a problem to delete.

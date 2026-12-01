@@ -14,9 +14,9 @@ error_codes: [transcript_changed]
   page with `nextCursor` until null; on `transcript_changed` start again without a cursor. A screenshot of a moment:
   `get_user_message_screenshot`.
 - A failed run answers with a safe diagnosis (`failureClass`, `lastStepFailure`, `lastCommandFailure`): read it first,
-  details in `goals/fix-a-failed-run.md`.
+  details in `goals/fix-a-failed-run`.
 - A green run is not proof every repetition worked (a loop is done when one pass succeeded) — check the passes.
 - Never repeat passwords, codes or account data you find in a transcript.
 
 When reporting a failure, say: which step, what the phone showed, the likely cause, and the one fix you propose.
-Then follow `build/7-improve-it.md` (builders) or `goals/fix-a-failed-run.md` (everyone).
+Then follow `build/7-improve-it` (builders) or `goals/fix-a-failed-run` (everyone).

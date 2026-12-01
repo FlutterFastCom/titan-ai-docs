@@ -7,7 +7,7 @@ tools: [get_queue_draft, list_queue_draft_items, list_queue_draft_workers, get_q
 # Batch codes — setting up a batch (drafts, copies, choices)
 
 A "batch" is a set of runs across phones. Say "batch", never "queue" or "draft". After any of these, read the draft again
-before retrying, and never repeat a request unchanged more than once. Live-batch codes: `explain/codes-batch-live.md`.
+before retrying, and never repeat a request unchanged more than once. Live-batch codes: `explain/codes-batch-live`.
 
 | code | meaning | can you fix it | ask the user | only Titan |
 |---|---|---|---|---|
@@ -30,7 +30,7 @@ before retrying, and never repeat a request unchanged more than once. Live-batch
 | `run_queue_worker_in_use` | a chosen phone is reserved by another ready, running or paused batch | pick another phone; or, with the user's yes, stop an abandoned ready batch to free it | "That phone is busy with another batch. Use a different one, or stop the other batch?" | — |
 | `run_queue_worker_cooldown_conflict` | you asked to skip a phone's cooldown but it has none | nothing to do; re-read `list_queue_workers` | — | — |
 | `run_queue_clone_source_changed` | the batch changed while you were copying it | re-read it, then `clone_queue_as_draft` again with a fresh operation id | — | — |
-| `run_queue_clone_source_not_cloneable` | this batch cannot be copied: only a running or paused batch, or one that finished normally, can be copied (a stopped batch cannot) | check its state with `list_queues`; build a new draft with `create_empty_queue_draft` | — | — |
+| `run_queue_clone_source_not_cloneable` | a draft or ready batch cannot be copied; a running, paused, waiting or finished batch can (a stopped batch cannot either: it is refused with `run_queue_not_draft`) | check its state with `list_queues`; build a new draft with `create_empty_queue_draft` | — | — |
 | `run_queue_clone_unsupported` | this batch cannot be turned into a draft copy (no reason is given) | build a new draft with `create_empty_queue_draft` instead | — | — |
 
-Always-refused lookups: a missing AI service, run settings, proxy or Wi-Fi: `explain/codes-run-tools.md`.
+Always-refused lookups: a missing AI service, run settings, proxy or Wi-Fi: `explain/codes-run-tools`.

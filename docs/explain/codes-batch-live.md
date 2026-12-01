@@ -7,7 +7,7 @@ tools: [get_queue_status, list_queues, list_queue_items, list_queue_workers, sto
 # Batch codes — a batch that exists (start, pause, stop, items, phones)
 
 Say "batch", never "queue". Read `get_queue_status` before deciding what to do next. Setting-up codes:
-`explain/codes-batch-drafts.md`.
+`explain/codes-batch-drafts`.
 
 | code | meaning | can you fix it | ask the user | only Titan |
 |---|---|---|---|---|
@@ -24,5 +24,9 @@ Say "batch", never "queue". Read `get_queue_status` before deciding what to do n
 | `run_queue_item_not_requeueable` | the item cannot be put back in the plan in its state | re-read `list_queue_items` | — | — |
 | `run_queue_worker_not_found` | that phone is not part of this batch | re-read `list_queue_workers` | — | — |
 | `run_queue_worker_status_conflict` | that phone cannot be paused or resumed in its current state | re-read `list_queue_workers` | — | — |
-| `run_queue_worker_unavailable` | on start or resume: a phone chosen for the batch is not available; on requeue: none of the batch's original phones is available to take the work | no | "None of the phones in that batch is free or connected. Please check they're plugged in and the PC Agent is running." (`devices/index.md`) | — |
+| `run_queue_worker_unavailable` | on start or resume: a phone chosen for the batch is not available; on requeue: none of the batch's original phones is available to take the work | no | "None of the phones in that batch is free or connected. Please check they're plugged in and the PC Agent is running." (`devices/index`) | — |
 | `run_queue_unavailable` | Titan could not process the batch request just now | transient: wait, read state, retry once | — | if it persists |
+
+A stopped batch whose stop reason in `list_queues` is `phoneLimitExceeded` was stopped for good by Titan: the account has
+more phones than its plan allows. Say so, and: "Remove phones in **Devices** until you are within your plan, or change
+the plan in **Settings → Billing**." Then set up a new batch; a stopped one cannot be resumed or copied.

@@ -9,17 +9,17 @@ tools: [create_strategy, save_definition, create_release]
 Only someone allowed to build strategies can do this. If `create_strategy` answers `strategy_authoring_disabled`, stop
 and tell the user: "Your account isn't allowed to build strategies yet — an administrator has to turn that on."
 
-Before any of this, run the interview in `goals/build-a-strategy.md` and pick a design from `recipes/index.md`.
+Before any of this, run the interview in `goals/build-a-strategy` and pick a design from `recipes/index`.
 
 | step | file | result you keep |
 |---|---|---|
-| 1 | `build/1-content.md` | the user's accounts, descriptions, posts saved as resources (or import them: `import/import-a-file.md`) |
-| 2 | `build/2-ai-steps.md` | for each AI step: a tool set version, prompt part versions, one prompt composition version |
-| 3 | `build/3-steps.md` | the strategy and its saved steps (a definition version) |
-| 4 | `build/4-make-it-live.md` | a release (and shares, if wanted) |
-| 5 | `build/5-run-it.md` | run settings, a first test run on one phone |
-| 6 | `build/6-check-the-result.md` | what happened, from the run's steps, screenshots and AI transcript |
-| 7 | `build/7-improve-it.md` | a better version, released, with new run settings |
+| 1 | `build/1-content` | the user's accounts, descriptions, posts saved as resources (or import them: `import/import-a-file`) |
+| 2 | `build/2-ai-steps` | for each AI step: a tool set version, prompt part versions, one prompt composition version |
+| 3 | `build/3-steps` | the strategy and its saved steps (a definition version) |
+| 4 | `build/4-make-it-live` | a release (and shares, if wanted) |
+| 5 | `build/5-run-it` | run settings, a first test run on one phone |
+| 6 | `build/6-check-the-result` | what happened, from the run's steps, screenshots and AI transcript |
+| 7 | `build/7-improve-it` | a better version, released, with new run settings |
 
 Rules for the whole flow:
 - A tool's `body` is a JSON object. JSON text that encodes one object is also accepted; anything else (a number, a list,

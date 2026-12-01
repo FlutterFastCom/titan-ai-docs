@@ -7,7 +7,7 @@ error_codes: [bulk_conflict, resource_timeout]
 ---
 # Step 1 — the content the strategy will use
 
-Most strategies need the user's accounts, texts or posts. If the user gives you a file, use `import/import-a-file.md`.
+Most strategies need the user's accounts, texts or posts. If the user gives you a file, use `import/import-a-file`.
 Otherwise ask for the values in plain words ("What should the profile description say?") and save them yourself.
 
 ## Find the right type

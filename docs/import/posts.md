@@ -34,4 +34,4 @@ Type `post` (exact schema from `get_resource_type`):
 - One post = one carousel. Ask how files group: "One post with all 3 photos, or 3 separate posts?"
 
 ## 3. Write it
-`write_resources` as in `import/import-a-file.md`. Report: "Saved the post 'Summer' with 3 photos and its caption."
+`write_resources` as in `import/import-a-file`. Report: "Saved the post 'Summer' with 3 photos and its caption."

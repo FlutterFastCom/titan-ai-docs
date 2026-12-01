@@ -12,7 +12,7 @@ tools: [preview_queue, create_and_start_queue, create_queue_draft, finalize_queu
 - "Which phones?" (default: all ready ones) · "For which accounts or posts?" · "How many in total?"
 
 ## Do
-1. Run settings must exist first (`goals/run-a-strategy.md` steps 1–3). Test once on one phone first (a single run, then the batch).
+1. Run settings must exist first (`goals/run-a-strategy` steps 1–3). Test once on one phone first (a single run, then the batch).
 2. Read the run settings' current version ID and pass it as `strategyPresetVersionId` to BOTH the preview and the start
    — otherwise an edit in between changes what runs. `preview_queue` with the setup, AI service, phones (`workerDeviceRowIds` = the numeric `rowId` from
    `list_devices`) and the list that drives it (one run per account/post: `mode:"driver"` with `values`; same value
@@ -29,7 +29,7 @@ tools: [preview_queue, create_and_start_queue, create_queue_draft, finalize_queu
 
 ## The `args` list — copy these shapes
 `args` says what each run gets for each input of the strategy.
-Every type is spelled out in `reference/request-shapes.md` (`QueueArgRequest`, `QueueValueRequest`).
+Every type is spelled out in the tool's own input schema (`QueueArgRequest`, `QueueValueRequest`).
 
 **Where the `selector` comes from:**
 - Your own strategy: `get_run_requirements` with `strategyPresetId` → `pickers[].selectorKey` (a picker) or `scalars[].name` (a typed value). Copy it exactly; a label is never a selector.
@@ -83,17 +83,18 @@ A draft (`create_queue_draft`) takes `driver.selector` instead of `args`, and it
 Send only that input's `queueArgument.selector` as `driver.selector`, never a `path`. A saved resource inside a called strategy (`canBeDriver` false, `canBeDraftDriver` true) can drive a draft but not `create_and_start_queue`.
 For a typed-text driver, use `create_and_start_queue`.
 
-After a refusal, read the code in `explain/errors.md` and compare your body with these shapes.
+After a refusal, read the code in `explain/errors` and compare your body with these shapes.
 Fix only what differs from them and send it once more; if it is refused again, stop and tell the user plainly what is refused — never guess further variants.
 
-In the app the same batches live under **Runs and Monitor → Queues**.
+In the app the same batches live under **Work → Queues**.
 
 ## Limits to tell the user honestly
 - A batch has no pause between runs and no "stop after the first failure": it keeps going until every run is done or
-  you stop it. If the user needs either, say so before starting, and offer single runs one after another instead
+  you stop it. Titan itself stops the batch for good when the account has more phones than its plan allows (stop
+  reason `phoneLimitExceeded`, see `explain/codes-batch-live`), and pauses it when the account's access ends. If the user needs either, say so before starting, and offer single runs one after another instead
   (with a wait between them and a check of each result).
 - A batch needs one list that drives it; a strategy with no such input runs as single runs instead — never invent a
   dummy list.
-- Repeats and pauses inside a run are supported (`build/3-steps.md`). A calendar schedule ("every day at 9:00") is NOT
+- Repeats and pauses inside a run are supported (`build/3-steps`). A calendar schedule ("every day at 9:00") is NOT
   confirmed to exist — say so instead of promising it.
 - Multiple accounts on one phone need a login step for each account — rotation without it posts from the same account.

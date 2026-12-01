@@ -11,4 +11,4 @@ Type `user_prompt`: `data.name` (up to 100 characters), `data.prompt` (up to 10,
 `data.language`. `secrets:{}`.
 
 These are prompts a strategy can use as an input (for example to generate captions). They are not the strategy's own
-step instructions — those are built with `build/2-ai-steps.md`.
+step instructions — those are built with `build/2-ai-steps`.

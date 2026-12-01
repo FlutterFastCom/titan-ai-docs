@@ -17,15 +17,15 @@ Do NOT start by explaining how strategies work. Find out what they want the phon
 Ask follow-ups only for what the chosen recipe needs (its "questions" list).
 
 ## 2. Propose
-Pick the closest design from `recipes/index.md` and say it in 2–4 plain lines: "I'll set it up to: 1) log into the
+Pick the closest design from `recipes/index` and say it in 2–4 plain lines: "I'll set it up to: 1) log into the
 account, 2) post the photos with your caption, 3) wait 20 minutes, repeat for the next account. Sound right?" If the
 closest recipe is UNPROVEN, say so plainly: "This combination hasn't been tested end to end yet — I'll test it on one
 phone first."
 
 ## 3. Build, test, report
-`build/index.md` step by step, silently. Test on ONE phone. Report what worked in plain words, then offer the next
+`build/index` step by step, silently. Test on ONE phone. Report what worked in plain words, then offer the next
 step ("Run it on all 4 phones?").
 
-Already have a strategy that's close (`list_user_strategies`)? Prefer improving it (`build/7-improve-it.md`) over a new
+Already have a strategy that's close (`list_user_strategies`)? Prefer improving it (`build/7-improve-it`) over a new
 one. Building refused with `strategy_authoring_disabled`: "Your account isn't allowed to build strategies — an
 administrator has to turn that on. Meanwhile I can run strategies shared with you."

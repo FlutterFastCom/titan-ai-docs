@@ -13,14 +13,14 @@ UNPROVEN = the design exists but no complete green run was recorded: tell the us
 
 | the user wants | recipe | status |
 |---|---|---|
-| post photos from the account already logged in on the phone | `recipes/post-photos-logged-in.md` | PROVEN for 3 photos, private, no text on photos (1–9 allowed; other shapes not yet proven) |
-| log into a TikTok account (with the email login code) | `recipes/tiktok-login.md` | PROVEN |
-| reset the phone's network settings and wait for it to come back | `recipes/network-reset.md` | PROVEN |
-| connect the phone's VPN to a location | `recipes/vpn-connect.md` | PROVEN (ExpressVPN only) |
-| remove TikTok and install it fresh | `recipes/reinstall-tiktok.md` | parts PROVEN separately |
-| the full cycle: reset → VPN → install → login → post → clean up | `recipes/full-cycle.md` | PROVEN end to end (2 green runs, 2026-10-24) |
-| post from many accounts, one after another | `recipes/many-accounts.md` | PROVEN per run (2 accounts green, 2026-10-24); long batch unrecorded |
-| repeat with pauses | `recipes/repeat-with-pauses.md` | mechanism confirmed |
+| post photos from the account already logged in on the phone | `recipes/post-photos-logged-in` | PROVEN for 3 photos, private, no text on photos (1–9 allowed; other shapes not yet proven) |
+| log into a TikTok account (with the email login code) | `recipes/tiktok-login` | PROVEN |
+| reset the phone's network settings and wait for it to come back | `recipes/network-reset` | PROVEN |
+| connect the phone's VPN to a location | `recipes/vpn-connect` | PROVEN (ExpressVPN only) |
+| remove TikTok and install it fresh | `recipes/reinstall-tiktok` | parts PROVEN separately |
+| the full cycle: reset → VPN → install → login → post → clean up | `recipes/full-cycle` | PROVEN end to end (2 green runs, 2026-10-24) |
+| post from many accounts, one after another | `recipes/many-accounts` | PROVEN per run (2 accounts green, 2026-10-24); long batch unrecorded |
+| repeat with pauses | `recipes/repeat-with-pauses` | mechanism confirmed |
 
 How recipes are built: small sub-strategies (one job each, each with its own AI steps and tools), released, then
 called in order by a parent strategy with `call` steps. Build and release the children first. Confirm each phone tool

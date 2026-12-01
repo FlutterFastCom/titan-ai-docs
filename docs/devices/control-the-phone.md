@@ -10,7 +10,7 @@ error_codes: [device_command_rate_limited, device_busy, device_command_rejected]
 Two tools let you look at one of the user's iPhones right now and do one simple thing on it. Use them to see why a
 phone or a run is stuck and to get it back to a normal screen. Both take the phone's UDID (`deviceId` from
 `list_devices`), not the numeric `rowId`. They need the phone connected with a working automation link: if they
-refuse because the phone isn't ready, follow `devices/index.md` instead.
+refuse because the phone isn't ready, follow `devices/index` instead.
 
 ## Look: `get_device_screen`
 Takes a NEW screenshot and returns it as an image with its `width` and `height`. `receivedAt` is when Titan's server
@@ -26,7 +26,7 @@ what the phone shows now.
 | `swipe_pct` | swipe from one point to another | `from_x_pct`, `from_y_pct`, `to_x_pct`, `to_y_pct`, optional `duration_ms` |
 | `scroll_pct` | scroll the content | `direction` (up/down/left/right), `distance_pct` (above 0, at most 0.8), optional `duration_ms` |
 | `press_home` | go to the Home Screen | — |
-| `launch_app` / `close_app` | open / close an app | `bundle_id`: the exact identifier from `list_device_apps` (TikTok can be installed under more than one: `devices/installed-apps.md`) |
+| `launch_app` / `close_app` | open / close an app | `bundle_id`: the exact identifier from `list_device_apps` (TikTok can be installed under more than one: `devices/installed-apps`) |
 | `accept_alert` / `dismiss_alert` | answer the system popup on screen | — |
 | `type_text` | type into the field that has focus | `text` |
 `launch_app` first reads the phone's installed apps. If that exact app is absent the call is refused (HTTP 409
@@ -55,7 +55,7 @@ field (for example `/action/x_pct`) and say the allowed range — fix that one v
 5. **A refusal can carry a cause.** A failed action may include a `diagnostic` with a closed `cause` and `stage` (for
    example the app is not installed, or the automation link did not answer). `admission` and `inventory` stages mean the
    phone was not asked to do anything; `execution` and `verification` mean it may have done it, so look at a new
-   screenshot first. Meanings: `explain/device-and-app-codes.md`.
+   screenshot first. Meanings: `explain/device-and-app-codes`.
 6. **Not possible here:** a Back button (iPhones have none — tap the app's own back arrow), opening links or web
    addresses, installing or deleting apps, clearing app data, network reset, VPN, Wi-Fi passwords, erasing the phone.
    Don't promise these; strategies do the bigger jobs.
@@ -69,7 +69,7 @@ field (for example `/action/x_pct`) and say the allowed range — fix that one v
   "I'll close TikTok and reopen it to get the phone unstuck. OK?" One yes covers that described plan; anything beyond
   it needs a new yes.
 - When the run was in the middle of posting, ask before touching the phone at all — check first whether it already
-  posted (`goals/fix-a-failed-run.md`).
+  posted (`goals/fix-a-failed-run`).
 - NEVER type a password, the phone's passcode or a one-time login code with `type_text`, even if the user agrees —
   the user enters those on the phone themselves. Never repeat one back. Other text (a search term, a caption the user
   approved) is fine.

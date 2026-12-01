@@ -21,16 +21,16 @@ next step in plain words. Do the reads silently — the user only sees your conc
 ## Decide
 | what you found | say / do next | read next |
 |---|---|---|
-| a batch or run is in progress | "Your batch on N phones is running: X done, Y left." Offer to watch it. | `goals/run-at-scale.md` |
-| a batch is `waiting` (runs put back, phones free) | "Your batch has N runs waiting to go again. Start them now?" | `goals/run-at-scale.md` |
-| the newest run failed | "Your last run stopped at <plain step>. Want me to find out why?" | `goals/fix-a-failed-run.md` |
-| total = 0 | "Let's connect your first iPhone." | `devices/connect-a-phone.md` |
-| total > 0 but ready = 0 | "Your phone is not ready yet — let's fix the connection." | `devices/index.md` |
-| an agent update is required | "The Titan PC Agent needs an update." (Runs still work; some phone maintenance actions are refused until it is updated.) | `devices/agent-update.md` |
-| host dependencies need attention | "Your PC is missing something the phone connection needs." | `devices/host-deps.md` |
-| no strategy visible | Ask: "What would you like your phones to do?" Then build one, or ask whether someone shared one with them. | `goals/build-a-strategy.md` |
-| a strategy exists but its inputs (accounts, texts, posts) are missing | "To run it, I need your accounts — do you have a list? A file is fine." | `import/import-a-file.md` |
-| everything ready | "Everything is ready. Shall I run <strategy> on <phone>?" | `goals/run-a-strategy.md` |
+| a batch or run is in progress | "Your batch on N phones is running: X done, Y left." Offer to watch it. | `goals/run-at-scale` |
+| a batch is `waiting` (runs put back, phones free) | "Your batch has N runs waiting to go again. Start them now?" | `goals/run-at-scale` |
+| the newest run failed | "Your last run stopped at <plain step>. Want me to find out why?" | `goals/fix-a-failed-run` |
+| total = 0 | "Let's connect your first iPhone." | `devices/connect-a-phone` |
+| total > 0 but ready = 0 | "Your phone is not ready yet — let's fix the connection." | `devices/index` |
+| an agent update is required | "The Titan PC Agent needs an update." (Runs still work; some phone maintenance actions are refused until it is updated.) | `devices/agent-update` |
+| host dependencies need attention | "Your PC is missing something the phone connection needs." | `devices/host-deps` |
+| no strategy visible | Ask: "What would you like your phones to do?" Then build one, or ask whether someone shared one with them. | `goals/build-a-strategy` |
+| a strategy exists but its inputs (accounts, texts, posts) are missing | "To run it, I need your accounts — do you have a list? A file is fine." | `import/import-a-file` |
+| everything ready | "Everything is ready. Shall I run <strategy> on <phone>?" | `goals/run-a-strategy` |
 
 ## How to say it
 - One or two sentences, then the next step as a question or a single instruction.

@@ -8,9 +8,9 @@ tools: [list_user_strategies, get_media_library, list_resources, write_resources
 
 1. Ask: "Which photos or videos (a folder on your PC)? Which account? What caption? Public or private?" Defaults:
    their saved account, private for a first test.
-2. Get the media into Titan and save the post: `import/posts.md`.
-3. A posting strategy available? (`list_user_strategies`) → `goals/run-a-strategy.md`. None and the user can build →
-   the proven design in `recipes/post-photos-logged-in.md`. None and they can't build → "You don't have a posting
+2. Get the media into Titan and save the post: `import/posts`.
+3. A posting strategy available? (`list_user_strategies`) → `goals/run-a-strategy`. None and the user can build →
+   the proven design in `recipes/post-photos-logged-in`. None and they can't build → "You don't have a posting
    strategy yet — someone who builds strategies needs to share one with you."
 4. Before a public post: confirm once. After: report what you verified ("The post is on the account's profile, 3
    photos, private").

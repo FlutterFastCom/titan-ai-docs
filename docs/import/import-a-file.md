@@ -13,12 +13,12 @@ one batch. The user should only see: what you found, a short preview, and the re
 1. **Read the file** (or the pasted text). Work out what it holds from its columns and values:
    | looks like | it is | page |
    |---|---|---|
-   | usernames + passwords (maybe emails, platform) | social accounts | `import/accounts.md` |
-   | one text per line or row | descriptions / captions | `import/descriptions.md` |
-   | file names or folders of photos/videos with captions | posts | `import/posts.md` |
-   | names + prompt texts | AI prompts | `import/prompts.md` |
-   | network names + Wi-Fi passwords | Wi-Fi networks | `import/wifi-and-proxies.md` |
-   | host + port (+ login) | proxies | `import/wifi-and-proxies.md` |
+   | usernames + passwords (maybe emails, platform) | social accounts | `import/accounts` |
+   | one text per line or row | descriptions / captions | `import/descriptions` |
+   | file names or folders of photos/videos with captions | posts | `import/posts` |
+   | names + prompt texts | AI prompts | `import/prompts` |
+   | network names + Wi-Fi passwords | Wi-Fi networks | `import/wifi-and-proxies` |
+   | host + port (+ login) | proxies | `import/wifi-and-proxies` |
    Not sure? Ask one question: "Are these TikTok or Instagram accounts?"
 2. **Check before writing**: `list_resource_types` → `get_resource_type` for the exact schema and its `writeGuidance`
    (extra write rules the schema alone does not show); validate every row against both; `list_resources` to spot rows

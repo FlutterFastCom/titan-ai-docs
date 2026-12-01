@@ -15,8 +15,11 @@ exactly as written. A label not listed here: describe where it is instead of tra
 
 | English | Русский |
 |---|---|
+| Access until | Доступ до |
+| Account | Аккаунт / Учётная запись |
 | Account settings | Настройки аккаунта |
 | Add device | Добавить устройство |
+| Add phone | Добавить телефон |
 | Admin Runs | Admin запуски |
 | AI adapters | ИИ адаптеры |
 | AI step | Шаг ИИ |
@@ -29,9 +32,11 @@ exactly as written. A label not listed here: describe where it is instead of tra
 | Billing | Оплата |
 | Can’t check systems. | Системы не проверить. |
 | Change | Изменить |
+| Change computer | Сменить компьютер |
 | Change nickname | Изменить никнейм |
 | Change password | Сменить пароль |
 | Check | Проверить |
+| Check again | Проверить / Проверить снова |
 | Checking systems. | Проверяем системы. |
 | Clear search | Очистить поиск |
 | Close | Закрыть |
@@ -39,19 +44,26 @@ exactly as written. A label not listed here: describe where it is instead of tra
 | Confirm | Подтвердить |
 | Confirm email | Подтвердить email |
 | Confirm password | Подтвердите пароль |
-| Connect | Подключить |
-| Connect a phone | Подключить телефон |
+| Connect and request setup | Подключить и запросить настройку |
+| Continue with Google | Продолжить с Google |
 | Copy | Копировать |
 | Copy prompt for AI | Скопировать запрос для ИИ |
+| Create | Создать |
 | Create key | Создать ключ |
+| Declined | Отклонено |
 | Developer Mode | Режим разработчика |
 | Devices | Телефоны |
 | Disconnected | Отключено / Отключён |
+| Download and open the PC Agent | Скачайте и откройте ПК Агент |
+| Download PC Agent | Скачать ПК Агент |
 | Encoder | Кодировщик |
 | Filter | Фильтр |
+| Fix in Systems | Исправить в Системах |
 | For developers | Для разработчиков |
 | Forget phone | Забыть телефон |
 | Forgot password? | Забыли пароль? |
+| Get code | Получить код |
+| Get it now | Получить сейчас |
 | Home | Главная |
 | Install | Установить |
 | Invites | Приглашения |
@@ -61,6 +73,9 @@ exactly as written. A label not listed here: describe where it is instead of tra
 | Mac | Mac |
 | MCP API keys | MCP API-ключи |
 | My runs | Мои запуски |
+| New code | Новый код |
+| Not assigned | Не назначено |
+| Offline | Offline / Не в сети / Офлайн |
 | open | открыть |
 | Open | Открыт / Открыть |
 | Open Titan navigation | Навигация Titan: открыть |
@@ -70,6 +85,7 @@ exactly as written. A label not listed here: describe where it is instead of tra
 | PC Agent is offline. Systems can’t be checked. | ПК Агент не в сети. Системы не проверить. |
 | PC Agent is ready. | ПК Агент готов. |
 | PC Agent needs setup. | ПК Агент требует настройки. |
+| Phone status | Статус телефона |
 | Phones | Телефоны |
 | Playground | Песочница |
 | Prepare | Подготовка |
@@ -79,23 +95,28 @@ exactly as written. A label not listed here: describe where it is instead of tra
 | Register | Зарегистрироваться / Регистрация |
 | Rename | Переименовать |
 | Repair | Исправить |
+| Replace | Заменить |
 | Request a new link | Запросить новую ссылку |
+| Request setup | Запросите настройку / Запросить настройку |
 | Reset | Сбросить |
 | Reset password | Сброс пароля / Сбросить пароль |
 | Resources | Ресурсы |
 | Retry | Повторить |
 | Revoke | Отозвать / Отозвать доступ |
 | Send again | Отправить ещё раз |
+| Send link | Отправить |
 | Send reset link | Отправить ссылку для сброса |
 | Send verification email | Отправить письмо для подтверждения |
 | Sessions | Сессии |
 | Settings | Настройки |
 | Setup | Настройка |
+| Setup failed | Сбой настройки |
 | Sign in to see systems. | Войдите, чтобы увидеть системы. |
 | Sign in to view PC Agent status. | Войдите, чтобы видеть статус ПК Агента. |
 | Skip to content | К содержимому |
 | Skip to form | К форме |
 | Start | Запустить / Начало / Начать |
+| Status | Статус |
 | Strategies | Стратегии |
 | Support access | Доступ поддержки |
 | System | Система |
@@ -107,8 +128,10 @@ exactly as written. A label not listed here: describe where it is instead of tra
 | Technical details | Технические данные |
 | Titan navigation | Навигация Titan |
 | Trust | Доверие |
+| tunneld | tunneld |
 | Updating systems. | Обновляем системы. |
 | User | Пользователь |
+| WDA app | Программа WDA |
 | Wi-Fi | Wi-Fi |
 | Windows | Windows |
 | Work | Работа |
