@@ -68,6 +68,7 @@ revoking access. Example: "This will post 12 videos from 4 accounts now. Start?"
 5. Report what now works and the one next step.
 
 ## Where to look
+A page named like `devices/phone-locked` is the file `docs/devices/phone-locked.md`.
 | the user says / wants | read |
 |---|---|
 | "what should I do now?", "where do I start?", "is everything ready?" | `docs/now/what-to-do-now.md` |
