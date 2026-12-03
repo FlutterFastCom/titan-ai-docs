@@ -2,13 +2,15 @@
 id: devices/index
 audience: both
 intents: [phone problem, device not working, phone offline, connection problem, device not ready]
-tools: [list_devices, device_detail, get_device_summary, get_host_deps, get_device_screen, wait_seconds]
+tools: [list_devices, device_detail, get_device_summary, get_host_deps, host_deps_action, get_device_screen, wait_seconds]
 error_codes: [devices_unavailable]
 ---
 # Phone problems — find the right page
 
-Your tools cannot restart, repair, pair, unlock or install anything on the phone or the PC. Every connection fix is
-either "wait for Titan's automatic recovery" or "ask the user to do one thing", then you look again. Once a phone is
+You fix connection problems yourself: you read the state, run the typed fix (`host_deps_action`) or a terminal command
+on the user's PC, and look again. Read `devices/fix-on-the-pc` first: it says what you do yourself, what you ask the user
+for, and which commands you may run. Ask the user only for what only the user can do — a step on the phone, approving
+an administrator prompt, a money or irreversible decision, agreeing to interrupt running work. Once a phone is
 connected, you can see its screen and do simple things on it (tap, go Home, close an app) — that is for a phone or run
 stuck on the wrong screen, not for connection problems (`devices/control-the-phone`).
 
@@ -23,11 +25,12 @@ stuck on the wrong screen, not for connection problems (`devices/control-the-pho
 ## If a phone tool refuses
 | code | meaning | you can | ask the user | only Titan |
 |---|---|---|---|---|
-| `devices_unavailable` | Titan could not complete the request because a part of Titan behind the phone tools, or one of its processing steps, failed — it can come back from reading phones (list, one phone, screen or screenshot), from renaming a phone, and from phone actions and commands. It is on Titan's side, not the phone or the PC, and may pass on its own | a READ (phones, screen): wait a little (`wait_seconds`) and read once more. Anything that CHANGES something (rename, phone action, command): never repeat it blindly — read the phone first. Send it again only when that read shows the change clearly did not happen; if you cannot tell, stop and tell the user it is unclear | nothing to do on the phone or PC. Reading: "Titan can't show your phones right now — I'll try again shortly." Changing: "Titan couldn't confirm that just now — let me check whether it happened." | still failing after a few minutes: only Titan support can fix it |
+| `devices_unavailable` | Titan could not complete the request because a part of Titan behind the phone tools, or one of its processing steps, failed — it can come back from reading phones (list, one phone, screen or screenshot), from renaming a phone, and from phone actions and commands. It is on Titan's side, not the phone or the PC, and may pass on its own | a READ (phones, screen): wait a little (`wait_seconds`) and read once more. Anything that CHANGES something (rename, phone action, command): never repeat it blindly — read the phone first. Send it again only when that read shows the change clearly did not happen; if you cannot tell, stop and tell the user it is unclear. If the PC also shows a local symptom (the PC Agent not running, a service down), check it locally (`devices/fix-on-the-pc`) | nothing to do on the phone or PC. Reading: "Titan can't show your phones right now — I'll try again shortly." Changing: "Titan couldn't confirm that just now — let me check whether it happened." | still failing after a few minutes: only Titan support can fix it |
 
 ## Then pick the page
 | what you see | page |
 |---|---|
+| fixing anything on the PC: a terminal command, an administrator prompt, restarting the PC Agent | `devices/fix-on-the-pc` |
 | the user pasted a phone or Systems prompt from Titan's **Ask AI** / **Спросить ИИ** or **Copy prompt for AI** / **Скопировать запрос для ИИ** button | `devices/pasted-ai-prompt` |
 | no phones at all, or the user wants to add one | `devices/connect-a-phone` |
 | the phone is not in the list, or USB shows detached/unknown | `devices/phone-not-detected` |
@@ -47,6 +50,7 @@ stuck on the wrong screen, not for connection problems (`devices/control-the-pho
 | before suggesting anything unusual | `devices/never-do` |
 
 ## How to talk about it
-Say what the user should do with their hands, one thing at a time: "Unlock the iPhone and keep it on the desk —
-tell me when you have." Never say tunnel, WDA, usbmux, DDI, UDID; say "the phone connection" or "the automation link".
-After each user action, read the state again before the next step.
+Tell the user what you are doing ("I'm restarting the phone connection on your PC.") and ask only for the user steps of
+`devices/fix-on-the-pc`, one thing at a time: "Unlock the iPhone and keep it on the desk — tell me when you have."
+Never say tunnel, WDA, usbmux, DDI, UDID; say "the phone connection" or "the automation link". After each action, yours
+or the user's, read the state again before the next step.

@@ -6,17 +6,32 @@ tools: [get_host_deps, list_devices, device_detail]
 ---
 # Phones show offline, stale, or keep dropping
 
-1. **You:** compare `get_host_deps` and the phones' last report times. All phones stale/disconnected at once → the PC
+You check and fix this yourself on that PC (F3); the shared rules F1–F8 are in `devices/fix-on-the-pc`.
+
+1. **You:** compare `get_host_deps` and the phones' last report times. All phones stale or disconnected at once → the PC
    Agent is the problem, not the phones.
-2. **User — start the agent (only one copy):**
-   - Windows: "Open **Titan PC Agent** from the Start menu. If it's already open, leave it — don't open a second one."
-   - Mac: "Open the Titan app from Applications. Don't pair it again."
-   - Linux: "Start the agent the way you were shown. Don't start a second copy."
-3. **User:** "Check the computer is online and that no firewall or VPN on the computer blocks Titan. Keep the phone
-   plugged in, unlocked and awake."
+2. **Is the agent running?** With a terminal on that PC, read the agent process (F7); on Windows ignore a line with
+   `--internal-tunneld-runner`, which is the tunnel.
+   - **Not running → start it, one copy only** (F6 first). A running agent refuses a second copy. Run it from the user's
+     normal (not elevated) shell:
+     - Windows (PowerShell): `Get-ChildItem "$env:ProgramData\Microsoft\Windows\Start Menu\Programs" -Recurse -Filter "Titan PC Agent.lnk" | Select-Object -First 1 | ForEach-Object { Invoke-Item $_.FullName }`
+     - macOS: `open -a '/Applications/Titan Device Agent.app'`
+     - Linux: start the agent the way it was set up.
+   - **Running but offline →** read its status and live log (F7) for sign-in or network errors. Check the network with
+     `Test-NetConnection <the Titan server your tools use> -Port 443` on Windows, or
+     `curl -sS -o /dev/null -w '%{http_code}' https://<that server>/` on macOS and Linux. A sign-in error is
+     `devices/device-states` (`auth_missing` / `auth_invalid`) — never a new pairing code.
+3. **User:** "Keep the phone plugged in, unlocked and awake." If the network check fails, tell the user their network,
+   VPN or firewall is blocking Titan; never change those settings yourself (F4).
 4. **You:** look again. If one phone keeps flipping between online and offline while others are fine, check its USB
-   (`devices/phone-not-detected` steps 1–2).
+   (`devices/phone-not-detected` step 1).
 5. Still dropping after these: `devices/collect-logs`.
 
-Never suggest making a new pairing code, and never two agents on one computer — two copies on one pairing knock each
-other offline. A leftover lock file is not a problem to delete.
+**Restart the PC Agent** (every page that says "restart the PC Agent" means this): the clean stop in F8, then the start
+line above, then read `get_host_deps` again. A running agent's start line alone does not restart it.
+
+**No terminal on that PC:** ask the user to start the agent from the Start menu (Windows) or Applications (Mac), or the way
+they were shown (Linux), and not to open a second one.
+
+Never two agents on one computer, never a new pairing code — two copies on one pairing knock each other offline. A
+leftover lock file is not a problem to delete.

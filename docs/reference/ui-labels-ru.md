@@ -23,7 +23,6 @@ exactly as written. A label not listed here: describe where it is instead of tra
 | Admin Runs | Admin запуски |
 | AI adapters | ИИ адаптеры |
 | AI step | Шаг ИИ |
-| Apple Mobile Device Service | Apple Mobile Device Service |
 | Apply | Применить |
 | Ask AI | Спросить ИИ |
 | Auto | Авто |
@@ -61,7 +60,6 @@ exactly as written. A label not listed here: describe where it is instead of tra
 | Encoder | Кодировщик |
 | Filter | Фильтр |
 | For developers | Для разработчиков |
-| Forget phone | Забыть телефон |
 | Forgot password? | Забыли пароль? |
 | Get code | Получить код |
 | Get it now | Получить сейчас |
@@ -96,7 +94,6 @@ exactly as written. A label not listed here: describe where it is instead of tra
 | Recreate | Пересоздать |
 | Register | Зарегистрироваться / Регистрация |
 | Rename | Переименовать |
-| Repair | Исправить |
 | Replace | Заменить |
 | Request a new link | Запросить новую ссылку |
 | Request setup | Запросите настройку / Запросить настройку |
@@ -118,8 +115,8 @@ exactly as written. A label not listed here: describe where it is instead of tra
 | Sign in to view PC Agent status. | Войдите, чтобы видеть статус ПК Агента. |
 | Skip to content | К содержимому |
 | Skip to form | К форме |
-| Start | Запустить / Начало / Начать |
 | Status | Статус |
+| Stopped | Остановлен / Остановлена / Остановленные / Остановлено |
 | Strategies | Стратегии |
 | Support access | Доступ поддержки |
 | System | Система |

@@ -7,24 +7,32 @@ tools: [get_host_deps, list_devices, device_detail]
 # The phone is not detected
 
 First make sure the PC Agent itself is connected with a fresh report (`get_host_deps`, `list_devices`). If it is not,
-go to `devices/offline-or-flapping` — a missing phone is often a missing agent.
+go to `devices/offline-or-flapping` — a missing phone is often a missing agent. The shared rules F1–F8 for running the
+checks below yourself are in `devices/fix-on-the-pc`.
 
-A plugged-in phone is never added by itself: it appears in the phone list only after the user adds it, and a phone
-removed with **Forget phone** has left the list. Ask first: "In Titan, open **Devices** and click **Add phone**. Is your
-iPhone listed under **Available on this computer**?" If it is, add it as in `devices/connect-a-phone` part 3 (it
-sends the phone for review, so get a yes first). Only if it is not listed there, continue below.
+A plugged-in phone is never added by itself: it appears in the phone list only after the user adds it through **Add
+phone** in the web app, and a phone removed with **Forget phone** has left the list. That is the user's step
+(`devices/connect-a-phone`): ask first, "In Titan, open **Devices** and click **Add phone**. Is your iPhone listed under
+**Available on this computer**?" If it is, add it as in `devices/connect-a-phone` part 3 (it sends the phone for
+review, so get a yes first). Only if it is not listed there, continue below.
 
-1. **User:** "Unlock the iPhone and plug it straight into the computer with a USB data cable. If it asks to Trust,
-   tap Trust." → wait, then `device_detail`.
-2. **User:** "Try a different cable and a different USB port on the computer." A cable that charges may still not
-   carry data.
-3. **Windows:** "Open **Services** (press Win, type Services), find **Apple Mobile Device Service** and click Start if
-   it is stopped." If it is not there at all: install Apple Mobile Device Support (`devices/connect-a-phone` step 1). Still
-   nothing → `devices/usb-service-windows`.
-4. **Linux:** if the `usbmux` row of `get_host_deps` is not ok: "Run `sudo systemctl restart usbmuxd.service` in a
-   terminal, then replug the unlocked phone." **Mac:** "Keep the phone plugged in and unlocked"; there is no confirmed
-   self-service repair command. Still not there on either → `devices/collect-logs`.
-5. **You:** look again after every step; stop as soon as the phone appears and continue from its next missing stage.
+1. **Cable and phone.** With a terminal on that PC (F3), check the USB first:
+   - Windows: `Get-PnpDevice -PresentOnly | Where-Object InstanceId -Match '^USB\\VID_05AC'`
+   - macOS: `system_profiler SPUSBDataType`
+   - Linux: `lsusb -d 05ac:`
 
-Do not suggest restarting the tunnel for this problem — the tunnel only matters once the phone is detected. Do not
-suggest "Reset Location & Privacy" on the phone as a routine step.
+   No Apple device listed → **User:** "Unlock the iPhone and plug it straight into the computer with a USB data cable.
+   If it asks to Trust, tap Trust. Try a different cable and a different USB port." A cable that charges may still not
+   carry data. Without a terminal, ask for the same steps and read `device_detail` after each.
+2. **Apple device present, phone still not detected:**
+   - **Windows:** `devices/usb-service-windows`.
+   - **Linux:** `sudo -n systemctl restart usbmuxd.service` through F5, after the running-work check (F6) — run it when
+     the `usbmux` row of `get_host_deps` is not ok or the phone is missing — then ask the user to replug the unlocked
+     phone.
+   - **macOS:** ask the user to keep the phone plugged in and unlocked; there is no supported mux fix, so go to
+     `devices/collect-logs`.
+3. **You:** read again after every step; stop as soon as the phone appears and continue from its next missing stage.
+   Still not there on Windows or Linux after two rounds → `devices/collect-logs`.
+
+Do not restart the tunnel for this problem — the tunnel only matters once the phone is detected. Do not suggest "Reset
+Location & Privacy" on the phone as a routine step.

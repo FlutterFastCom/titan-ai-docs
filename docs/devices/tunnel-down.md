@@ -2,27 +2,33 @@
 id: devices/tunnel-down
 audience: both
 intents: [tunnel, tunnel degraded, restart tunnel, ios 17, connection to phone failed]
-tools: [device_detail, get_host_deps]
+tools: [device_detail, get_host_deps, host_deps_action, list_agent_diagnostics]
 ---
 # The phone connection (tunnel) is down — iOS 17 and newer
 
-You see: USB attached and trusted, but tunnel not ready/failed. The web app may say "Tunnel degraded — needs restart",
-"Fixing tunnel…", "Tunnel isn’t working. Ask AI to fix it." or **Fix in Systems**.
+You see: USB attached and trusted, but the tunnel is not ready or failed. The web app may say "Tunnel degraded — needs
+restart", "Fixing tunnel…" or "Tunnel isn’t working. Ask AI to fix it." You fix it yourself; the shared rules F1–F8 are
+in `devices/fix-on-the-pc`.
 
-1. **You:** `device_detail` and `get_host_deps`; USB and trust must be fine first.
-2. **User:** "Keep the phone plugged in, unlocked and awake." Titan restarts the tunnel by itself: it checks every few
-   seconds and tries at most twice in five minutes. Give it about 2 minutes, then look again.
-   On Windows the PC Agent also checks the tunnel service when it starts: it leaves a healthy one alone and starts one
-   that is verified stopped.
-3. Still down:
-   - **Windows:** if it never comes up right after an install or update, ask the user to run the Titan installer again
-     (it recreates the protected log folder the tunnel service needs). Otherwise "Open **PC Agent** → **Systems** and use **Start** or **Repair** next to **tunneld**." Don't run
-     any Python or tunnel command yourself in a terminal.
-   - **Mac:** "Open **PC Agent** → **Systems** and use **Start** or **Repair** next to **tunneld**. If macOS asks for your password, approve it. If the
-     Titan background item is switched off, enable **Titan Device Agent** in **System Settings → General → Login
-     Items**."
-   - **Linux:** "If your setup includes the Titan tunnel service, restart it: `sudo systemctl restart
-     titan-tunneld.service`." If that service doesn't exist on their machine, go to `devices/collect-logs`.
-4. **You:** look again; a started command is not a fixed tunnel — wait for tunnel ready.
-5. Two failed rounds: `devices/collect-logs` (on Windows it names the tunnel service's own log folder). `devices/agent-diagnostics`
-   may name the failing step (`tunnel_start_failed`, `tunnel_proof_failed`). Don't keep restarting.
+1. **You:** `device_detail` and `get_host_deps`; USB and trust must be fine first (otherwise
+   `devices/phone-not-detected`). **User:** "Keep the phone plugged in, unlocked and awake."
+2. **Wait for Titan's own recovery.** It checks every few seconds and tries at most twice in five minutes, so give it
+   about 2 minutes, then look again — unless `list_agent_diagnostics` already shows it gave up (`tunnel_start_failed` /
+   `tunnel_proof_failed`): then go straight on. On Windows the PC Agent also checks the tunnel service when it starts: it
+   leaves a healthy one alone and starts one that is verified stopped.
+3. **Typed fix, on every system:** `host_deps_action` for tunneld with restart (or with start when the row shows it
+   stopped), after the running-work check (F6). Read again.
+4. **Still down, with a terminal on that PC (F3):**
+   - **Windows:** read the task and the tunnel logs (F7). "Task cannot be found" means Titan is damaged: reinstall per
+     `devices/agent-update`. If it never came up right after an install or update, reinstall the same way (the installer
+     recreates the protected log folder the tunnel service needs). Run `schtasks /run /tn "\DeviceAgent\Tunneld"` only
+     when the query shows the task is not running.
+   - **Linux:** `sudo -n /usr/bin/systemctl restart titan-tunneld.service` (F5, F6). If the unit is missing, run the
+     Setup line that `get_host_deps` lists for tunneld, through F5.
+   - **macOS:** there is no terminal fix; the typed action in step 3 is the only one.
+5. **No terminal on that PC:** give the user the one exact line (F2), then read again.
+6. **You:** read again; a started command is not a fixed tunnel — wait until the tunnel shows ready.
+7. Two failed rounds: `devices/collect-logs` (it includes the tunnel service's own log folder on Windows).
+   `devices/agent-diagnostics` may name the failing step. Don't keep restarting.
+
+Never start a tunnel or Python by hand, and never run `schtasks /end` on Titan's task (F4).

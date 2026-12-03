@@ -2,23 +2,44 @@
 id: devices/host-deps
 audience: both
 intents: [systems, host deps, missing dependency, python missing, ffmpeg, wintun, screenshot service]
-tools: [get_host_deps]
+tools: [get_host_deps, host_deps_action]
 ---
 # Systems shows something missing
 
-The screen is **Systems**, a tab of **PC Agent**. The PC needs: python, pmd3, sidecar_deps, tunneld, screenshot_daemon,
-ffmpeg, on Windows also amds (Apple Mobile Device Support) and wintun, and on Linux also usbmux. States: ok, missing, installing, install-failed, unknown (checking is separate).
+The **Systems** tab of **PC Agent** lists what the PC needs: python, pmd3, sidecar_deps, tunneld, screenshot_daemon,
+ffmpeg, on Windows also amds (Apple Mobile Device Support) and wintun, and on Linux also usbmux. You read the rows with
+`get_host_deps` and fix them yourself; the shared rules F1–F8 are in `devices/fix-on-the-pc`. States: ok, missing,
+installing, install-failed, unknown (checking is separate).
 
-1. **You:** `get_host_deps` — check the snapshot is fresh first (an offline agent shows its last known rows). Fix what
-   a row is blocked on first.
-2. **User:** "Open **PC Agent** in the left menu, tab **Systems**, and use the button next to the item (**Check**,
-   **Install**, **Start** or **Repair** — whichever is shown)."
-3. By system:
-   - **Windows:** amds → install Apple Mobile Device Support (`devices/usb-service-windows`). Missing python, pmd3,
-     sidecar_deps or wintun on an installed Titan → "Reinstall Titan with the current installer." Never install
-     Python or packages separately.
-   - **Mac:** missing packaged parts → "Reinstall with the Titan installer." Never Homebrew Python.
-   - **Linux:** use the command Systems shows for the item, or ask whoever set it up. usbmux not ok →
-     `sudo systemctl restart usbmuxd.service` (`devices/phone-not-detected` step 4).
-4. screenshot_daemon problems (`asset_missing` → reinstall; `restart_budget_exhausted` → collect logs before anything).
-5. **You:** confirm the row is ok in a fresh report.
+Start with `get_host_deps` and check the snapshot is fresh (an offline agent shows its last known rows). Fix the row
+another row is blocked on first. After each fix, read `get_host_deps` again until the row is ok.
+
+## One row at a time
+- **python** — read: the row's state and reason. Fix: on Windows and macOS it is Titan's own packaged copy, so reinstall
+  per `devices/agent-update` (never a separate Python, pip, Homebrew or winget install for it); on Linux run the row's
+  command from `get_host_deps` through F5. Verify: the row is ok.
+- **pmd3**, **sidecar_deps**, **ffmpeg** — read: the row and its reason. Fix: `host_deps_action` with install for that
+  row. Still broken after it: on Windows and macOS it is Titan's own packaged copy, so reinstall per
+  `devices/agent-update`; on Linux run only a command the row lists, through F5. Verify: the row is ok. After two failed
+  rounds, `devices/collect-logs`.
+- **tunneld** — read: the row and the phone's tunnel state. Fix: `devices/tunnel-down`. Verify: the tunnel shows ready.
+- **wintun** (Windows) — read: the row. Fix: Titan's own packaged copy, so reinstall per `devices/agent-update`.
+  Verify: the row is ok.
+- **amds** (Windows) — read: the row. Fix: `devices/usb-service-windows`. Verify: the service is `Running` and the phone
+  appears.
+- **usbmux** (Linux) — read: the row. Fix: `devices/phone-not-detected`. Verify: the row is ok and the phone appears.
+- **screenshot_daemon** — read: the row's reason. Fix by reason:
+  - `no_candidate_qualified` — screenshots need a supported Python: fix python first.
+  - `asset_missing`, `invalid_install_location` — reinstall per `devices/agent-update`.
+  - `port_occupied_unhealthy` — find what holds port 9001: `Get-NetTCPConnection -State Listen -LocalPort 9001` on
+    Windows, `lsof -nP -iTCP:9001 -sTCP:LISTEN` on macOS, `ss -ltnp 'sport = :9001'` on Linux. It is Titan's when the
+    owner is the PC Agent from the process line in F7. If it is not Titan's, tell the user which program holds the port
+    and never kill it. If it is Titan's, restart the PC Agent once: the restart in `devices/offline-or-flapping` (F8
+    stop, then its start line).
+  - `restart_budget_exhausted` — collect the logs first (`devices/collect-logs`), then one agent restart the same way.
+  - `unknown` — `devices/collect-logs`.
+  Verify: the row is ok in a fresh read.
+
+## While waiting
+State `installing`, or the action result `busy` (a command is already running): wait about a minute and read again.
+State `unknown`: read again fresh, then collect the logs.
