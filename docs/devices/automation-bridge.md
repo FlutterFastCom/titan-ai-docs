@@ -2,29 +2,37 @@
 id: devices/automation-bridge
 audience: both
 intents: [wda, automation bridge, wrong version, not signed, verification failed, cannot control phone]
-tools: [device_detail]
+tools: [device_detail, list_agent_diagnostics, get_host_deps]
 ---
 # The automation link (WDA) is not ready
 
 You see: the automation bridge not ready, failed, wrong_version, not_signed, or the web app says "WDA isn’t working."
-Say "the automation link on the phone".
+Say "the automation link on the phone". You read it and fix what you can yourself; the shared rules F1–F8 are in
+`devices/fix-on-the-pc`. The user is asked only for the phone steps and the one request below.
 
 1. **You:** `device_detail` — USB, trust, tunnel, developer disk and Developer Mode must be fine first. If the tunnel
-   isn't ready, the link can't start: fix `devices/tunnel-down` first.
-2. **User:** "Keep the phone plugged in, unlocked and awake, and leave the PC Agent running while it sets up the
-   automation link." Titan installs and starts it by itself; after a failure it tries again by itself, usually within
-   seconds, at most ten minutes later.
+   isn't ready, the link can't start: fix `devices/tunnel-down` first yourself.
+2. **You keep the agent running:** read `get_host_deps` and the agent process (F7); not running → start it
+   (`devices/offline-or-flapping`, one copy only). **User:** "Keep the phone plugged in, unlocked and awake while it
+   sets up the automation link." Titan installs and starts it by itself; after a failure it tries again by itself,
+   usually within seconds, at most ten minutes later.
 3. No build assigned (**WDA app** on the phone's page says **Not assigned**, or the web app says
-   "This phone isn’t set up yet." / "Request setup, or contact support if you already did."). The user starts the
-   setup: "Open the phone in **Devices**, tab **Phone status**, card **WDA app**, and press **Request setup**." First
+   "This phone isn’t set up yet." / "Request setup, or contact support if you already did."). You read the assignment and
+   the setup phase in `device_detail`. Setup not requested yet: the user starts it, only after their yes —
+   "Open the phone in **Devices**, tab **Phone status**, card **WDA app**, and press **Request setup**." First
    say that this sends the phone to a Titan manager for review and that the request cannot be taken back in the app
    (removing the phone does not stop it), and get a yes. No such button but setup steps on the card: the setup was
    already requested. Manager approval usually takes up to 24 hours and the registration with Apple usually 12–72
-   hours. Waiting there is not a fault and nothing needs repair. Once Titan installs the app on the phone, the user
-   keeps the phone plugged in and the PC Agent open, and does what the card asks (Trust, Developer Mode). **Declined** or
-   **Setup failed** → the user contacts Titan support. "Phone limit reached" → the user changes the plan or removes a phone.
+   hours. Waiting for the manager or Apple is not a fault and nothing needs repair. Once Titan installs the app on the
+   phone, the user keeps the phone plugged in and you keep the PC Agent running; the user does what the card asks
+   (Trust, Developer Mode). **Declined** or **Setup failed** → the user contacts Titan support. "Phone limit reached"
+   → the user changes the plan or removes a phone.
 4. `wrong_version` after an install means Titan installed it but could not confirm the app afterwards — not proof of a
    wrong number. `not_signed` also appears when trust isn't ready. Neither is a reason to reinstall anything by hand.
-5. A build is assigned and it is still not ready after a few minutes: `devices/collect-logs`.
+5. A build is assigned and it is still not ready after a few minutes: read `list_agent_diagnostics` for that phone. The
+   WDA codes (`wda_install_failed`, `wda_launch_failed`, `wda_proxy_timeout`, `wda_proxy_rejected`) mean a prerequisite
+   is missing: fix it per its page — USB (`devices/phone-not-detected`), the tunnel (`devices/tunnel-down`), the screen
+   (`devices/phone-locked`); Trust and Developer Mode are the user's touches on the phone. Each code and cause is in
+   `devices/agent-diagnostics`. Two failed rounds: the Desktop zip (`devices/collect-logs`).
 
-Never suggest installing an app file by hand, erasing the phone, or re-pairing to fix this.
+Never suggest installing an app file by hand (no manual IPA), erasing the phone, or re-pairing to fix this.

@@ -10,10 +10,12 @@ You see: screen locked, asleep, or unknown (the web app: "The phone is locked." 
 Unknown is not proof it is locked. A cached screenshot may be old — to see the screen now take a fresh one with
 `get_device_screen` (`devices/control-the-phone`).
 
-1. **User:** "Wake the iPhone and unlock it yourself, entering the passcode on the phone if asked. Leave it plugged in
-   and tap Trust if it asks."
-2. **User:** "Keep it awake while Titan checks it again."
-3. **You:** look again and follow whatever is still missing.
+1. **You:** check first — a fresh `get_device_screen` and `device_detail` (readiness, USB, Trust, tunnel). The screen
+   shows the Lock Screen or is black and the phone reports locked or asleep: it is confirmed. Unknown, or the screen shows
+   a normal app or home screen: do not ask the user to unlock anything; follow whatever else is not ready.
+2. **User, only when it is confirmed locked or asleep:** "Wake the iPhone and unlock it yourself, entering the passcode
+   on the phone if asked. Leave it plugged in and tap Trust if it asks." Keep it awake while Titan checks it again.
+3. **You:** look again (`get_device_screen`, `device_detail`) and follow whatever is still missing.
 
 After a restart an iPhone must be unlocked by hand once — the user unlocks it themselves. NEVER type the phone's
 passcode (even though a text-typing phone action exists) and never ask the user to tell you their passcode.

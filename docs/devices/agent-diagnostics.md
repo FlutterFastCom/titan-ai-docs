@@ -2,14 +2,15 @@
 id: devices/agent-diagnostics
 audience: both
 intents: [why is the phone not working, agent diagnostics, what did the agent report, phone offline or unverified, developer verification, find the cause, phone problem cause, did the agent update, agent update failed]
-tools: [list_agent_diagnostics, device_detail, list_devices, get_device_screen, wait_seconds]
+tools: [list_agent_diagnostics, device_detail, list_devices, get_device_screen, wait_seconds, get_host_deps, host_deps_action, list_device_agent_updates]
 error_codes: [agent_not_found, invalid_page, invalid_page_size]
 ---
 # Read what the PC Agent itself reported (`list_agent_diagnostics`)
 
 Use it when a phone or run problem needs a cause and the phone's own status (`device_detail`) is not enough. It shows
 the warnings and errors the Titan PC Agent reported, and the outcome of each PC Agent update, as short labelled entries. It is evidence from the agent, not proof
-that a command ran or that a phone is ready.
+that a command ran or that a phone is ready. You read it and fix what it points at yourself; the shared rules F1–F8 are
+in `devices/fix-on-the-pc`. The user is asked only for a touch on the phone.
 
 ## How to call it
 1. `device_detail` for the phone: copy `status.agentId`. The tool takes that agent id in the path.
@@ -28,23 +29,58 @@ that a command ran or that a phone is ready.
 - Repeat and drop counts are totals since that agent start or observation window, not lifetime totals. Entries older
   than about a week disappear.
 
-## Reading the entries
-| code (what the agent saw) | plain meaning | say / do |
+## Reading the entries — what you read and do
+After every fix read again. Two failed rounds on the same cause: the Desktop zip (`devices/collect-logs`).
+| code | plain meaning | you read, then do |
 |---|---|---|
-| `wda_assignment_missing` | no automation build assigned to the phone | the user requests the phone's setup in Titan, or it is already in progress (`devices/automation-bridge` step 3) |
-| `wda_assignment_rate_limited` | the agent asked for the assignment too often and is backing off | wait; look again in a few minutes |
-| `wda_install_failed`, `wda_launch_failed`, `wda_proxy_timeout`, `wda_proxy_rejected` | the automation link on the phone could not be installed, started or reached | `devices/automation-bridge` |
-| `developer_service_unavailable` | the phone's developer service did not answer | keep the phone unlocked and on; `devices/index` |
-| `tunnel_start_failed`, `tunnel_proof_failed` | the phone connection (tunnel) did not start or was not proven | `devices/tunnel-down` |
-| `fixed_flow_rejected` | one of Titan's built-in phone routines (network reset, VPN connect, app install, photo share) was refused | read `cause`; nothing to repeat blindly |
-| `app_not_installed` | a required app is not on the phone | `devices/installed-apps` |
-| `phone_offline_or_unverified` | the phone could not be verified, usually no internet on the phone or Developer verification not confirmed | the entry's remedy hint points the same way. Ask the user to check that the iPhone has internet (Wi-Fi or mobile data) and that its developer verification is confirmed, then unlock it and wait |
-| `agent_internal_failure` | a fault inside the PC Agent | `devices/collect-logs` |
-| `agent_update_installed` | the PC Agent installed an update and restarted on the new version (level info) | nothing to fix; confirm the version with `list_device_agent_updates` |
-| `agent_update_failed` | a PC Agent update did not finish; `cause` says where: `download_failed`, `download_mismatch` (the download did not match and nothing was installed), `updater_unavailable`, `updater_not_started`, `updater_refused`, `update_busy`, `install_failed`, `install_incomplete`, `install_interrupted`, `relaunch_failed` | `devices/agent-update`. After `install_failed`, `install_incomplete` or `install_interrupted` the PC may have no working agent: ask the user to install it again (`devices/agent-update` step 3). After `relaunch_failed`, ask the user to open the agent |
-`cause` and `stage` narrow it further (for example stage `developer_verification` or `wda_install`). They are the
-agent's own labels: report them in plain words, never as a certain root cause.
+| `wda_assignment_missing` | no automation build assigned to the phone | read the **WDA app** card in `device_detail`. Not requested yet: ask the user to press **Request setup** only after their yes (`devices/automation-bridge` step 3). Already requested: waiting for the manager or Apple is not a fault |
+| `wda_assignment_rate_limited` | the agent asked for the assignment too often and is backing off | `wait_seconds` a few minutes, read again; nothing on the PC to fix |
+| `wda_install_failed`, `wda_launch_failed`, `wda_proxy_timeout`, `wda_proxy_rejected` | the automation link on the phone could not be installed, started or reached | read `device_detail`, fix the prerequisite that is not ready (USB `devices/phone-not-detected`, tunnel `devices/tunnel-down`, screen `devices/phone-locked`; Trust and Developer Mode are the user's touches), then `devices/automation-bridge` |
+| `developer_service_unavailable` | the phone's developer service did not answer | read `device_detail` (tunnel, developer disk, Developer Mode); fix the tunnel yourself (`devices/tunnel-down`); ask the user to keep the phone unlocked and on and to check Developer Mode |
+| `tunnel_start_failed`, `tunnel_proof_failed` | the phone connection (tunnel) did not start or was not proven | `devices/tunnel-down`: you run the typed restart there (`host_deps_action`), then read again |
+| `fixed_flow_rejected` | one of Titan's built-in phone routines (network reset, VPN connect, app install, photo share) was refused | read `cause` below; fix what it names; never repeat the routine blindly |
+| `app_not_installed` | a required app is not on the phone | `devices/installed-apps`; the user installs the app on the phone, then you read again |
+| `phone_offline_or_unverified` | the phone could not be verified, usually no internet on the phone or Developer verification not confirmed | read `get_device_screen` and `device_detail`; check the PC's own network (`devices/offline-or-flapping`); the entry's remedy `phone_internet_and_developer_verification` points the same way: ask the user to check that the iPhone has internet (Wi-Fi or mobile data) and that its developer verification is confirmed, then unlock it and wait |
+| `agent_internal_failure` | a fault inside the PC Agent | read the agent's local status and log (F7); restart the PC Agent once (`devices/offline-or-flapping`, after F6); still there: the Desktop zip |
+| `agent_update_installed` | the PC Agent installed an update and restarted on the new version (level info) | nothing to fix; confirm the version with `list_device_agent_updates` and `get_host_deps` |
+| `agent_update_failed` | a PC Agent update did not finish | the `cause` decides: `devices/agent-update` has the one next step for each. This page does not restate it |
+
+## What `cause` says
+They are the agent's own labels: report them in plain words, never as a certain root cause.
+| `cause` | plain meaning | you do |
+|---|---|---|
+| `no_build_assigned` | Titan has not assigned an automation build to this phone | the `wda_assignment_missing` row |
+| `rate_limited` | the agent was told to slow down | wait and read again |
+| `timeout`, `transport` | no answer in time, or the connection broke | read `device_detail` and the PC's network (`devices/offline-or-flapping`); fix the part that is not ready; read again |
+| `verification_failed` | the phone's verification did not pass (usually stage `developer_verification`) | the remedy `phone_internet_and_developer_verification` above |
+| `invalid_session` | the phone's automation session was no longer valid | it reopens by itself: read again; repeats → `devices/automation-bridge` |
+| `invalid_argument` | the agent refused what Titan sent | nothing on the PC to fix and nothing to repeat; it repeats → the Desktop zip |
+| `unsupported` | this phone, iOS or PC cannot do that | say so plainly; no fix |
+| `app_launch_failed` | the app is there but would not open | the user unlocks the phone; read `get_device_screen`; `devices/installed-apps` |
+| `configuration` | a setting on the PC or in the agent is wrong | read `get_host_deps` and the agent's status (F7); fix the row it shows (`devices/host-deps`) |
+| `permission` | the PC refused the agent access to something | read the local log (F7) for what; fix only what `devices/host-deps` or the row names, through F5; nothing matches → the Desktop zip |
+| `io` | a read or write on the PC failed | read the local log (F7) for which; fix only what a guide page names; otherwise the Desktop zip |
+| `app_not_installed` | the app is missing from the phone | the `app_not_installed` row |
+| `phone_offline_or_unverified` | the phone could not be verified | the `phone_offline_or_unverified` row |
+| `unknown` | the agent has no more specific label | read `device_detail` and the local log (F7); fix what they show; two failed rounds → the Desktop zip |
+| `installed` | the update succeeded | the `agent_update_installed` row |
+| `download_failed`, `download_mismatch`, `updater_unavailable`, `updater_not_started`, `updater_refused`, `update_busy`, `install_failed`, `install_incomplete`, `install_interrupted`, `relaunch_failed` | the ways a PC Agent update fails | `devices/agent-update`: its table gives the one next step. `download_mismatch` never means accept the file |
+
+## What `stage` says
+Where in the chain the agent stopped. Fix the stage's own page, then read again.
+- `assignment` — the build assignment: `devices/automation-bridge` step 3.
+- `inventory` — reading the phone's app list: the phone connection (`device_detail`; `devices/phone-not-detected`).
+- `required_app` — a required app is missing: `devices/installed-apps`.
+- `developer_verification` — the phone's developer verification: the remedy `phone_internet_and_developer_verification`.
+- `wda_install`, `wda_launch`, `wda_proxy` — the automation link: `devices/automation-bridge`.
+- `tunnel_start`, `tunnel_proof` — the phone connection: `devices/tunnel-down`.
+- `fixed_flow` — one of Titan's built-in routines: read its `cause`.
+- `snapshot_settings` — the agent could not read the phone's settings: read `device_detail`, then its `cause`.
+- `agent_runtime` — the agent itself: the `agent_internal_failure` row.
+- `agent_update` — a PC Agent update: `devices/agent-update`.
 
 ## When it does not help
-Empty list, or only entries that do not match the symptom: say plainly that Titan has no recorded cause, then
-`devices/collect-logs` and Titan support. Do not guess a cause and do not repeat actions to provoke one.
+Empty list, an old one, or only entries that do not match the symptom: read the PC locally yourself (F7: the agent's
+status, its live log, the process and the tunnel) and fix what shows. If that finds nothing either, say plainly that Titan
+has no recorded cause, build the Desktop zip (`devices/collect-logs`) and tell the user to send it to their manager. Do not guess a cause and do not repeat
+actions to provoke one.

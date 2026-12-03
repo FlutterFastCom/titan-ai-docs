@@ -2,7 +2,7 @@
 id: devices/pasted-ai-prompt
 audience: both
 intents: [ask ai, спросить ии, copy prompt for ai, скопировать запрос для ии, pasted prompt, copied prompt, my iphone in titan has a problem, с моим iphone в titan проблема, why is the tunnel down, почему не работает туннель, why doesn't work on my computer, почему не работает на моём компьютере, problem codes, коды проблемы]
-tools: [device_detail, list_devices, get_host_deps]
+tools: [device_detail, list_devices, get_host_deps, host_deps_action]
 ---
 # The user pasted a prompt from a Titan magic-wand button
 
@@ -48,25 +48,27 @@ Phone prompts name the check (or carry Titan's own sentence), never a code. Rout
 | "PC Agent can’t see this phone right now." / «ПК Агент сейчас не видит этот телефон.», "Titan can’t see phones on this computer right now." / «Titan сейчас не видит телефоны на этом компьютере.», "Observability lost" / «Наблюдение недоступно», "Not sure the phone is connected. Check the cable and unlock it." / «Непонятно, подключён ли телефон. Проверьте кабель и разблокируйте его.» | `devices/offline-or-flapping` — it is not gone |
 | any other sentence in quotes | read `device_detail` and route on its issue code via `devices/device-states` |
 
-## PC problems (a Systems row) → what to do
+## PC problems (a Systems row) → what you do
 `Problem codes` lists, in order: the row id, the row state, Titan's message (may be a sentence with odd
 underscores, e.g. `_python not found`), the reason, then the last command result. Row ids: `python`, `pmd3`, `sidecar_deps` (screenshot
-packages), `tunneld`, `screenshot_daemon`, `ffmpeg`, `amds` (Windows), `wintun` (Windows), `usbmux` (Linux). Start with
-`devices/host-deps`; the codes below narrow it.
-| code | means | do |
+packages), `tunneld`, `screenshot_daemon`, `ffmpeg`, `amds` (Windows), `wintun` (Windows), `usbmux` (Linux). You fix it
+yourself; the shared rules F1–F8 are in `devices/fix-on-the-pc`. Start with `devices/host-deps`; the codes below narrow
+it. After each fix read `get_host_deps` again. Two failed rounds on one problem: the Desktop zip (`devices/collect-logs`).
+| code | means | you do |
 |---|---|---|
-| `remediation_failed` | Titan's own install or start did not work | read `get_host_deps` again; one retry with the row's button; then the system branch of `devices/host-deps` |
-| `probe_failed` | the check itself failed | ask the user to press **Check** / **Проверить** on that row; if it repeats, `devices/collect-logs` |
-| `pkexec_not_found`, `denied` | no admin rights, or the user did not approve the password prompt | ask the user to press the row's button again and approve the system password prompt |
-| `manual_fallback`, `unsupported_on_host` | Titan cannot do this step on this computer | the system branch of `devices/host-deps` (Windows/Mac: reinstall the PC Agent with the current installer) |
-| `python_missing` | Python is missing, so packages cannot install | fix the `python` row first |
-| `invalid_install_location` | Titan's Python is in a place Titan cannot use | reinstall the PC Agent with the current installer |
+| `remediation_failed` | Titan's own install or start did not work | read `get_host_deps` again; then one `host_deps_action` for that row (only tunneld start or restart, pmd3, sidecar_deps or ffmpeg install), or that row's terminal fix from its page or its `commands` in `get_host_deps`; then `devices/host-deps` |
+| `probe_failed` | the check itself failed | read the PC locally (F7), then the row's fix in `devices/host-deps` |
+| `pkexec_not_found` | the Linux administrator-prompt helper (`pkexec`) is not installed, so no prompt could be shown | use F5's Windows or macOS form, or `sudo -n`; otherwise the user runs the line you give them |
+| `denied` | the user refused the administrator prompt | say once what it was for and ask once whether to try again; no, or a second refusal: stop |
+| `manual_fallback`, `unsupported_on_host` | Titan cannot do this step on this computer | reinstall the PC Agent yourself with G1 (`devices/agent-update`); Linux: no installer is published — say so and stop |
+| `python_missing` | Python is missing, so packages cannot install | fix the `python` row first (`devices/host-deps`) |
+| `invalid_install_location` | Titan's Python is in a place Titan cannot use | reinstall by G1 (`devices/agent-update`) |
 | `busy` | a command is already running | wait about a minute, read again |
-| `generic`, `unknown` | no specific result | read `get_host_deps` again; then `devices/collect-logs` |
-| `no_candidate_qualified` | screenshots need a supported Python | fix `python` first |
-| `asset_missing` | screenshot files are missing | reinstall the PC Agent |
-| `port_occupied_unhealthy` | another program blocks screenshots | restart the PC Agent |
-| `restart_budget_exhausted` | the screenshot service keeps stopping | `devices/collect-logs` before anything else |
+| `generic`, `unknown` | no specific result | read `get_host_deps` again, then the PC locally (F7); fix what it shows; two failed rounds → the Desktop zip |
+| `no_candidate_qualified` | screenshots need a supported Python | fix the `python` row first (`devices/host-deps`) |
+| `asset_missing` | screenshot files are missing | reinstall by G1 (`devices/agent-update`) |
+| `port_occupied_unhealthy` | another program blocks screenshots | `devices/host-deps` (`screenshot_daemon`) |
+| `restart_budget_exhausted` | the screenshot service keeps stopping | `devices/host-deps` (`screenshot_daemon`): the logs first, then one restart |
 
 ## Screen names in the prompt
 | prompt says (EN / RU) | means |
@@ -81,5 +83,5 @@ packages), `tunneld`, `screenshot_daemon`, `ffmpeg`, `amds` (Windows), `wintun` 
 
 ## How to answer
 Follow `assistant/how-to-work`: one short paragraph, plain words, the user's language, one next step. The prompt contains IDs and
-codes because the user copied them — still do not repeat them back. Say what is wrong in their words ("the phone
-connection dropped") and the one thing to do now.
+codes because the user copied them — still do not repeat them back. Say what you are doing about it in their words ("I'm
+restarting the phone connection on your PC") and, one step at a time, the one thing you need from them, if any.

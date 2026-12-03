@@ -34,8 +34,6 @@ exactly as written. A label not listed here: describe where it is instead of tra
 | Change computer | Сменить компьютер |
 | Change nickname | Изменить никнейм |
 | Change password | Сменить пароль |
-| Check | Проверить |
-| Check again | Проверить / Проверить снова |
 | Checking systems. | Проверяем системы. |
 | Clear search | Очистить поиск |
 | Close | Закрыть |
