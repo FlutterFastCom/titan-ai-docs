@@ -60,7 +60,6 @@ exactly as written. A label not listed here: describe where it is instead of tra
 | Download PC Agent | Скачать ПК Агент |
 | Encoder | Кодировщик |
 | Filter | Фильтр |
-| Fix in Systems | Исправить в Системах |
 | For developers | Для разработчиков |
 | Forget phone | Забыть телефон |
 | Forgot password? | Забыли пароль? |

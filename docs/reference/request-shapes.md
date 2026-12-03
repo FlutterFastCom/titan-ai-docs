@@ -190,6 +190,12 @@ one of:
 - `path`: string[]
 - `ruleRef`: EmailOtpRuleRefDto
 
+## HostDepAction
+- "install" | "start" | "restart"
+
+## HostDependencyIdSchema
+- "python" | "pmd3" | "sidecar_deps" | "tunneld" | "screenshot_daemon" | "amds" | "wintun" | "ffmpeg" | "usbmux" | "unknown"
+
 ## InheritArg
 - `inherit`: string
 
