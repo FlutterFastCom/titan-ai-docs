@@ -28,7 +28,7 @@ in `devices/fix-on-the-pc`.
    - **macOS:** there is no terminal fix; the typed action in step 3 is the only one.
 5. **No terminal on that PC:** give the user the one exact line (F2), then read again.
 6. **You:** read again; a started command is not a fixed tunnel — wait until the tunnel shows ready.
-7. Two failed rounds: `devices/collect-logs` (it includes the tunnel service's own log folder on Windows).
+7. Two failed rounds: `devices/collect-logs` with the `tunnel` preset.
    `devices/agent-diagnostics` may name the failing step. Don't keep restarting.
 
 Never start a tunnel or Python by hand, and never run `schtasks /end` on Titan's task (F4).

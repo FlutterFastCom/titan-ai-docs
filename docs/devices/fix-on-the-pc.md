@@ -26,7 +26,9 @@ on the desk — tell me when you have."
 
 ## F2 — Order
 1. **Read.** `device_detail`, `get_host_deps` (check freshness first: an offline agent shows its last known rows),
-   `list_agent_diagnostics` (no device filter for a PC problem). With a terminal on the PC, also the local evidence (F7).
+   `list_agent_diagnostics` (no device filter for a PC problem). With a terminal on the PC, when these do not show the
+   cause or the agent is offline, run the log collector and read its `STATE.json` first (`devices/collect-logs`); then
+   the local evidence (F7) a page names.
 2. **Typed fix.** `host_deps_action`, from any assistant, for exactly five pairs: tunneld + start, tunneld + restart,
    pmd3 + install, sidecar_deps + install, ffmpeg + install. Send no other pair.
 3. **Everything else.** A terminal command, only on the same PC (F3), only from F4.
@@ -66,6 +68,9 @@ runs and batches (`list_user_runs`, `list_queues`). If any is running on a phone
 and wait for yes. Otherwise just do it, with one line first: "I'm restarting the phone connection on your PC."
 
 ## F7 — Local evidence (read-only)
+The log collector (`devices/collect-logs`) reads all of this at once into `STATE.json` and the zip: run it for a full
+read of the PC. The lines below are for the one quick read a page names.
+
 | | Windows (PowerShell) | macOS | Linux |
 |---|---|---|---|
 | agent run logs | `$env:APPDATA\titan-agent\logs\runs` | `~/Library/Application Support/titan-agent/logs/runs` | `${XDG_DATA_HOME:-$HOME/.local/share}/titan-agent/logs/runs` |
