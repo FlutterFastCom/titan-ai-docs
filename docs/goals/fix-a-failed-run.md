@@ -33,14 +33,21 @@ tools: [list_agent_diagnostics, list_device_apps, list_user_runs, get_user_run, 
    - the run has a refusal code → it names the cause, also when the class is `platform` or `unclear`:
      `phone_limit_exceeded` = the account has more phones than its plan allows, so Titan stopped the run ("Remove phones
      in **Devices** until you are within your plan, or change the plan in **Settings → Billing**; then run it again");
-     `retry_budget_exhausted` = Titan gave up after repeated recovery tries (`executor_retry_exhausted` above; offer
-     `devices/collect-logs`); `phone_return_timeout` = the phone did not come back in time (`devices/offline-or-flapping`);
+     `retry_budget_exhausted` = Titan gave up after repeated recovery tries (`executor_retry_exhausted` above; the
+     Desktop zip, step 6); `phone_return_timeout` = the phone did not come back in time (`devices/offline-or-flapping`);
      `strategy_access_revoked`, `strategy_unavailable`, `run_inputs_missing`, `invalid_resource_binding`,
      `resource_row_not_found`, `resource_row_revision_conflict`, `resource_schema_version_mismatch` → `explain/errors`;
      any other → `explain/codes-run-tools`.
    No refusal code explains it and the class is `platform` / `unclear`: say plainly that Titan has no recorded cause,
-   read the phone and PC evidence and fix what you can (`devices/fix-on-the-pc`); after two failed rounds build the
-   Desktop zip for their manager (`devices/collect-logs`). Plan changes and removing phones stay the user's decisions,
-   with confirmation. Never guess a cause.
+   read the phone and PC evidence and fix what you can (`devices/fix-on-the-pc`). Plan changes and removing phones
+   stay the user's decisions, with confirmation. Never guess a cause.
 5. Never just retry the same run unchanged more than once. A step marked as posting must not be repeated before you
    checked whether it already posted.
+6. A run failed and you did not fix it: build the Desktop zip for their manager (`devices/collect-logs`) before you
+   finish, without waiting for a second round and without asking first, then tell them to send it to their manager.
+   Not fixed includes a cause you named but could not remove — a screen left over from another app, a dropped AI
+   connection, a check before sending that keeps failing — and a failure with no recorded cause. A run is fixed only
+   when you changed its cause and a later run of the same strategy on that phone got past the point where it failed.
+   One zip covers every failed run before it, however many; build another only for a run that failed after it.
+   A run stopped by `phone_limit_exceeded`, `strategy_access_revoked`, `strategy_unavailable`, `run_inputs_missing`,
+   `invalid_resource_binding` or a `resource_*` code needs no zip: the PC logs hold nothing about those.

@@ -36,11 +36,12 @@ instructions (`build/7-improve-it`); for a shared strategy say "This needs a fix
 ## Titan-side failure (any call or tool)
 | code | meaning |
 |---|---|
-| `internal_error` | something failed on Titan's side; it can come back as a tool reply inside a run or as a plain error on any call. It is not the user's doing: say "this is a problem on Titan's side, not yours", read the current state again before anything else, retry only a read, never repeat a write that may already have applied, and offer `devices/collect-logs` |
+| `internal_error` | something failed on Titan's side; it can come back as a tool reply inside a run or as a plain error on any call. It is not the user's doing: say "this is a problem on Titan's side, not yours", read the current state again before anything else, retry only a read, never repeat a write that may already have applied, and offer `devices/collect-logs`; when it failed a run you could not fix, build that zip (`goals/fix-a-failed-run` step 6) |
 
 ## Run-record faults (on a failed run, as its refusal code)
 Titan's own bookkeeping of a run failed; none of these is the user's doing and none can be fixed with your tools. Say
-plainly "this is a problem on Titan's side, not yours", do not retry around it, and offer `devices/collect-logs`.
+plainly "this is a problem on Titan's side, not yours", do not retry around it, and build the Desktop zip
+(`devices/collect-logs`, `goals/fix-a-failed-run` step 6).
 | code | meaning |
 |---|---|
 | `invalid_attempt_evidence` | a step's record failed Titan's own consistency check |
