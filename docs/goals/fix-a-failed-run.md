@@ -38,7 +38,9 @@ tools: [list_agent_diagnostics, list_device_apps, list_user_runs, get_user_run, 
      `strategy_access_revoked`, `strategy_unavailable`, `run_inputs_missing`, `invalid_resource_binding`,
      `resource_row_not_found`, `resource_row_revision_conflict`, `resource_schema_version_mismatch` → `explain/errors`;
      any other → `explain/codes-run-tools`.
-   No refusal code explains it and the class is `platform` / `unclear`: say plainly that Titan has no recorded cause and
-   that Titan support has to look; offer `devices/collect-logs`. Never guess a cause.
+   No refusal code explains it and the class is `platform` / `unclear`: say plainly that Titan has no recorded cause,
+   read the phone and PC evidence and fix what you can (`devices/fix-on-the-pc`); after two failed rounds build the
+   Desktop zip for their manager (`devices/collect-logs`). Plan changes and removing phones stay the user's decisions,
+   with confirmation. Never guess a cause.
 5. Never just retry the same run unchanged more than once. A step marked as posting must not be repeated before you
    checked whether it already posted.

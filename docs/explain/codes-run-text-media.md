@@ -29,7 +29,7 @@ whether it already posted.
 | `picker_map_missing` | the run tried to tap photo numbers before the picker was scanned (a step-order problem) | no | shared strategy: "This needs a fix by the person who made the strategy." | — |
 | `picker_ids_missing` | none of the photo numbers it tried to tap exist in the last scan | run again | — | — |
 | `music_panel_unavailable` | Titan could not take a picture of the music panel, so it could not choose a sound | check the phone, run again | "Keep the phone unlocked and awake while it posts." | — |
-| `encoder_unavailable` | the PC Agent has not reported a working video converter for its current session, so videos cannot be prepared | `get_host_deps` to see what the PC lacks | "Please restart the Titan PC Agent so it can prepare videos, and tell me if it still fails." | if it still fails |
+| `encoder_unavailable` | the PC Agent has not reported a working video converter for its current session, so videos cannot be prepared | read the ffmpeg row of `get_host_deps`; fix it with `host_deps_action` ffmpeg+install or, for Titan's packaged copy, per `devices/host-deps`; if the row is ok, restart the PC Agent yourself once (`devices/offline-or-flapping`, F6) and read again | nothing | if it still fails |
 
 ## The post
 | code | meaning | can you fix it | ask the user | only Titan |

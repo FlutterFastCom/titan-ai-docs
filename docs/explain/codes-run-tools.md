@@ -31,7 +31,7 @@ instructions (`build/7-improve-it`); for a shared strategy say "This needs a fix
 ## Phone flag
 | code | meaning | can you fix it | ask the user |
 |---|---|---|---|
-| `presence_uncertain` | the PC Agent cannot currently confirm the phone is plugged in | `device_detail` (`devices/index`) | "Please check the phone's cable and that the PC Agent is running." |
+| `presence_uncertain` | the PC Agent cannot currently confirm the phone is plugged in | `device_detail` and, with a terminal, the cable check of `devices/phone-not-detected` | only when that check shows no phone, or you have no terminal: "Please check the phone's cable and unlock it." |
 
 ## Titan-side failure (any call or tool)
 | code | meaning |
