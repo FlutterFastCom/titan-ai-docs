@@ -24,7 +24,7 @@ Say "batch", never "queue". Read `get_queue_status` before deciding what to do n
 | `run_queue_item_not_requeueable` | the item cannot be put back in the plan in its state | re-read `list_queue_items` | — | — |
 | `run_queue_worker_not_found` | that phone is not part of this batch | re-read `list_queue_workers` | — | — |
 | `run_queue_worker_status_conflict` | that phone cannot be paused or resumed in its current state | re-read `list_queue_workers` | — | — |
-| `run_queue_worker_unavailable` | on start or resume: a phone chosen for the batch is not available; on requeue: none of the batch's original phones is available to take the work | no | "None of the phones in that batch is free or connected. Please check they're plugged in and the PC Agent is running." (`devices/index`) | — |
+| `run_queue_worker_unavailable` | on start or resume: a phone chosen for the batch is not available; on requeue: none of the batch's original phones is available to take the work, or the phone assigned to that item is held (even when another original phone is free) | no | "None of the phones in that batch is free or connected. Please check they're plugged in and the PC Agent is running." (`devices/index`) | — |
 | `run_queue_unavailable` | Titan could not process the batch request just now | transient: wait, read state, retry once | — | if it persists |
 
 A stopped batch whose stop reason in `list_queues` is `phoneLimitExceeded` was stopped for good by Titan: the account has

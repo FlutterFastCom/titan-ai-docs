@@ -3,7 +3,7 @@ id: build/5-run-it
 audience: both
 intents: [run settings, test run, start, run on phone]
 tools: [list_releases, get_release_run_inputs, get_release_input_options, create_strategy_preset, list_devices, list_adapter_options, get_run_requirements, create_run, play_run]
-error_codes: [run_create_operation_conflict, run_inputs_missing, invalid_run_inputs, run_args_invalid, resource_row_not_found, resource_schema_version_mismatch, resource_row_revision_conflict, resource_in_use, device_not_ready, phone_limit_exceeded, supervision_required, supervision_unconfirmed, strategy_access_revoked, strategy_unavailable, run_already_running, run_not_playable]
+error_codes: [run_create_operation_conflict, run_inputs_missing, invalid_run_inputs, run_args_invalid, resource_row_not_found, resource_schema_version_mismatch, resource_row_revision_conflict, account_in_use, resource_in_use, device_not_ready, phone_limit_exceeded, supervision_required, supervision_unconfirmed, strategy_access_revoked, strategy_unavailable, run_already_running, run_not_playable]
 ---
 # Step 5 — run settings and the first run
 
@@ -36,7 +36,8 @@ Confirm before starting anything that posts or changes accounts.
 |---|---|
 | `run_inputs_missing`, `invalid_run_inputs`, `run_args_invalid` | a run setting is missing or wrong → ask for / fix it |
 | `resource_row_not_found`, `resource_schema_version_mismatch`, `resource_row_revision_conflict` | the chosen account/post changed or is gone → pick it again |
-| `resource_in_use` | that account is busy in another run → wait or pick another |
+| `account_in_use` | that account is busy in another run → wait or pick another |
+| `resource_in_use` | a different required resource (not an account) is already in use → read the resource it names, then wait or pick another |
 | `device_not_ready` | the phone is not ready → `devices/index` |
 | `app_not_installed`, `app_choice_required` (in the run's steps) | the app is missing, or two approved versions are installed → `devices/installed-apps` |
 | `phone_limit_exceeded` | the account has more phones than its plan allows → "Remove phones in **Devices** until you are within your plan, or change the plan in **Settings → Billing**." |

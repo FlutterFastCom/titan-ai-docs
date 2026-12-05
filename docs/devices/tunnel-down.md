@@ -13,8 +13,9 @@ in `devices/fix-on-the-pc`.
 1. **You:** `device_detail` and `get_host_deps`; USB and trust must be fine first (otherwise
    `devices/phone-not-detected`). **User:** "Keep the phone plugged in, unlocked and awake."
 2. **Wait for Titan's own recovery.** It checks every few seconds and tries at most twice in five minutes, so give it
-   about 2 minutes, then look again — unless `list_agent_diagnostics` already shows it gave up (`tunnel_start_failed` /
-   `tunnel_proof_failed`): then go straight on. On Windows the PC Agent also checks the tunnel service when it starts: it
+   about 2 minutes, then look again. `list_agent_diagnostics` may show `tunnel_start_failed` / `tunnel_proof_failed`: each entry is one
+   failed start or proof, not proof that the recovery has used up its tries, so keep waiting until the 2 minutes are over;
+   then go straight on if the tunnel is still down. On Windows the PC Agent also checks the tunnel service when it starts: it
    leaves a healthy one alone and starts one that is verified stopped.
 3. **Typed fix, on every system:** `host_deps_action` for tunneld with restart (or with start when the row shows it
    stopped), after the running-work check (F6). Read again.

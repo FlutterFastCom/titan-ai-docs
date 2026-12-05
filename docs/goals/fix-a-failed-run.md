@@ -10,12 +10,13 @@ tools: [list_agent_diagnostics, list_device_apps, list_user_runs, get_user_run, 
 2. Did it even start? A refusal before start (inputs, phone not ready, access) → `explain/errors` and the run's
    fix list in `build/5-run-it`. Phone problems → `devices/index`.
 3. Failed during a step: `list_activity`, `get_user_message_screenshot` for what the phone showed then (a stored
-   picture — for what it shows NOW use `get_device_screen`); for the user's own
-   strategies `read_run_transcript` for what the AI tried (`build/6-check-the-result`).
+   picture — for what it shows NOW use `get_device_screen`); `read_run_transcript` for
+   what the AI tried — a regular user needs to own the whole strategy chain; a granted administrator can read the full
+   transcript of a run they own, even on someone else's strategy (`build/6-check-the-result`).
    A failed run's detail also carries a safe diagnosis — read it before guessing:
    - `failureClass`: `inputs` (a setting, account, AI service or proxy is wrong; `input` says which kind and field),
      `strategy` (the steps need a fix), `platform` (a Titan or phone-side fault), `unclear`. Its `code` can be
-     `ai_action_limit` (the AI step ran out of actions) or `executor_retry_exhausted` (Titan gave up after repeated
+     `ai_action_limit` (one AI reply sent too many actions; it does not say the whole step's action budget ran out) or `executor_retry_exhausted` (Titan gave up after repeated
      recovery tries; `executorRecovery` shows the count, at most 3).
    - `lastStepFailure`: where the last failed attempt stopped (a recognised reason and a closed failure label).
    - `lastCommandFailure`: the most recent failed phone command with its `cause` and `stage`

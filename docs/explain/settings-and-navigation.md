@@ -69,7 +69,7 @@ press **Request a new link**. After **Send reset link** the screen says "If an a
 reset link" — it never tells whether the account exists. If nothing arrives, check spam, then check the email address.
 
 **Signed in and wants a new password:** **Settings → User → Password → Reset password**, then **Send link**
-in the box that opens, then steps 2–3. They stay signed in until they set the new password.
+in the box that opens, then steps 2–3. They stay signed in until they set the new password. Setting it also disconnects a linked Google sign-in: the box says so, and the user connects Google again afterwards.
 
 Changing the password does NOT disconnect you: MCP API keys keep working. Never ask the user for their password.
 

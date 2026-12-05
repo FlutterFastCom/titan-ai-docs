@@ -52,7 +52,7 @@ They are the agent's own labels: report them in plain words, never as a certain 
 | `no_build_assigned` | Titan has not assigned an automation build to this phone | the `wda_assignment_missing` row |
 | `rate_limited` | the agent was told to slow down | wait and read again |
 | `timeout`, `transport` | no answer in time, or the connection broke | read `device_detail` and the PC's network (`devices/offline-or-flapping`); fix the part that is not ready; read again |
-| `verification_failed` | the phone's verification did not pass (usually stage `developer_verification`) | the remedy `phone_internet_and_developer_verification` above |
+| `verification_failed` | a verification did not pass: usually the phone's (stage `developer_verification`); at stage `wda_install` it can mean the automation build Titan assigned failed its SHA-256 check | stage `developer_verification`: the remedy `phone_internet_and_developer_verification` above · stage `wda_install`: use the stage and any `remedy` before sending the user to Developer verification |
 | `invalid_session` | the phone's automation session was no longer valid | it reopens by itself: read again; repeats → `devices/automation-bridge` |
 | `invalid_argument` | the agent refused what Titan sent | nothing on the PC to fix and nothing to repeat; it repeats → the Desktop zip |
 | `unsupported` | this phone, iOS or PC cannot do that | say so plainly; no fix |

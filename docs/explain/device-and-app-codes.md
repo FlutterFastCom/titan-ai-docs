@@ -3,7 +3,7 @@ id: explain/device-and-app-codes
 audience: both
 intents: [phone not ready, app not installed, app launch failed, device command failed, not confirmed, may have executed, wda assignment, trust required, vision unavailable, snapshot missing, catalog unavailable, why did the phone action fail]
 tools: [list_devices, device_detail, get_device_screen, device_action, list_device_apps, set_device_app_choice, list_agent_diagnostics, read_run_transcript, wait_seconds]
-error_codes: [device_trust_required, device_command_timeout, device_command_uncertain, device_session_unavailable, device_wrong_state, device_command_rejected, device_vision_unavailable, device_vision_unmeasured, device_screen_unavailable]
+error_codes: [device_trust_required, device_command_timeout, device_command_uncertain, device_session_unavailable, device_wrong_state, device_command_rejected, device_busy, device_result_too_large, device_vision_unavailable, device_vision_unmeasured, device_screen_unavailable]
 ---
 # Phone and app codes — what each means and who can fix it
 
@@ -22,8 +22,10 @@ marked "may have happened": look at `get_device_screen` before doing anything el
 The other guidance codes (`snapshot_stale`, `agent_disconnected`, `usb_detached`, `screen_asleep`) are in
 `devices/device-states`.
 
-`device_trust_required` is the same problem refused while connecting a phone: the PC Agent has already shown the Trust
-question on the phone. After the user taps Trust, connect again once.
+`device_trust_required` is the same problem refused while connecting a phone: Titan has sent a pairing handshake and still has no
+trusted observation; it has no evidence that the Trust question appeared on the phone. After the user taps Trust, connect again once.
+
+`device_busy` is a capacity refusal before dispatch: nothing was sent. `device_result_too_large` can leave an action's effect unknown: read fresh evidence (`get_device_screen`) before any other action.
 
 ## In a run's step replies
 | code | meaning | you can | ask the user | only Titan |

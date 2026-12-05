@@ -95,4 +95,4 @@ user once that the guide may be wrong there.
 
 ## Rate limits
 If a tool answers `mcp_rate_limited`, call `wait_seconds` for the time it says (one call waits at most 30 seconds — split a longer wait), then continue. Do not tell the user
-unless the wait is longer than a minute.
+unless the wait is longer than a minute. If `wait_seconds` itself answers `mcp_wait_rate_limited`, let the retry delay it states pass before you make another wait call.

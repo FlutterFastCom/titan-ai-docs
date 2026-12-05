@@ -19,8 +19,10 @@ another row is blocked on first. After each fix, read `get_host_deps` again unti
   per `devices/agent-update` (never a separate Python, pip, Homebrew or winget install for it); on Linux run the row's
   command from `get_host_deps` through F5. Verify: the row is ok.
 - **pmd3**, **sidecar_deps**, **ffmpeg** — read: the row and its reason. Fix: `host_deps_action` with install for that
-  row. Still broken after it: on Windows and macOS it is Titan's own packaged copy, so reinstall per
-  `devices/agent-update`; on Linux run only a command the row lists, through F5. Verify: the row is ok. After two failed
+  row (the agent refuses typed pmd3 and sidecar_deps installs on macOS, and admits a typed ffmpeg install only on
+  Linux). Still broken after it, or refused: on macOS (and on Windows for pmd3 and sidecar_deps) it is Titan's own
+  packaged copy, so reinstall per `devices/agent-update`; Windows ffmpeg is outside that packaged copy, so run the
+  install command its row lists, through F5; on Linux run only a command the row lists, through F5. Verify: the row is ok. After two failed
   rounds, `devices/collect-logs`.
 - **tunneld** — read: the row and the phone's tunnel state. Fix: `devices/tunnel-down`. Verify: the tunnel shows ready.
 - **wintun** (Windows) — read: the row. Fix: Titan's own packaged copy, so reinstall per `devices/agent-update`.
@@ -33,7 +35,8 @@ another row is blocked on first. After each fix, read `get_host_deps` again unti
   - `asset_missing`, `invalid_install_location` — reinstall per `devices/agent-update`.
   - `port_occupied_unhealthy` — find what holds port 9001: `Get-NetTCPConnection -State Listen -LocalPort 9001` on
     Windows, `lsof -nP -iTCP:9001 -sTCP:LISTEN` on macOS, `ss -ltnp 'sport = :9001'` on Linux. It is Titan's when the
-    owner is the PC Agent from the process line in F7. If it is not Titan's, tell the user which program holds the port
+    owner is the PC Agent from the process line in F7, or Titan's own screenshot sidecar (a separate Python process; on
+    macOS the agent recognises its own sidecar by user, executable and command line). If it is not Titan's, tell the user which program holds the port
     and never kill it. If it is Titan's, restart the PC Agent once: the restart in `devices/offline-or-flapping` (F8
     stop, then its start line).
   - `restart_budget_exhausted` — collect the logs first (`devices/collect-logs`), then one agent restart the same way.

@@ -6,7 +6,7 @@ tools: [list_devices]
 ---
 # Never do these as a connection fix
 
-- **Two PC Agents on one computer or one pairing** — they knock each other offline.
+- **Two PC Agents on one computer or one pairing** — an ordinary second launch on the same local data folder just exits (and may open the running agent's page), but never start a second copy anyway and never share one pairing between independent agents.
 - **A new pairing code "to refresh"** — it cuts the existing connection.
 - **Deleting, editing or sending the agent's sign-in file** (`agent-session.json`) or the whole Titan folder.
 - **Editing, replacing or pip-installing into Titan's installed files**, or weakening permissions, the firewall or

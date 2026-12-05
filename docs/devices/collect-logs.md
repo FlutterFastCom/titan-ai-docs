@@ -85,7 +85,7 @@ conversation (`Remove-Item -LiteralPath '<old path>'` on Windows, `rm '<old path
 | check | means | go to |
 |---|---|---|
 | `sealed_runtime_present` | Titan's packaged Python is missing | reinstall per `devices/agent-update` G1 |
-| `agent_single_instance` | two PC Agents are running | restart the PC Agent once (`devices/offline-or-flapping`); still two: the zip |
+| `agent_single_instance` | `fail`: more than one PC Agent process is running · `warn`: no PC Agent process is running (the process list was readable) | `fail`: restart the PC Agent once (`devices/offline-or-flapping`); still more than one: the zip · `warn`: start the PC Agent (`devices/offline-or-flapping`) |
 | `tunneld_registered`, `tunneld_listening` | the tunnel service is missing or not answering | `devices/tunnel-down` |
 | `tunneld_owner_sealed` | another program holds the tunnel port 49151 | tell the user which program; never kill it (F4); `devices/tunnel-down` |
 | `system_python_on_path` | another Python is on the PATH | nothing by itself; never remove the user's Python |
@@ -105,7 +105,7 @@ there: the PC shows no cause — follow the problem's own page; two failed round
 Run the standard line first, always; the presets cover most asks. For anything else the manager named: run any
 read-only command they named yourself (F4 — never a fix), save its output to a file in a temporary folder, write a list
 file there with one absolute path per line (those output files and any file the manager named), and add the addon
-argument. Put the manager's words in `<request>`. The collector copies only files, scrubs them and refuses Titan's
+argument. Put the manager's words in `<request>`. The collector copies only files (a listed folder is walked within the collector's limits and its permitted files are collected), scrubs them and refuses Titan's
 secret files; it never runs anything from the list.
 
 ## Tell the user

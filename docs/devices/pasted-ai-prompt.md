@@ -49,8 +49,8 @@ Phone prompts name the check (or carry Titan's own sentence), never a code. Rout
 | any other sentence in quotes | read `device_detail` and route on its issue code via `devices/device-states` |
 
 ## PC problems (a Systems row) → what you do
-`Problem codes` lists, in order: the row id, the row state, Titan's message (may be a sentence with odd
-underscores, e.g. `_python not found`), the reason, then the last command result. Row ids: `python`, `pmd3`, `sidecar_deps` (screenshot
+`Problem codes` lists, in order: the row id, the row state, then Titan's message (may be a sentence with odd
+underscores, e.g. `_python not found`) and the reason when the row has them. It does not include the last command result. Row ids: `python`, `pmd3`, `sidecar_deps` (screenshot
 packages), `tunneld`, `screenshot_daemon`, `ffmpeg`, `amds` (Windows), `wintun` (Windows), `usbmux` (Linux). You fix it
 yourself; the shared rules F1–F8 are in `devices/fix-on-the-pc`. Start with `devices/host-deps`; the codes below narrow
 it. After each fix read `get_host_deps` again. Two failed rounds on one problem: the Desktop zip (`devices/collect-logs`).

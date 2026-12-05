@@ -12,7 +12,7 @@ You check and fix this yourself on that PC (F3); the shared rules F1–F8 are in
    Agent is the problem, not the phones.
 2. **Is the agent running?** With a terminal on that PC, read the agent process (F7); on Windows ignore a line with
    `--internal-tunneld-runner`, which is the tunnel.
-   - **Not running → start it, one copy only** (F6 first). A running agent refuses a second copy. Run it from the user's
+   - **Not running → start it, one copy only** (F6 first). An ordinary second launch exits while an agent is running (on macOS a new launch can take over a stale instance). Run it from the user's
      normal (not elevated) shell:
      - Windows (PowerShell): `Get-ChildItem "$env:ProgramData\Microsoft\Windows\Start Menu\Programs" -Recurse -Filter "Titan PC Agent.lnk" | Select-Object -First 1 | ForEach-Object { Invoke-Item $_.FullName }`
      - macOS: `open -a '/Applications/Titan Device Agent.app'`
@@ -33,5 +33,5 @@ line above, then read `get_host_deps` again. A running agent's start line alone 
 **No terminal on that PC:** ask the user to start the agent from the Start menu (Windows) or Applications (Mac), or the way
 they were shown (Linux), and not to open a second one.
 
-Never two agents on one computer, never a new pairing code — two copies on one pairing knock each other offline. A
-leftover lock file is not a problem to delete.
+Never two agents on one computer, never a new pairing code, never one pairing shared by separate agent copies — the local instance lock normally stops a second launch on the same data folder. A
+leftover lock file is not a problem to delete. If a pairing replacement is refused with `agent_pairing_changed`, the current connection is left intact: re-read the agent's state (`get_host_deps`) before interpreting the failure.

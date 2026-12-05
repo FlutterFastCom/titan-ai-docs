@@ -22,8 +22,8 @@ the parts below are what the agent last reported, not what the phone is doing no
 ready; tell the user how old the evidence is ("last heard from it 20 minutes ago") and fix the agent side first
 (`devices/offline-or-flapping`). Titan itself refuses phone commands on last-known evidence: do not act on the phone until
 `lastKnown` is false and readiness is ready.
-Summary counts: `ready` = fresh AND ready; `blocked` = every phone that is not ready (stale and disconnected included);
-`unknown` currently never increments — zero unknown proves nothing.
+Summary counts: `ready` = fresh AND ready; `blocked` = fresh phones that are not ready; `unknown` = every phone without
+fresh evidence (stale, disconnected or no snapshot), so those phones are not counted under `blocked`.
 
 ## The phone's stages
 `detached` (not plugged / not seen) → `attached` → `trust_pending` (user must tap Trust) → `tunnel_starting` →

@@ -3,7 +3,7 @@ id: devices/control-the-phone
 audience: both
 intents: [see the phone screen, what is on the phone, tap on the phone, phone stuck, run stuck, unstick the phone, press home, open app, close app, dismiss popup]
 tools: [get_device_screen, device_action, device_detail, list_devices, list_device_apps, wait_seconds]
-error_codes: [device_command_rate_limited, device_busy, device_command_rejected]
+error_codes: [device_command_rate_limited, device_busy, device_command_rejected, device_command_uncertain, device_session_unavailable, device_result_too_large]
 ---
 # See the phone's screen and act on it
 
@@ -49,13 +49,13 @@ field (for example `/action/x_pct`) and say the allowed range — fix that one v
    Use it to free a stuck run (close a popup, go Home), not while a run is working normally. Actions on one phone are
    carried out one at a time.
 4. **Limits.** Screenshots and actions share the user's phone-command limit. On `device_command_rate_limited`, wait
-   the time it says (`retryAfterSeconds`) with `wait_seconds`, then look again. `device_busy` means the phone is busy
-   with another command and gives no wait time: wait a few seconds, take a new screenshot, then decide. A refused
+   the time it says (`retryAfterSeconds`) with `wait_seconds`, then look again. `device_busy` means the PC Agent's shared
+   command capacity is full (commands for other phones on that agent count too) and gives no wait time: wait a few seconds, take a new screenshot, then decide. A refused
    call (either code) was NOT sent, so sending it after that is not a repeat.
 5. **A refusal can carry a cause.** A failed action may include a `diagnostic` with a closed `cause` and `stage` (for
    example the app is not installed, or the automation link did not answer). `admission` and `inventory` stages mean the
    phone was not asked to do anything; `execution` and `verification` mean it may have done it, so look at a new
-   screenshot first. Meanings: `explain/device-and-app-codes`.
+   screenshot first. `device_command_uncertain`, `device_session_unavailable` and `device_result_too_large` mean the effect is unknown: read fresh evidence (a new screenshot) first, before any other action. Meanings: `explain/device-and-app-codes`.
 6. **Not possible here:** a Back button (iPhones have none — tap the app's own back arrow), opening links or web
    addresses, installing or deleting apps, clearing app data, network reset, VPN, Wi-Fi passwords, erasing the phone.
    Don't promise these; strategies do the bigger jobs.

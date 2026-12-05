@@ -19,7 +19,8 @@ stuck on the wrong screen, not for connection problems (`devices/control-the-pho
    take the phone's UDID (`deviceId`), not the numeric `rowId`.
 2. Check freshness before anything else: an old snapshot is not the phone's current state. A phone whose status says
    `lastKnown` is shown as not ready and its values are the last ones heard (`devices/device-states`). Read the
-   phone's `guidance` list too: it names the one next step.
+   phone's `guidance` list too: it can carry both an assignment hint and a freshness or readiness hint, and a healthy
+   phone with an assignment can have an empty list.
 3. `get_host_deps` — is the PC side healthy?
 
 ## If a phone tool refuses

@@ -10,7 +10,9 @@ Never answer from memory. Read the state in this order, stop at the FIRST row th
 next step in plain words. Do the reads silently — the user only sees your conclusion.
 
 ## The reads (in this order)
-1. `get_device_summary` — counts: total, ready, fresh, stale, disconnected, blocked, unknown.
+1. `get_device_summary` — counts: total, ready, fresh, stale, disconnected, blocked, unknown. It can report ready phones and
+   `overPhoneLimit` together: check the plan limit before saying everything is ready, because it blocks run creation
+   (`phone_limit_exceeded`, `explain/errors`).
 2. `list_device_agent_updates` — any phone whose PC Agent needs an update.
 3. `get_host_deps` — whether the user's PC has what the phone connection needs.
 4. `list_queues` and `list_user_runs` (newest first, a few rows) — anything running, anything that just failed.

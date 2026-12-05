@@ -25,6 +25,7 @@ tools: [preview_queue, create_and_start_queue, create_queue_draft, finalize_queu
    - batch still running (`active`): it stays active and the item runs again soon, by itself;
    - batch finished (`completed`): it becomes `waiting` with all its phones free and does NOT start by itself —
      `resume_queue` starts it again (confirm that too);
+   - a `waiting` batch stays `waiting`: requeueing another item does not start its phones again;
    - a `ready` or `paused` batch keeps its status.
 
 ## The `args` list — copy these shapes
@@ -37,13 +38,13 @@ Every type is spelled out in the tool's own input schema (`QueueArgRequest`, `Qu
 - `path` is `[]` (or left out) for an input of the whole strategy. A saved-resource input inside a called strategy can also show `path: []`, so never judge from `path` whether an input can drive — read `canBeDriver`.
 
 **Exactly ONE entry is the driver** (`mode: "driver"`): one run per value in its `values`. It must be an input of the whole strategy (`canBeDriver` true).
-A batch with no driver is refused, even when every other input is filled.
+A direct batch (`preview_queue`, `create_and_start_queue`) with no driver is refused, even when every other input is filled. A progressive draft can be created without a driver (`create_empty_queue_draft`) and given one before `finalize_queue_draft`.
 If the strategy has a single input (for example only a product description), that input IS the driver: list the same text once per run you want.
 Every other input of the whole strategy must be listed too, as `fixed` (same value for every run) or `cycle` (rotate through a list) — even an optional one.
 
 **Each value** is one of:
 - typed text: `{ "kind": "manual", "value": "…" }`
-- a picked row (account, post …): `{ "kind": "entity", "rowId": 123 }`
+- a picked row of another kind of list: `{ "kind": "entity", "rowId": 123 }`. Accounts, posts, descriptions and Wi-Fi profiles are never picked this way: send them as a saved resource (next line).
 - a saved resource: `{ "kind": "resource", "typeId": "…", "schemaVersion": 1, "rowId": "…" }`. Build it from two
   reads — an option alone is NOT enough: `typeId` and `schemaVersion` come from that input in
   `get_release_run_inputs` (its `typeId` / `schemaVersion`), and `rowId` comes from the chosen option of
@@ -72,8 +73,8 @@ One run per account, with the same caption on every run:
 ```json
 "args": [
   { "selector": "<account selector>", "mode": "driver", "values": [
-    { "value": { "kind": "entity", "rowId": 501 } },
-    { "value": { "kind": "entity", "rowId": 502 } }
+    { "value": { "kind": "resource", "typeId": "<account typeId>", "schemaVersion": 1, "rowId": "<account rowId 1>" } },
+    { "value": { "kind": "resource", "typeId": "<account typeId>", "schemaVersion": 1, "rowId": "<account rowId 2>" } }
   ] },
   { "selector": "<caption selector>", "mode": "fixed", "value": { "kind": "manual", "value": "<caption>" } }
 ]

@@ -3,11 +3,12 @@ id: explain/errors
 audience: both
 intents: [error, failed, refused, not allowed, what does this error mean, why can't I]
 tools: [wait_seconds]
-error_codes: [access_not_granted, api_key_invalid, api_key_route_forbidden, mcp_rate_limited, strategy_authoring_disabled, run_inputs_missing, invalid_resource_binding, resource_row_not_found, resource_in_use, device_not_ready, phone_limit_exceeded, device_trust_pending, usb_detached, screen_asleep, tunnel_failed, wda_not_ready, snapshot_stale, agent_disconnected, strategy_access_revoked, strategy_unavailable, strategy_not_found, bulk_conflict, resource_timeout, run_queue_draft_incomplete, run_queue_limit_exceeded, run_queue_worker_cap_exceeded, run_queue_worker_device_unavailable, user_proxy_dead, publish_post_invalid, payload_too_large, retry_budget_exhausted, phone_return_timeout]
+error_codes: [access_not_granted, api_key_invalid, api_key_route_forbidden, mcp_rate_limited, mcp_wait_rate_limited, strategy_authoring_disabled, run_inputs_missing, invalid_resource_binding, resource_row_not_found, account_in_use, resource_in_use, device_not_ready, phone_limit_exceeded, device_trust_pending, usb_detached, screen_asleep, tunnel_failed, wda_not_ready, snapshot_stale, agent_disconnected, strategy_access_revoked, strategy_unavailable, strategy_not_found, bulk_conflict, resource_timeout, run_queue_draft_incomplete, run_queue_limit_exceeded, run_queue_worker_cap_exceeded, run_queue_worker_device_unavailable, user_proxy_dead, publish_post_invalid, payload_too_large, retry_budget_exhausted, phone_return_timeout]
 ---
 # Errors in plain words
 
-A refusal answers `{status, error:{code, message, issues}}`. Read `issues` — it points at the exact field. Never show
+A refusal answers `{status, error:{code, message}}`; `issues` is optional, and some refusals add diagnostics, conflicts or a
+retry delay instead. When `issues` is there, read it — it points at the exact field. Never show
 the code to the user; say the plain meaning and do the fix.
 
 ## Access and sign-in
@@ -20,6 +21,7 @@ the code to the user; say the plain meaning and do the fix.
 | `api_key_route_forbidden` | — | this action isn't available through a key (often admin-only); don't retry |
 | `strategy_authoring_disabled` | "Your account isn't allowed to build strategies yet." | an administrator must enable it; offer to run shared strategies meanwhile |
 | `mcp_rate_limited` | (nothing unless long) | `wait_seconds` for `retryAfterSeconds` (split into ≤30 s waits), then continue |
+| `mcp_wait_rate_limited` | (nothing unless long) | the wait itself was limited: let its `retryAfterSeconds` pass before you call `wait_seconds` again |
 
 ## Running
 | code | say | do |
@@ -27,7 +29,8 @@ the code to the user; say the plain meaning and do the fix.
 | `run_inputs_missing` | "It still needs <the account / post / text>." | ask for it or pick it, then start again |
 | `invalid_resource_binding` | depends on the cause — the refusal does not say which | check in turn: a wrong pick (choose the user's own account / post of the right kind); an inbox Titan cannot use as saved (Gmail / Outlook / Yahoo with only a password — `import/accounts`); or the user's yes to reading login codes for this strategy is missing (`get_email_otp_consents` / `set_email_otp_consent`) |
 | `resource_row_not_found`, `resource_row_revision_conflict`, `resource_schema_version_mismatch` | "That <account> changed or was removed." | read it again and re-select |
-| `resource_in_use` | "That account is busy in another run." | wait, or use another account |
+| `account_in_use` | "That account is busy in another run." | wait, or use another account |
+| `resource_in_use` | "Something this run needs is already in use." | read the resource information the refusal returns, then wait or pick another |
 | `device_not_ready`, `snapshot_stale`, `agent_disconnected` | "Your phone isn't ready right now." | `devices/index` |
 | `phone_limit_exceeded` | "You have more phones than your plan allows, so Titan stopped work on all of them." | "Remove phones in **Devices** until you are within your plan, or change the plan in **Settings → Billing**." Then start again. If Titan says a phone is in a running queue, stop that batch in **Queues** first |
 | `device_trust_pending`, `usb_detached`, `screen_asleep` | "Unlock the phone / plug it in / tap Trust." | then check again |

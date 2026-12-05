@@ -14,7 +14,7 @@ tools: [list_adapters, list_adapter_options, list_user_presets, list_user_proxie
 | `user_proxy_not_found` | the chosen proxy does not exist or is not the user's | pick from `list_user_proxies` | — | — |
 | `user_proxy_probe_unavailable` | Titan could not check the proxy right now; this does NOT mean the proxy is dead | `wait_seconds`, then `probe_user_proxy` again | — | if it persists |
 | `wifi_not_found` | the chosen Wi-Fi network does not exist or is not the user's | pick from `list_wifis` | — | — |
-| `resource_type_not_installed` | a chosen record (account, post…) is of a kind that is not set up for this account (an old refusal) | pick a current record from `list_resources` and start again | — | — |
+| `resource_type_not_installed` | a chosen record (account, post…) is of a kind that is not set up for this account (a current refusal when a batch's items are edited or its available choices are read) | pick a current record from `list_resources` and start again | — | — |
 
 ## Tool slips inside a run (what Titan's run AI got back)
 You see these in `list_user_run_steps` and `read_run_transcript`. If the user owns the strategy, the cure is the step's
@@ -51,6 +51,8 @@ plainly "this is a problem on Titan's side, not yours", do not retry around it, 
 | `invalid_owner` | a step's record did not belong to the run's owner |
 | `replay_conflict` | a step was recorded twice with different contents |
 | `chat_conflict` | Titan could not attach the run's AI conversation to the step |
+
+`phone_limit_exceeded` is also recorded as a run's refusal code: the account has more phones than its plan allows (`explain/errors` says what to do).
 
 `irreversible_policy`: Titan refused to repeat a step marked as one-time (for example a post): it gets one attempt. It is
 also returned when the step's recorded result does not fit that rule, and the run does not say which. Never re-run it

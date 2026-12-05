@@ -29,8 +29,9 @@ extra input. Use it to learn the exact identifier before `device_action` `launch
   several approved versions installed and none chosen it stops with `app_choice_required` and sends nothing.
 - A strategy's close-app step resolves the app the same way. `device_action` `close_app` does not check the list: it
   sends the identifier you give it.
-- If the phone's list cannot be read, a strategy launch step tries each approved version once and its reply says it
-  used the fallback; look at the screen to see which one opened.
+- If the phone's list cannot be read, a strategy launch step tries at most one launch per approved version, in order. It moves
+  to the next only after a definite "not installed" answer and stops at the first confirmed launch, timeout, rejection,
+  uncertain result or change of scope. Its reply says it used the fallback; look at the screen to see which one opened.
 
 ## Fix `app_choice_required`
 1. `list_device_apps` for that phone. Find the installed approved versions: the refusal also lists them as candidates.

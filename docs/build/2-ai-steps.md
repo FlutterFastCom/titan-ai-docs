@@ -42,4 +42,4 @@ Keep its current version ID: that is the AI step's `promptVersionId`. On `preset
 composition and reconcile — never overwrite blindly.
 
 Every Titan API tool call takes only `path`, `query`, `body` and `idempotencyKey` at the top level; any other top-level
-field is refused. The one exception is `wait_seconds`, which takes exactly `{"seconds": <1..30>}` with no `body`.
+field is refused. Two native tools differ: `wait_seconds` takes exactly `{"seconds": <1..30>}` with no `body`, and `read_titan_guide` takes only an optional top-level `page`.

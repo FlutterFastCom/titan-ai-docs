@@ -16,8 +16,8 @@ run nothing until the user says yes. Then do G1 from `devices/agent-update` your
 read the verified release record (`/v1/public/agent-release`), download the installer, check its size and SHA-256
 (a mismatch is refused), run it elevated, start the agent, and confirm the version from the agent's own page
 (`GET <base>/api/status`). That first-install check is not a fix round. The user only approves the prompt and, on
-Windows, clicks through the installer's window. No terminal on that PC, or no download there: the user takes
-**Download PC Agent** in the web app (**PC Agent** → **Download and open the PC Agent**), with the same steps.
+Windows, clicks through the installer's window. No terminal on that PC, or no download there: the user takes the
+**Download for** button for their system in the web app (**PC Agent** → **Download and open the PC Agent**; **Download PC Agent** is the button on the Devices page's agent-update notice), with the same steps.
 - **Windows:** the installer's last screen has **Launch Titan PC Agent now** ticked; the agent may already be open, so
   read the process (F7) before you start another copy. (Windows 10 or newer, 64-bit.)
   The agent opens no black windows: it sits as a small Titan icon in the taskbar tray (it may be hidden behind the
@@ -46,8 +46,8 @@ You check after each click: `get_host_deps` and `list_devices` until the report 
 from "Not connected" to "Connecting" ("Waiting for PC Agent…") to "Connected".
 - Agent says **"Paired — relaunch to finish"**: "Click **Quit agent**." Then you start the agent again
   (`devices/offline-or-flapping`, one copy only). Don't make a new code.
-- The PC Agent page says **"Offline"** (Home says **"Disconnected"**): the pairing worked; the agent is not running →
-  you start it (`devices/offline-or-flapping`).
+- The PC Agent page says **"Offline"** (Home says **"Disconnected"**): the pairing still exists but the agent is disconnected →
+  check the local process (F7) before deciding whether to start it (`devices/offline-or-flapping`).
 - Only one computer can be linked to an account. A new code on a paired account (**Change computer**, then
   **Replace**) ends the old computer's pairing at once — never do it "to refresh".
 
