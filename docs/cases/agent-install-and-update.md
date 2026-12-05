@@ -1,5 +1,6 @@
 ---
 id: cases/agent-install-and-update
+audience: both
 intents: [agent update, update available, update failed, installer failed, reinstall the agent]
 tools: [list_device_agent_updates, list_agent_diagnostics, get_host_deps]
 ---
@@ -19,14 +20,14 @@ Read this when the agent's release state, an update diagnostic or an installer o
 | local release "update_available" | newer version offered; the agent should show an Update button | UPD02 |
 | local release "update_required" | below the minimum | `devices/agent-update` |
 | local release "unknown" | the agent cannot judge its version; read `list_device_agent_updates` | — |
-| diagnostic `agent_update_installed` | the update installed and the agent restarted — healthy | — |
-| diagnostic `agent_update_failed` (`list_agent_diagnostics`), stage "agent_update" | an update did not finish; the cause decides | rows below |
+| diagnostic `agent_update_installed` | Titan accepts it; current agents do not send it; confirm an update by the agent version (`list_devices`, `agentRelease.currentVersion`) | — |
+| diagnostic `agent_update_failed` | Titan accepts it; current agents do not send it; confirm an update by the agent version (`list_devices`); the cause rows below are meanings from the PC's local update log | — |
 | cause "installed" | the update succeeded | — |
-| cause `download_failed` | no download: network, timeout or disk | `devices/agent-update` table |
-| cause `download_mismatch` | wrong size or hash; nothing installed | `devices/agent-update` table |
-| cause `updater_unavailable`, `updater_not_started`, `updater_refused` | the update helper is missing, did not start or refused | `devices/agent-update` table |
-| cause `install_failed`, `install_incomplete`, `install_interrupted` | the installer did not finish | UPD03 on a Mac, else `devices/agent-update` |
-| cause `update_busy` | another update is running; wait about five minutes | `devices/agent-update` table |
+| cause `download_failed` | no download: network, timeout or disk | `devices/agent-update` G1 |
+| cause `download_mismatch` | wrong size or hash; nothing installed | `devices/agent-update` G1 |
+| cause `updater_unavailable`, `updater_not_started`, `updater_refused` | the update helper is missing, did not start or refused | `devices/agent-update` G1 |
+| cause `install_failed`, `install_incomplete`, `install_interrupted` | the installer did not finish | UPD03 on a Mac, else `devices/agent-update` G1 |
+| cause `update_busy` | another update is running; wait about five minutes | wait about five minutes, then read the local update log (F7) |
 | cause `relaunch_failed` | installed, the agent did not reopen | start it, `devices/offline-or-flapping` |
 | installer: could not confirm the previous agent is fully stopped (Windows) | nothing was replaced | `devices/agent-update` after the table |
 | installer: stops about the tunnel diagnostics folder (Windows) | nothing installed; permissions of the Titan program-data folder | `devices/connect-a-phone` part 1 |
@@ -54,7 +55,7 @@ You fix it:
 Ask a person when: the user's yes to interrupt running work.
 
 ### UPD03 — Mac: the .pkg install fails, or reports failure while the install is fine
-Signal: the installer stops or shows a dialog offering Copy logs or Show logs (agent 0.29.0 and later); `agent_update_failed` with cause `install_failed`, `install_incomplete` or `install_interrupted`; the installer log in the Mac's Titan Device Agent logs folder.
+Signal: the installer stops or shows a dialog offering Copy logs or Show logs (agent 0.29.0 and later); the PC's local update log shows cause `install_failed`, `install_incomplete` or `install_interrupted` (current agents do not send `agent_update_failed`); the installer log in the Mac's Titan Device Agent logs folder.
 Seen on: macOS, agents below 0.30.5
 Cause: older installers failed on a default Mac or misreported (a running agent, a port held by another program, a tunnel still starting); each was fixed one by one.
 You fix it:

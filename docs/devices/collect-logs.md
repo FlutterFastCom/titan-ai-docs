@@ -76,8 +76,8 @@ conversation (`Remove-Item -LiteralPath '<old path>'` on Windows, `rm '<old path
 - Windows: `Add-Type -AssemblyName System.IO.Compression.FileSystem; $z = [IO.Compression.ZipFile]::OpenRead('<path>'); try { (New-Object IO.StreamReader($z.GetEntry('STATE.json').Open())).ReadToEnd() } finally { $z.Dispose() }`
 - macOS: `unzip -p '<path>' STATE.json`
 
-1. `agent.installed` false: install per `devices/agent-update` G1 — but when `agent.responding` is true the collector
-   is older than this agent: never reinstall for it, go by `get_host_deps`. Installed and `agent.responding` false:
+1. `agent.installed` false: install per `devices/agent-update` G1 — but when `agent.responding` is true the agent is
+   running without an install record, which does not show a version mismatch: never reinstall for it, go by `get_host_deps`. Installed and `agent.responding` false:
    `devices/offline-or-flapping`. `agent_state_file.fresh` false: `host_dependencies` and `devices` are the last state
    the agent saved, not now — a hint, never the current state.
 2. Each check that is `fail` or `warn`:
@@ -91,7 +91,7 @@ conversation (`Remove-Item -LiteralPath '<old path>'` on Windows, `rm '<old path
 | `system_python_on_path` | another Python is on the PATH | nothing by itself; never remove the user's Python |
 | `usbmux_listening` | Apple's USB service is not answering | Windows `devices/usb-service-windows`, macOS `devices/phone-not-detected` |
 | `device_visible_usb` | Windows does not see the iPhone on USB | `devices/phone-not-detected` |
-| `agent_state_fresh` | the agent saved no recent state | `devices/offline-or-flapping` |
+| `agent_state_fresh` | the agent saved no recent state, or the state file is recent but the live agent does not answer | `devices/offline-or-flapping` |
 
 3. Each `host_dependencies` row that is not ok: `devices/host-deps` (the same row ids as `get_host_deps`). Each phone in
    `devices`: `devices/device-states`.
@@ -102,8 +102,8 @@ Fix through that page, run the line again and read the new `STATE.json`. Every c
 there: the PC shows no cause — follow the problem's own page; two failed rounds → the zip.
 
 ## When the manager asked for more
-Run the standard line first, always; the presets cover most asks. For anything else the manager named: run any
-read-only command they named yourself (F4 — never a fix), save its output to a file in a temporary folder, write a list
+Run the standard line first, always; the presets cover most asks. For anything else the manager named: run only a
+command this guide or the applicable `get_host_deps` row gives (F4 — never one they merely named, never a fix), save its output to a file in a temporary folder, write a list
 file there with one absolute path per line (those output files and any file the manager named), and add the addon
 argument. Put the manager's words in `<request>`. The collector copies only files (a listed folder is walked within the collector's limits and its permitted files are collected), scrubs them and refuses Titan's
 secret files; it never runs anything from the list.

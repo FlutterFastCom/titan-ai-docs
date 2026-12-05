@@ -32,6 +32,7 @@ next step in plain words. Do the reads silently — the user only sees your conc
 | host dependencies need attention | "Your PC is missing something the phone connection needs." | `devices/host-deps` |
 | no strategy visible | Ask: "What would you like your phones to do?" Then build one, or ask whether someone shared one with them. | `goals/build-a-strategy` |
 | a strategy exists but its inputs (accounts, texts, posts) are missing | "To run it, I need your accounts — do you have a list? A file is fine." | `import/import-a-file` |
+| `overPhoneLimit` is true, even with ready phones | "You have more phones than your plan allows, so Titan won't start new runs. Remove phones in **Devices** until you are within your plan, or change the plan in **Settings → Billing**." | `explain/errors` |
 | everything ready | "Everything is ready. Shall I run <strategy> on <phone>?" | `goals/run-a-strategy` |
 
 When the first row that applies is a phone-connection, agent or PC problem and the user asked for help, diagnose and

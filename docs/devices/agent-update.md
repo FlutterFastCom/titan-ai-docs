@@ -28,18 +28,8 @@ On Windows the installer stops the running agent by itself first. If it says it 
 fully stopped, nothing was replaced: stop the agent the clean way (F8 steps 1–4; the tray icon's **Quit agent** only
 when F8 cannot), then run the installer again.
 
-## When `agent_update_failed` is reported
-Read `cause` (`list_device_agent_updates`, `list_agent_diagnostics`). Exactly one next step each:
-| `cause` | what happened | next step |
-|---|---|---|
-| `download_failed` | the agent could not download: network, timeout, server status or disk | G1 once (it downloads with your own connection) |
-| `download_mismatch` | the agent's download had the wrong size or hash; nothing was installed | G1 once with a fresh download; G1's own mismatch rule applies; never accept a file that does not match |
-| `updater_unavailable` | the agent's update helper task is missing, mismatched, or this system has none | G1, which re-registers it. Linux: no installer is published — say so and stop |
-| `updater_not_started` | the helper task did not start | G1 |
-| `updater_refused` | the helper refused the request, version, signature or installer | G1 with the record's installer, never a retry of the same update |
-| `update_busy` | another update is already running | wait about five minutes, read `list_device_agent_updates` and `list_agent_diagnostics` again; never G1 while busy |
-| `install_failed`, `install_incomplete`, `install_interrupted` | the installer did not finish; the PC may have no working agent | G1 |
-| `relaunch_failed` | installed, but the agent did not reopen | start the agent (`devices/offline-or-flapping`) |
+## Update outcome codes
+Titan accepts `agent_update_installed` and `agent_update_failed`, but current PC Agents do not send them. Confirm an update by the agent version Titan reports (`list_devices`, each phone's `agentRelease.currentVersion`). If the version did not change, read the PC's local update log (F7) and follow the installer steps above.
 
 A second failed round on the same cause: build the Desktop zip (`devices/collect-logs`). Each wait-and-read on
 `update_busy` is a round.

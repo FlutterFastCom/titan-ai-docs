@@ -1,5 +1,6 @@
 ---
 id: cases/pc-and-ai-client
+audience: both
 intents: [pc check failed, two agents running, screenshots unavailable, command refused, ai client sandbox]
 tools: [get_host_deps]
 ---
@@ -19,8 +20,8 @@ Read this when a PC check of the log collector, the agent's state file, a stray 
 | check `agent_state_fresh` `unknown` | the state file exists but could not be read; run the collector once more | — |
 | `agent_state_file.present` false | no state file on disk: never written, or not installed | CON04 in `cases/agent-connection` |
 | `agent_state_file.fresh` false | the file is stale or the agent does not answer | CON04 in `cases/agent-connection` |
-| `platform.os` windows, macos, linux | not a fault: it picks the command form | — |
-| `vision_unavailable` on the first step of every run with the screenshot service blocked | a screenshot process left over from a dead agent holds port 9001 | PC02 |
+| `platform.os` windows, macos, linux | not a fault: it picks the command form; the collector is served for Windows and macOS, and its output records `collector.os` | — |
+| `vision_unavailable` on the first step of every run with the screenshot service blocked | the agent judged the holder of port 9001 not its own (the symptom alone does not name the program) | PC02 |
 | a refusal from your own command or tool: "The network address is invalid.", "Access to a CIM resource was not available to the client", a refused connection to the agent's local page, "Access is denied. (os error 5)" on the client's temp folder | your AI client's sandbox blocks PC commands; Titan is not at fault | PC03 |
 
 ### PC01 — Two or more agent processes run
@@ -33,15 +34,15 @@ You fix it:
 3. Read the process list again: exactly one agent line.
 Ask a person when: F8 is refused or the second agent stays — the user quits it from the tray icon (F1). Never stop one by its name.
 
-### PC02 — Screenshots unavailable: a left-over screenshot process holds port 9001
-Signal: `vision_unavailable` on the first step of every run; agent log "screenshot-sidecar.reclaim-foreign-holder" with blocker "port_occupied_unhealthy"; the agent that started that process is gone.
+### PC02 — Screenshots unavailable: another program holds port 9001
+Signal: `vision_unavailable` on the first step of every run; agent log "screenshot-sidecar.reclaim-foreign-holder" with blocker "port_occupied_unhealthy".
 Seen on: any
-Cause: Titan's screenshot process outlived its agent and keeps the port, so a new agent cannot start its own.
+Cause: the agent frees its own left-over screenshot process by itself; this log means it judged the holder of port 9001 not its own, so another program holds the port.
 You fix it:
 1. Read only who holds port 9001: `Get-NetTCPConnection -State Listen -LocalPort 9001` (Windows), `lsof -nP -iTCP:9001 -sTCP:LISTEN` (macOS), `ss -ltnp 'sport = :9001'` (Linux).
-2. It is Titan's left-over only when its command line points into the agent's data folder (the screenshot-daemon subfolder) and no agent process (F7) owns it. Then stop that one process by its process id (`Stop-Process -Id <pid>` on Windows, `kill <pid>` elsewhere), never by name, never the agent.
+2. The agent frees its own left-over by itself; this log means another program holds the port. Tell the user that program's name and process id (from step 1) and ask them to close it. Never stop it yourself.
 3. Start the agent if it is not running (`devices/offline-or-flapping` step 2), then `get_host_deps`: the screenshot row turns ok.
-Ask a person when: the holder is not clearly Titan's — tell the user which program holds the port and never stop it yourself; still blocked after the new agent started — the zip (`devices/collect-logs`).
+Ask a person when: always, the user closes the program that holds the port; still blocked after the program was closed and the agent restarted — the zip (`devices/collect-logs`).
 
 ### PC03 — Your own AI client's sandbox blocks the PC commands
 Signal: a command you ran returns "The network address is invalid." (a scheduled-task query), "Access to a CIM resource was not available to the client" (a process or service query), a refused connection to the agent's local page, or "Access is denied. (os error 5)" on the client's own temp folder.

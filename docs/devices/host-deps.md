@@ -32,7 +32,7 @@ another row is blocked on first. After each fix, read `get_host_deps` again unti
 - **usbmux** (Linux) — read: the row. Fix: `devices/phone-not-detected`. Verify: the row is ok and the phone appears.
 - **screenshot_daemon** — read: the row's reason. Fix by reason:
   - `no_candidate_qualified` — screenshots need a supported Python: fix python first.
-  - `asset_missing`, `invalid_install_location` — reinstall per `devices/agent-update`.
+  - `asset_missing` — reinstall per `devices/agent-update`. `invalid_install_location` is attached to the `python` row, not this one: reinstall the same way.
   - `port_occupied_unhealthy` — find what holds port 9001: `Get-NetTCPConnection -State Listen -LocalPort 9001` on
     Windows, `lsof -nP -iTCP:9001 -sTCP:LISTEN` on macOS, `ss -ltnp 'sport = :9001'` on Linux. It is Titan's when the
     owner is the PC Agent from the process line in F7, or Titan's own screenshot sidecar (a separate Python process; on

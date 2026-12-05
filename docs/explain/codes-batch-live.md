@@ -20,7 +20,7 @@ Say "batch", never "queue". Read `get_queue_status` before deciding what to do n
 | `run_queue_status_conflict` | the batch cannot do that in its current state (for example resume a running one) | re-read `get_queue_status` and pick the action that fits | — | — |
 | `run_queue_item_changed` | the item changed since you read it | re-read `list_queue_items`, decide again | — | — |
 | `run_queue_item_not_found` | that item is not in the batch | re-read `list_queue_items` | — | — |
-| `run_queue_item_not_cancellable` | the item cannot be cancelled in its state; a running item cannot be cancelled alone | re-read `list_queue_items`; only `stop_queue` or `hard_pause_queue` stop running work, and they affect the whole batch | "That run is already going; I can only stop the whole batch. Stop it?" | — |
+| `run_queue_item_not_cancellable` | the item cannot be cancelled in its state; a running item cannot be cancelled alone | re-read `list_queue_items`; a running item has no item cancel, but its linked run can be cancelled by run ID with `cancel_run`, which locks the batch and ends only that run; `stop_queue` or `hard_pause_queue` affect the whole batch, so use them only when that wider effect is intended | "That run is already going. I can stop just that run, or the whole batch. Which one?" | — |
 | `run_queue_item_not_requeueable` | the item cannot be put back in the plan in its state | re-read `list_queue_items` | — | — |
 | `run_queue_worker_not_found` | that phone is not part of this batch | re-read `list_queue_workers` | — | — |
 | `run_queue_worker_status_conflict` | that phone cannot be paused or resumed in its current state | re-read `list_queue_workers` | — | — |

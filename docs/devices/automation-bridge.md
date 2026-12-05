@@ -30,8 +30,9 @@ Say "the automation link on the phone". You read it and fix what you can yoursel
 4. `wrong_version` after an install means Titan installed it but could not confirm the app afterwards — not proof of a
    wrong number. `not_signed` also appears when trust isn't ready. Neither is a reason to reinstall anything by hand.
 5. A build is assigned and it is still not ready after a few minutes: read `list_agent_diagnostics` for that phone. The
-   WDA codes (`wda_install_failed`, `wda_launch_failed`, `wda_proxy_timeout`, `wda_proxy_rejected`) name the phase that
-   failed. Usually a prerequisite is missing: fix it per its page — USB (`devices/phone-not-detected`), the tunnel (`devices/tunnel-down`), the screen
+   WDA codes (`wda_install_failed`, `wda_proxy_timeout`, `wda_proxy_rejected`) name the phase that
+   failed. First route the `wda` values `build_missing`, `download_access_expired`, `download_unavailable` and
+   `download_timed_out` to `cases/wda` (WDA03–WDA05): they are not a missing phone prerequisite. Usually a prerequisite is missing: fix it per its page — USB (`devices/phone-not-detected`), the tunnel (`devices/tunnel-down`), the screen
    (`devices/phone-locked`); Trust and Developer Mode are the user's touches on the phone. The exception is `wda_install_failed` with cause `verification_failed` at stage `wda_install`: the assigned download failed its integrity check even though the phone's prerequisites may be ready. Each code and cause is in
    `devices/agent-diagnostics`. Two failed rounds: the Desktop zip (`devices/collect-logs`).
 

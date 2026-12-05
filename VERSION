@@ -1,4 +1,4 @@
-docs=1.12.0
+docs=1.13.0
 backend=0.104.2
-frontend=0.101.1
+frontend=0.102.0
 agent=0.32.0

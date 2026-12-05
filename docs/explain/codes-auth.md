@@ -16,5 +16,6 @@ These refuse your own call before anything happens. Never show a code: say the p
 | `auth_profile_missing` | the key is valid but the account behind it has no Titan profile | no | "Your Titan account isn't fully set up. Please ask your Titan administrator to check it." | an administrator or Titan fixes the profile |
 | `auth_profile_unavailable` | Titan could not load the account profile just now (when a connection is opened, a profile lookup outage is returned as `api_key_unavailable`, the same code as a key-service outage) | transient | — | if it persists |
 | `api_key_unavailable` | Titan could not check or manage keys just now | transient | — | if it persists |
+| `auth_account_blocked` | a browser password sign-in was verified but the account is blocked (HTTP 403); the reply may carry a `blockReason`, which can be null; the web app handles this state separately | no | "This account is blocked. Please contact Titan support." | Titan lifts the block |
 
 Other sign-in codes (`access_not_granted`, `api_key_invalid`): `explain/errors`.

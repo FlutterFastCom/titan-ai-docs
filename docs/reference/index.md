@@ -9,7 +9,7 @@ audience: both
 > Generated from the Titan code — do not edit by hand. For the assistant only: never show tool names, arguments or codes to the user.
 
 
-180 tools in 22 groups.
+181 tools in 22 groups.
 
 
 | group | tools | file |
@@ -22,7 +22,7 @@ audience: both
 | host-deps | 2 | tools-host-deps.md |
 | llm-adapters | 2 | tools-llm-adapters.md |
 | media | 3 | tools-media.md |
-| native | 1 | tools-native.md |
+| native | 2 | tools-native.md |
 | preset-catalog | 10 | tools-preset-catalog.md |
 | prompt-parts | 10 | tools-prompt-parts.md |
 | resources | 10 | tools-resources.md |

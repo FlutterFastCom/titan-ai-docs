@@ -8,7 +8,7 @@ tools: []
 
 The web app is at https://app.titan.red (sign in with email and password, or **Continue with Google**).
 
-None of these settings can be changed through your tools. Tell the user exactly where to click, using the labels below
+Apart from renaming a phone (`set_device_alias`), none of these settings can be changed through your tools. Tell the user exactly where to click, using the labels below
 (these are the English labels; in Russian the same items sit in the same places — their Russian names are in
 `reference/ui-labels-ru`).
 

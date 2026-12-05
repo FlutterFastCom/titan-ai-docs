@@ -26,8 +26,9 @@ Summary counts: `ready` = fresh AND ready; `blocked` = fresh phones that are not
 fresh evidence (stale, disconnected or no snapshot), so those phones are not counted under `blocked`.
 
 ## The phone's stages
-`detached` (not plugged / not seen) → `attached` → `trust_pending` (user must tap Trust) → `tunnel_starting` →
-`wda_starting` → `ready`. Also: `busy` (doing a run — don't interfere unless the run is stuck:
+`detached` (not plugged / not seen). For a plugged-in phone the attached-device snapshot takes its lifecycle from trust: `attached`, or
+`trust_pending` (user must tap Trust). Later progress is reported separately by readiness and the tunnel and WDA parts below, not by
+`tunnel_starting`, `wda_starting` or `ready`. Also: `busy` (doing a run — don't interfere unless the run is stuck:
 `devices/control-the-phone`), `recovering` (Titan is fixing it — wait),
 `quarantined` (recovery gave up — read why with `list_agent_diagnostics` and F7, fix the cause, then the Desktop zip in `devices/collect-logs`), `unknown` (no evidence yet).
 
@@ -37,7 +38,7 @@ fresh evidence (stale, disconnected or no snapshot), so those phones are not cou
 | USB | attached, detached, unknown | you check it first; the user replugs or changes the cable → `devices/phone-not-detected` |
 | trust | trusted, pending, untrusted, unknown | the user unlocks the phone and taps Trust |
 | tunnel | not_started, starting, ready, failed, paused, unknown | you fix it: `devices/tunnel-down` |
-| automation bridge (WDA) | not_started, installing, launching, session_opening, ready, failed, not_signed, wrong_version, reinstalling, unknown | you read and fix it: `devices/automation-bridge` |
+| automation bridge (WDA) | not_started, installing, launching, session_opening, ready, failed, not_signed, wrong_version, reinstalling, build_missing, download_access_expired, download_unavailable, download_timed_out, unknown | you read and fix it: `devices/automation-bridge`; the build and download values: `cases/wda` WDA03–WDA05 |
 | screen | awake, asleep, locked, unknown | check the screen first; only a confirmed locked phone is the user's step → `devices/phone-locked` |
 | developer disk (DDI) | mounted, not_mounted, mounting, unknown | usually resolves itself; Developer Mode must be on |
 | supervision | supervised, unsupervised, unknown | needed only for some tools (e.g. network reset); never a reason to erase |
@@ -48,6 +49,7 @@ Every `StatusIssueCode` has a line saying what you do. After each fix read again
 |---|---|
 | `auth_missing`, `auth_invalid` | the PC Agent's sign-in is the problem: check `devices/agent-update` (`list_device_agent_updates`) before any re-pair; update it yourself if it is below the minimum; never make a new pairing code |
 | `host_dep_missing` | read `get_host_deps` and fix the row yourself: `devices/host-deps` |
+| `host_dep_undetermined` | the agent could not decide whether a dependency is present and checks again by itself: read `get_host_deps` again and act only on what the new read shows (`cases/host-deps` HDP05) |
 | `device_trust_pending` | ask the user to unlock the phone and tap Trust (a touch on the phone), then read again |
 | `tunnel_failed` | `devices/tunnel-down`: you run the typed restart |
 | `wda_not_ready` | `devices/automation-bridge` |

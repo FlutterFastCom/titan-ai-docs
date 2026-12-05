@@ -1,5 +1,6 @@
 ---
 id: cases/host-deps
+audience: both
 intents: [dependency missing, systems tab, python missing, screenshot service, ffmpeg, host_deps_action refused]
 tools: [get_host_deps, host_deps_action, list_agent_diagnostics, wait_seconds]
 ---
@@ -25,7 +26,7 @@ Read this when a row of `get_host_deps` other than tunneld, `amds` and `usbmux`,
 | `unavailable_reason` `asset_missing` | a bundled file is missing | HDP04 |
 | `unavailable_reason` `port_occupied_unhealthy` | an unhealthy process holds the service port | HDP04 |
 | `unavailable_reason` `restart_budget_exhausted` | the agent gave up restarting it | HDP04 |
-| `unavailable_reason` `invalid_install_location` | the agent runs outside its packaged folder | HDP04 |
+| `unavailable_reason` `invalid_install_location` | shown on the `python` row, not the screenshot row: the agent runs outside its packaged folder | HDP04 step 2 |
 | issue `host_dep_missing` | a dependency is missing; read the row | HDP01 |
 | issue `host_dep_undetermined` | the agent could not decide whether a dependency is present | HDP05 |
 | `summary.state` `ready` | all required rows ok — healthy | — |
@@ -57,12 +58,10 @@ Ask a person when: two failed rounds — the Desktop zip (`devices/collect-logs`
 ### HDP02 — `python` or `pmd3` went missing after someone installed Python on the PC
 Signal: within about 4 minutes the `python` and `pmd3` rows flip from ok to `missing`; the PC has its own Python or pymobiledevice3 on the PATH.
 Seen on: Windows
-Cause: the agent picked up the PC's own Python, which has no pmd3; Titan uses only its sealed copy.
+Cause: current Windows checks prove only Titan's own sealed Python and pmd3, so a Python on the PC's PATH is not the cause; the sealed copy failed its check.
 You fix it:
-1. Ask the user whether they installed Python or pymobiledevice3 (their own copies, not Titan's).
-2. Uninstalling those copies is safe: Titan's sealed runtime does not need them. Never add host copies, never install Python or pip for Titan (`devices/host-deps`).
-3. Still `missing` a few minutes later: reinstall per `devices/agent-update`. `get_host_deps` until ok.
-Ask a person when: the user approves the uninstall and the installer prompts.
+1. Still `missing` a few minutes later: reinstall per `devices/agent-update`; `get_host_deps` until ok.
+Ask a person when: the reinstall's installer prompts need the user's approval.
 
 ### HDP03 — The `wintun` row is missing
 Signal: `wintun` row `missing` or "install-failed".
@@ -79,7 +78,7 @@ Seen on: any
 Cause: it depends on the reason.
 You fix it:
 1. `no_candidate_qualified`: fix `python` first (HDP02).
-2. `asset_missing`, `invalid_install_location`: reinstall per `devices/agent-update`.
+2. `asset_missing`: reinstall per `devices/agent-update`. `invalid_install_location` is attached to the `python` row, not this one: reinstall per `devices/agent-update` as well.
 3. `port_occupied_unhealthy`: identify the owner of port 9001 per `devices/host-deps`; if it is not Titan's, tell the user which program holds it and never stop it; if it is Titan's, one clean agent restart (F6, F8, start line).
 4. `restart_budget_exhausted`: collect the logs (`devices/collect-logs`), then one clean restart.
 Ask a person when: a foreign program holds the port — the user decides about their program; two failed rounds — the Desktop zip goes to their manager.

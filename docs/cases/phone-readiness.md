@@ -1,5 +1,6 @@
 ---
 id: cases/phone-readiness
+audience: both
 intents: [phone not ready, quarantined, screen asleep, supervision, issue code, app not installed]
 tools: [device_detail, list_agent_diagnostics, get_device_screen, list_device_apps, set_device_app_choice, list_device_agent_updates]
 ---
@@ -18,8 +19,8 @@ Read this when a phone's `readiness`, `lifecycle`, `ddi`, `screen`, supervision,
 | `lifecycle=tunnel_starting` | the tunnel is coming up; wait | `cases/tunnel` |
 | `lifecycle=wda_starting` | the automation link is starting; wait | `cases/wda` |
 | `lifecycle=ready` | healthy | — |
-| `lifecycle=busy` | doing an action; do not interfere unless a run is stuck | `devices/control-the-phone` |
-| `lifecycle=recovering` | the agent is recovering the phone; wait; stuck while readiness is ready: PHN06 | PHN06 |
+| `lifecycle=busy` | the device actor is doing an action (do not interfere unless a run is stuck); the attached-device snapshot derives its lifecycle from trust, so current agents do not show this value there | `devices/control-the-phone` |
+| `lifecycle=recovering` | the agent is recovering the phone; wait; current agents report readiness `recovering` with it, and readiness `ready` beside it is an older agent: PHN06 | PHN06 |
 | `lifecycle=quarantined` | the agent gave up after repeated failures | `devices/device-states` |
 | `lifecycle=unknown` | no evidence yet | `cases/agent-connection` CON04 |
 | `ddi=mounted` | developer disk image mounted — healthy | — |
@@ -47,6 +48,7 @@ Read this when a phone's `readiness`, `lifecycle`, `ddi`, `screen`, supervision,
 | guidance `screen_asleep` | the screen is asleep (action `wait`) | `devices/phone-locked` |
 | guidance `automatic_recovery` | the agent measures or retries by itself (action `wait`) | `explain/device-and-app-codes` |
 | guidance `reason_unknown` | not ready, no known cause | `explain/device-and-app-codes` |
+| guidance `snapshot_missing` | Titan has received no status from the PC Agent for this phone yet (action `wait`) | `explain/device-and-app-codes` |
 | guidance action `ask_administrator` | the WDA setup request | `devices/automation-bridge` step 3 |
 | guidance action `wait` | wait and read again | — |
 | guidance action `check_phone_usb` | check the cable | `cases/usb-and-trust` |
@@ -62,6 +64,7 @@ Read this when a phone's `readiness`, `lifecycle`, `ddi`, `screen`, supervision,
 | diagnostic `agent_internal_failure` | Titan accepts it; current agents do not send it | `devices/agent-diagnostics` |
 | error cause `app_not_installed` | a fresh app list proves the app is absent | PHN04 |
 | error cause `app_choice_required` | several approved versions installed, none chosen | PHN05 |
+| error cause `wda_rejected` | the phone's automation link refused the command | WDA14 in `cases/wda` |
 | error `app_choice_invalid` | the chosen version is no longer approved | PHN05 |
 | error cause `inventory_unavailable` | the app list could not be read; not proof it is absent | `explain/device-and-app-codes` |
 | error `app_catalog_unavailable` | Titan's app list is unavailable now | `explain/device-and-app-codes` |
@@ -117,7 +120,7 @@ You fix it:
 Ask a person when: the user cannot tell which copy to use — ask them to open each and say which one they use.
 
 ### PHN06 — Erase or supervise is refused as busy forever on a phone that shows Ready
-Signal: erase or supervise refused as busy; `readiness=ready` while `lifecycle` stays `recovering` or `quarantined`.
+Signal: erase or supervise refused as busy; `readiness=ready` while `lifecycle` stays `recovering` or `quarantined` (older agents only: current agents report readiness `recovering` or `quarantined` for those lifecycle values).
 Seen on: any, older agents
 Cause: after a tunnel flap the agent's own phone state stayed stuck; newer agents reset it from a fresh Ready check.
 You fix it:

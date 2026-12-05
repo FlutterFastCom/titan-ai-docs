@@ -3,7 +3,7 @@ id: explain/device-and-app-codes
 audience: both
 intents: [phone not ready, app not installed, app launch failed, device command failed, not confirmed, may have executed, wda assignment, trust required, vision unavailable, snapshot missing, catalog unavailable, why did the phone action fail]
 tools: [list_devices, device_detail, get_device_screen, device_action, list_device_apps, set_device_app_choice, list_agent_diagnostics, read_run_transcript, wait_seconds]
-error_codes: [device_trust_required, device_command_timeout, device_command_uncertain, device_session_unavailable, device_wrong_state, device_command_rejected, device_busy, device_result_too_large, device_vision_unavailable, device_vision_unmeasured, device_screen_unavailable]
+error_codes: [device_trust_required, device_command_timeout, device_command_uncertain, device_session_unavailable, device_wrong_state, device_command_rejected, device_busy, device_result_too_large, device_vision_unavailable, device_vision_unmeasured, device_screen_unavailable, device_invalid_result]
 ---
 # Phone and app codes — what each means and who can fix it
 
@@ -46,7 +46,8 @@ trusted observation; it has no evidence that the Trust question appeared on the 
 |---|---|---|---|
 | `device_command_timeout` | no confirmation arrived in time; the action may have happened | `get_device_screen` first, never resend blind | repeated on a ready phone: read the PC (`devices/fix-on-the-pc`) before the Desktop zip (`devices/collect-logs`) |
 | `device_command_uncertain` | the result is unknown; the action may have happened | `get_device_screen` first | same |
-| `device_session_unavailable` | the phone link dropped; the action may have happened | `device_detail`, then `get_device_screen`; "Keep the phone plugged in and unlocked." | — |
+| `device_session_unavailable` | the phone's bound session changed or is unavailable, before or during the action; an action that was in flight can have an unknown effect | `device_detail`, then `get_device_screen`; "Keep the phone plugged in and unlocked." | — |
+| `device_invalid_result` | the command receipt was invalid, or the device geometry was rejected before anything was done; the code alone does not show that an action ran | `get_device_screen` first, never resend blind | repeated on a ready phone: collect logs |
 | `device_wrong_state` | the phone is not ready for this; nothing was sent | `device_detail`, `devices/index` | — |
 | `device_command_rejected` | the PC Agent refused the action | read `diagnostic.cause` and `stage` (below); `get_device_screen` | cause not listed: `list_agent_diagnostics` |
 | `device_vision_unavailable`, `device_vision_unmeasured`, `device_screen_unavailable` | no usable screen reading; read-only refusals, nothing was changed | wake and unlock the phone, retry only the read later | repeated on a ready phone: collect logs |

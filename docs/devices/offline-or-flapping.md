@@ -8,8 +8,9 @@ tools: [get_host_deps, list_devices, device_detail]
 
 You check and fix this yourself on that PC (F3); the shared rules F1–F8 are in `devices/fix-on-the-pc`.
 
-1. **You:** compare `get_host_deps` and the phones' last report times. All phones stale or disconnected at once → the PC
-   Agent is the problem, not the phones.
+1. **You:** compare `get_host_deps` and the phones' last report times. All phones stale or disconnected at once → look at the PC
+   Agent before the phones, but check the process, the link and the report age before naming a cause: a running agent can lose its
+   cloud connection, and a report can go stale while Titan still sees a connection.
 2. **Is the agent running?** With a terminal on that PC, read the agent process (F7); on Windows ignore a line with
    `--internal-tunneld-runner`, which is the tunnel.
    - **Not running → start it, one copy only** (F6 first). An ordinary second launch exits while an agent is running (on macOS a new launch can take over a stale instance). Run it from the user's

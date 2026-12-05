@@ -1,5 +1,6 @@
 ---
 id: cases/index
+audience: both
 intents: [phone or pc problem, error code, state value, what does this status mean, how to fix]
 tools: []
 ---

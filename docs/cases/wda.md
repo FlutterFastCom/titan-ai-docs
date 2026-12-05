@@ -1,5 +1,6 @@
 ---
 id: cases/wda
+audience: both
 intents: [automation link not ready, wda failed, build missing, download expired, not assigned, black screenshots]
 tools: [device_detail, list_agent_diagnostics, list_device_agent_updates, get_device_screen, list_device_apps, wait_seconds]
 ---
@@ -18,7 +19,7 @@ Read this when a phone's `wda`, its `wdaAssignment.status`, the issue `wda_not_r
 | `wda=reinstalling` | being reinstalled — wait and read again | — |
 | `wda=failed` | the start failed; read `list_agent_diagnostics` | WDA06, WDA07 |
 | `wda=not_signed` | not signed, or trust, lock or Developer Mode not ready; older agents (below 0.25.2) called a locked phone fatal | `devices/automation-bridge` step 4; WDA10 |
-| `wda=wrong_version` | Titan could not confirm the installed app; long after setup: the file is gone | `devices/automation-bridge` step 4; WDA12 |
+| `wda=wrong_version` | Titan could not confirm the installed app; it can follow a failed verification after a reinstall; a missing file is `build_missing` | `devices/automation-bridge` step 4; WDA12 |
 | `wda=build_missing` | the build file for the assigned version is missing | WDA03 |
 | `wda=download_access_expired` | the download link expired | WDA04 |
 | `wda=download_unavailable` | Titan's download answered with a server error | WDA05 |
@@ -53,7 +54,7 @@ Signal: `wda_assignment_rate_limited`, cause "rate_limited"; agent log `wda.assi
 Seen on: any
 Cause: phones without a build used up the agent's shared hourly allowance; the agent keeps the hold Titan names, at most one hour, in its memory.
 You fix it:
-1. `wait_seconds` 60 a few times, `list_agent_diagnostics`: the hold ends by itself.
+1. `wait_seconds` 30, two calls a minute for a few minutes, `list_agent_diagnostics`: the hold ends by itself.
 2. Still not ready after the hold: one clean agent restart (F6, F8, then its start line), then `device_detail`.
 Ask a person when: the other phones have no build — their manager sets them up (WDA01); the hold lasts more than an hour — the Desktop zip (`devices/collect-logs`).
 
@@ -72,7 +73,7 @@ Signal: `wda=download_access_expired`.
 Seen on: any
 Cause: the link in the assignment expired before the download. The agent retries by itself within seconds and gets a new link with a fresh assignment; that can take a few minutes.
 You fix it:
-1. `wait_seconds` 60, then `device_detail`.
+1. `wait_seconds` 30 twice, then `device_detail`.
 2. Still shown after a few minutes: `list_agent_diagnostics` for the phone and `device_detail` for the agent's report age (`cases/agent-connection`).
 Ask a person when: it persists after 5 minutes with a fresh report — the user's manager.
 
@@ -81,7 +82,7 @@ Signal: `wda=download_unavailable` or `wda=download_timed_out`.
 Seen on: any
 Cause: unavailable — Titan's download answered with a server error; timed out — the download did not finish within about 2 minutes (a slow or broken PC connection). The agent retries within seconds.
 You fix it:
-1. `wait_seconds` 60 twice, then `device_detail`.
+1. `wait_seconds` 30 four times, then `device_detail`.
 2. Timed out and it repeats: check the PC's network (`devices/offline-or-flapping` step 2), read again.
 3. Unavailable: nothing on the PC changes it; wait and read again.
 Ask a person when: it persists after 5 minutes and the PC's network is fine — the user's manager.
@@ -101,7 +102,7 @@ Signal: `wda=not_started` or `wda=failed`; phone actions refused with `device_wr
 Seen on: any
 Cause: iOS gates UI Automation behind the passcode while the phone is locked.
 You fix it:
-1. `get_device_screen`: it works on a locked phone; look for the XCTest prompt.
+1. `get_device_screen`: a fresh capture can refuse and cannot be relied on to show the XCTest prompt; the `screen_frame_absent` signal comes from a buffered JPEG read.
 2. Never type the passcode. After the user unlocks, `device_detail` until `wda` is `ready`; the agent converges by itself.
 Ask a person when: always, the user on the phone: unlock it and enter the passcode on the phone. To prevent it on a farm phone: Auto-Lock to Never.
 
@@ -120,7 +121,7 @@ Seen on: any, older agents
 Cause: the link waited for an idle screen that never came; current agents turn that wait off for every session.
 You fix it:
 1. `list_device_agent_updates`: update an older agent (`devices/agent-update`, F6 first).
-2. `wait_seconds` 60, `get_device_screen` and `device_detail` again.
+2. `wait_seconds` 30 twice, `get_device_screen` and `device_detail` again.
 Ask a person when: the user agrees to the update interruption and approves the installer prompt.
 
 ### WDA10 — The install is rejected after a certificate or team change
@@ -141,14 +142,14 @@ You fix it:
 2. Do not re-pair or reinstall.
 Ask a person when: it stays stuck on the newest agent — the user's manager retries or moves the build.
 
-### WDA12 — `wrong_version` or "verification_failed" long after setup: the build file is gone
+### WDA12 — `wrong_version` or "verification_failed" long after setup: the build failed verification
 Signal: `wda=wrong_version`, or `wda_install_failed` with cause "verification_failed", on a phone that worked before.
 Seen on: any
-Cause: the assigned build file vanished from Titan's storage; a healthy link never asks for it again, so it shows up much later.
+Cause: `wrong_version` can follow a failed verification after a reinstall, and `wda_install_failed` with "verification_failed" can report that the downloaded bytes failed the integrity check. A missing build file is a separate outcome (`build_missing`, WDA03).
 You fix it:
 1. `device_detail` and `list_agent_diagnostics`: confirm the assignment and that USB, trust and tunnel are fine.
 2. Never install an app file by hand or reinstall the agent.
-Ask a person when: always — the user's manager checks the stored build and re-uploads or re-assigns it.
+Ask a person when: always — the user's manager checks the assigned build and re-uploads or re-assigns it if it is damaged.
 
 ### WDA13 — The Developer Mode switch is missing, or stays red after turning it on
 Signal: `developerMode` check `fail` (or facet `developer_mode` `disabled`); the user finds no Developer Mode row in Settings; after enabling it the row stays red for about 2 minutes.

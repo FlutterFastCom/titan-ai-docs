@@ -16,7 +16,9 @@ in `devices/fix-on-the-pc`.
    about 2 minutes, then look again. `list_agent_diagnostics` may show `tunnel_start_failed` / `tunnel_proof_failed`: each entry is one
    failed start or proof, not proof that the recovery has used up its tries, so keep waiting until the 2 minutes are over;
    then go straight on if the tunnel is still down. On Windows the PC Agent also checks the tunnel service when it starts: it
-   leaves a healthy one alone and starts one that is verified stopped.
+   leaves a healthy one alone and starts one that is verified stopped. A Windows agent also has a separate, bounded stale-process recycle:
+   it restarts its own tunnel service once when that service has been judged stale for about 2 minutes in a row, then needs a fresh 2 minutes
+   before another try. That persistence check is distinct from the wait for the per-phone tunnel recovery.
 3. **Typed fix, on every system:** `host_deps_action` for tunneld with restart (or with start when the row shows it
    stopped), after the running-work check (F6). Read again.
 4. **Still down, with a terminal on that PC (F3):**

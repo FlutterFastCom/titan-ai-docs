@@ -1,5 +1,6 @@
 ---
 id: cases/agent-connection
+audience: both
 intents: [agent offline, not paired, phone trust, trust prompt, status stale]
 tools: [get_host_deps, device_detail, list_device_agent_updates, wait_seconds]
 ---
@@ -11,7 +12,7 @@ Read this when the PC Agent's link to Titan, the pairing, a phone's `trust` or t
 | Signal | Meaning | Card |
 |---|---|---|
 | `agent.connectivity` "connected" | agent is connected — healthy | — |
-| `agent.connectivity` "connecting" | paired, reaching Titan; wait a minute, then read again | CON02 right after pairing, else CON04 |
+| `agent.connectivity` "connecting" | pairing in progress, paired and reaching Titan, or Titan unreachable since this agent process started; wait a minute, then read again | CON02 right after pairing, else CON04 |
 | `agent.connectivity` "not_paired" | never paired, or the pairing was revoked | CON01 |
 | `agent.connectivity` "offline_retrying" | was connected, Titan unreachable now; check the network (`devices/offline-or-flapping` step 2) and wait | CON04 |
 | `agent.connectivity` "repair_needed" | the sign-in expired or was refused | CON03 |
@@ -39,10 +40,11 @@ Read this when the PC Agent's link to Titan, the pairing, a phone's `trust` or t
 | issues `auth_missing`, `auth_invalid` | the agent's sign-in; update check before any re-pair | `devices/device-states` |
 | `trust` `trusted` | healthy | — |
 | `trust` `pending` | the Trust prompt is shown and not accepted; ask the user to unlock and tap Trust; never shown: CON06 | CON06, CON08 |
-| `trust` `untrusted` | the phone refused trust | CON06 |
+| `trust` `untrusted` | the phone refused trust; on a supervised phone a pending trust probe after a repair attempt can also show as `untrusted` | CON06 |
 | `trust` `unknown` | not determined; read again; stuck on Windows | CON07 |
 | guidance `trust_required` | the phone has not trusted this PC | CON06 |
 | issue `device_trust_pending` | ask the user to unlock and tap Trust, then read again | CON06, CON08 |
+| phone-add candidate `trustState` `needs_trust` | a phone offered for adding whose trust is pending or untrusted; ask the user to unlock and tap Trust | CON06 |
 | `snapshotState` `fresh` | current report — healthy; fresh is not ready | — |
 | `snapshotState` `stale` | old report (guidance `snapshot_stale`); the phone may be fine | CON04 |
 | `snapshotState` `disconnected` | agent down (guidance `agent_disconnected`); not an unplugged phone | CON04 |

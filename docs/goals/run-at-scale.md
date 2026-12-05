@@ -39,7 +39,8 @@ Every type is spelled out in the tool's own input schema (`QueueArgRequest`, `Qu
 
 **Exactly ONE entry is the driver** (`mode: "driver"`): one run per value in its `values`. It must be an input of the whole strategy (`canBeDriver` true).
 A direct batch (`preview_queue`, `create_and_start_queue`) with no driver is refused, even when every other input is filled. A progressive draft can be created without a driver (`create_empty_queue_draft`) and given one before `finalize_queue_draft`.
-If the strategy has a single input (for example only a product description), that input IS the driver: list the same text once per run you want.
+Check driver eligibility before the preview: use the draft workflow when only `canBeDraftDriver` is true; with neither `canBeDriver` nor `canBeDraftDriver`, use single runs (`create_run`, `play_run`).
+If the strategy has a single input and it is an input of the whole strategy (`canBeDriver` true, for example only a product description), that input IS the driver: list the same text once per run you want. A single input that is a saved resource inside a called strategy has `canBeDriver` false: it can drive a draft only, never a direct batch.
 Every other input of the whole strategy must be listed too, as `fixed` (same value for every run) or `cycle` (rotate through a list) — even an optional one.
 
 **Each value** is one of:

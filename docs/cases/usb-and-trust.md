@@ -1,5 +1,6 @@
 ---
 id: cases/usb-and-trust
+audience: both
 intents: [phone not seen, usb detached, apple mobile device service, usbmux, phone drops out, phone only charges]
 tools: [device_detail, get_host_deps, list_devices, list_device_agent_updates, wait_seconds]
 ---
@@ -38,7 +39,7 @@ Ask a person when: always for the administrator prompt (F1); with no terminal on
 ### USB02 — The service says Running but no phone appears for hours
 Signal: the phone is plugged in and `usb=detached`; the `amds` row (Windows) or `usbmux` row (Linux) is not ok, or ok on an older agent; agent log `host-deps.mux.stalled`; Windows: nothing listening on port 27015.
 Seen on: Windows, Linux
-Cause: the mux service accepts connections but never answers; older agents checked only that it was running.
+Cause: three checks in a row found the mux service not answering: it accepts connections but never answers, or its endpoint is absent (on Windows a refused endpoint counts too); older agents checked only that it was running.
 You fix it:
 1. Current agents check every 5 seconds, call three silent checks a stall and restart the service themselves, at least 10 minutes apart and at most three an hour. `wait_seconds` 30 twice, then `get_host_deps`.
 2. Still not seen: restart once after F6 — Windows `devices/usb-service-windows` step 1 (the Running case), Linux `devices/phone-not-detected` step 2.

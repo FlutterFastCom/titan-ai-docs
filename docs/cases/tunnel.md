@@ -1,5 +1,6 @@
 ---
 id: cases/tunnel
+audience: both
 intents: [tunnel not ready, tunnel failed, phone connection down, tunneld check failed, screenshots hang]
 tools: [device_detail, get_host_deps, host_deps_action, list_agent_diagnostics, wait_seconds]
 ---
@@ -20,7 +21,7 @@ Read this when a phone's `tunnel`, the tunneld row, a `tunneld_` check or a tunn
 | remediation `start_tunneld` | Titan suggests starting tunneld (its row shows it stopped) | `devices/tunnel-down` step 3 |
 | remediation `restart_tunneld` | Titan suggests a restart | `devices/tunnel-down` step 3; flipping: TUN02 |
 | diagnostic `tunnel_start_failed`, stage "tunnel_start" | one failed start, not proof recovery gave up | `devices/tunnel-down` step 2 |
-| diagnostic `tunnel_proof_failed`, stage "tunnel_proof" | the tunnel came up but its proof failed; cause "verification_failed" repeating | TUN06 |
+| diagnostic `tunnel_proof_failed`, stage "tunnel_proof" | the tunnel's proof failed (no listener, a timeout, a permission failure or another cause; the tunnel may never have come up); cause "verification_failed" repeating | TUN06 |
 | tunneld row `ok` | healthy | — |
 | tunneld row `missing` | tunneld not installed or not registered; right after an update TUN04 | `devices/tunnel-down` step 4 |
 | tunneld row `installing` | wait about a minute, read again | — |
@@ -89,7 +90,7 @@ Ask a person when: the owner is not Titan's — the user (or their manager) stop
 
 ### TUN06 — After an update the tunnel is stale and nothing restarts it
 Signal: USB attached, `trust` trusted, tunnel not ready; `tunnel_proof_failed` with cause "verification_failed" and stage "tunnel_proof" repeating; tunneld row `unknown` with no issue; agent log `host-deps.tunneld.mode.unproven` with cause "stale_process" and reason "upgrade_required".
-Seen on: any, agents that predate the self-heal
+Seen on: Windows, agents that predate the self-heal
 Cause: the tunneld left from the old version is judged stale and the agent did not restart it.
 You fix it:
 1. F6 running-work check, then `host_deps_action` with depId tunneld and action restart.

@@ -27,7 +27,7 @@ Other prompts are questions, not problems. Answer them from the guide and the li
 - `What is the "Queues" page in Titan? …` · `Что это за страница «…» в Titan? …` — a page of the app
   (`explain/settings-and-navigation`).
 
-- The UDID is the `deviceId` the device tools take. The phone ID is only a list number — never pass it to a tool.
+- The UDID is the `deviceId` the phone-control and device tools take. The phone ID is the device record's `rowId`: pass it only where a tool asks for it (the run queue's `workerDeviceRowIds`), never as a `deviceId`.
 - The prompt is a snapshot from when the user pressed the button. Always read the live state first (`device_detail`
   with the UDID, or `get_host_deps`) — it may already be fixed.
 - `All statuses` lists every check at that moment: fix the FIRST broken one in this order: USB → Trust → Tunnel →
@@ -56,7 +56,7 @@ yourself; the shared rules F1–F8 are in `devices/fix-on-the-pc`. Start with `d
 it. After each fix read `get_host_deps` again. Two failed rounds on one problem: the Desktop zip (`devices/collect-logs`).
 | code | means | you do |
 |---|---|---|
-| `remediation_failed` | Titan's own install or start did not work | read `get_host_deps` again; then one `host_deps_action` for that row (only tunneld start or restart, pmd3, sidecar_deps or ffmpeg install), or that row's terminal fix from its page or its `commands` in `get_host_deps`; then `devices/host-deps` |
+| `remediation_failed` | Titan's own install or start did not work | read `get_host_deps` again; then one `host_deps_action` for that row (only tunneld start or restart, pmd3, sidecar_deps or ffmpeg install; what each can do on Windows, macOS and Linux: `devices/host-deps`), or that row's terminal fix from its page or its `commands` in `get_host_deps`; then `devices/host-deps` |
 | `probe_failed` | the check itself failed | read the PC locally (F7), then the row's fix in `devices/host-deps` |
 | `pkexec_not_found` | the Linux administrator-prompt helper (`pkexec`) is not installed, so no prompt could be shown | use F5's Windows or macOS form, or `sudo -n`; otherwise the user runs the line you give them |
 | `denied` | the user refused the administrator prompt | say once what it was for and ask once whether to try again; no, or a second refusal: stop |

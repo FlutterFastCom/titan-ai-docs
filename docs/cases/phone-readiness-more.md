@@ -1,5 +1,6 @@
 ---
 id: cases/phone-readiness-more
+audience: both
 intents: [facet probe state, readiness report, blocked by, screen cannot be read, phone action refused, why not ready]
 tools: [device_detail, get_device_screen, list_device_agent_updates, wait_seconds]
 ---
@@ -15,7 +16,7 @@ Read this when a phone's `facetProbeStates`, `observability`, `readinessReports`
 | facet `id` `wifi_profile`, `wifi_connectivity`, `supervised`, `trust_popup_blocked`, `passcode_off` | setup and network checks | PHN09 |
 | facet value `disabled` | `developer_mode` is off | PHN09 |
 | facet value `not_installed` | `wifi_profile` is not installed | PHN09 |
-| facet value `on` | `trust_popup_blocked` or `passcode_off` is on | PHN09 |
+| facet value `on` | the check failed: for `trust_popup_blocked` the Trust popup is blocked, for `passcode_off` a passcode is still set | PHN09 |
 | facet value `locked`, `asleep` | `screen_stream`: the phone is locked or asleep | `devices/phone-locked` |
 | facet value `unavailable` | `wda` unavailable is the user's blocker; `vision` or `screen_stream` unavailable | `cases/wda`; PHN11 |
 | facet value `not_connected` | `wifi_connectivity`: the phone is not on Wi-Fi | PHN09 |
@@ -58,8 +59,8 @@ Read this when a phone's `facetProbeStates`, `observability`, `readinessReports`
 | error cause `unknown_operation`, `device_not_ready` | the agent is too old; the phone was not ready | PHN12 |
 | refusal `device_screen_unavailable` | no screen frame available | PHN11 |
 | refusal `device_vision_unavailable`, `device_vision_unmeasured` | the screen could not be read, or has no usable reading yet | PHN11 |
-| screen read `screen_frame_absent` (404) | no buffered frame | PHN11 |
-| screen read `frameState` "stalled" | the frame is old; the stream stalled | PHN11 |
+| screen read `screen_frame_absent` (404) | no buffered frame; it comes from the buffered JPEG reads (`screen_thumb_jpeg`, `screen_latest_jpeg`), while `get_device_screen` tries a separate fresh capture | PHN11 |
+| screen read `frameState` "stalled" | the buffered frame is old; the stream stalled | PHN11 |
 
 ### PHN07 — A check waits on another, or a dependency is missing
 Signal: presentation `waiting` with `waitingFor`, reason `dependency_unready` or `missing_deps`, blocked cause `dependency`, `blockedBy` naming a row or check.

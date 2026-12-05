@@ -3,14 +3,14 @@ id: devices/control-the-phone
 audience: both
 intents: [see the phone screen, what is on the phone, tap on the phone, phone stuck, run stuck, unstick the phone, press home, open app, close app, dismiss popup]
 tools: [get_device_screen, device_action, device_detail, list_devices, list_device_apps, wait_seconds]
-error_codes: [device_command_rate_limited, device_busy, device_command_rejected, device_command_uncertain, device_session_unavailable, device_result_too_large]
+error_codes: [device_command_rate_limited, device_busy, device_command_rejected, device_command_uncertain, device_session_unavailable, device_result_too_large, device_invalid_result, access_not_granted]
 ---
 # See the phone's screen and act on it
 
 Two tools let you look at one of the user's iPhones right now and do one simple thing on it. Use them to see why a
 phone or a run is stuck and to get it back to a normal screen. Both take the phone's UDID (`deviceId` from
 `list_devices`), not the numeric `rowId`. They need the phone connected with a working automation link: if they
-refuse because the phone isn't ready, follow `devices/index` instead.
+refuse because the phone isn't ready, follow `devices/index` instead. A refusal `access_not_granted` on an otherwise ready phone means the account has no device-control access: the user opens Titan in the browser and follows the plan or trial flow it offers; retrying cannot grant it.
 
 ## Look: `get_device_screen`
 Takes a NEW screenshot and returns it as an image with its `width` and `height`. `receivedAt` is when Titan's server
@@ -55,7 +55,7 @@ field (for example `/action/x_pct`) and say the allowed range — fix that one v
 5. **A refusal can carry a cause.** A failed action may include a `diagnostic` with a closed `cause` and `stage` (for
    example the app is not installed, or the automation link did not answer). `admission` and `inventory` stages mean the
    phone was not asked to do anything; `execution` and `verification` mean it may have done it, so look at a new
-   screenshot first. `device_command_uncertain`, `device_session_unavailable` and `device_result_too_large` mean the effect is unknown: read fresh evidence (a new screenshot) first, before any other action. Meanings: `explain/device-and-app-codes`.
+   screenshot first. `device_command_uncertain`, `device_session_unavailable` and `device_result_too_large` mean the effect is unknown: read fresh evidence (a new screenshot) first, before any other action. `device_invalid_result` can follow an invalid command receipt with an unknown effect, or a device-geometry failure before anything was done: the code alone does not say which, so read fresh evidence first. Meanings: `explain/device-and-app-codes`.
 6. **Not possible here:** a Back button (iPhones have none — tap the app's own back arrow), opening links or web
    addresses, installing or deleting apps, clearing app data, network reset, VPN, Wi-Fi passwords, erasing the phone.
    Don't promise these; strategies do the bigger jobs.
