@@ -1,0 +1,54 @@
+---
+id: cases/pc-and-ai-client
+intents: [pc check failed, two agents running, screenshots unavailable, command refused, ai client sandbox]
+tools: [get_host_deps]
+---
+# The PC itself and your own AI client
+
+Read this when a PC check of the log collector, the agent's state file, a stray PC process or a refusal of your own AI client is the signal (rules F1–F8: `devices/fix-on-the-pc`; the collector: `devices/collect-logs`).
+
+## Signals on this page
+| Signal | Meaning | Card |
+|---|---|---|
+| check `agent_single_instance` `pass` | one agent runs — healthy | — |
+| check `agent_single_instance` `fail` | two or more agent processes run | PC01 |
+| check `agent_single_instance` `warn` | the agent process is not running | CON04 in `cases/agent-connection` |
+| check `agent_single_instance` `unknown` | the process list was unreadable, or only an elevated process was seen; not a verdict | read the agent status (F7) |
+| check `agent_state_fresh` `pass` | the state file is current — healthy | — |
+| check `agent_state_fresh` `warn` | no state file, the agent does not answer, or the file is older than 90 seconds | CON04 in `cases/agent-connection` |
+| check `agent_state_fresh` `unknown` | the state file exists but could not be read; run the collector once more | — |
+| `agent_state_file.present` false | no state file on disk: never written, or not installed | CON04 in `cases/agent-connection` |
+| `agent_state_file.fresh` false | the file is stale or the agent does not answer | CON04 in `cases/agent-connection` |
+| `platform.os` windows, macos, linux | not a fault: it picks the command form | — |
+| `vision_unavailable` on the first step of every run with the screenshot service blocked | a screenshot process left over from a dead agent holds port 9001 | PC02 |
+| a refusal from your own command or tool: "The network address is invalid.", "Access to a CIM resource was not available to the client", a refused connection to the agent's local page, "Access is denied. (os error 5)" on the client's temp folder | your AI client's sandbox blocks PC commands; Titan is not at fault | PC03 |
+
+### PC01 — Two or more agent processes run
+Signal: check `agent_single_instance` `fail`; two agent lines in the process list (F7) that are not the `--internal-tunneld-runner` line.
+Seen on: any
+Cause: a second agent was started, or a restart left the old one running. The tunnel runner line is not a duplicate.
+You fix it:
+1. Read the process list (F7) and `get_host_deps` once; confirm two real agent lines.
+2. F6 running-work check, then one clean stop (F8) and one start (`devices/offline-or-flapping` step 2).
+3. Read the process list again: exactly one agent line.
+Ask a person when: F8 is refused or the second agent stays — the user quits it from the tray icon (F1). Never stop one by its name.
+
+### PC02 — Screenshots unavailable: a left-over screenshot process holds port 9001
+Signal: `vision_unavailable` on the first step of every run; agent log "screenshot-sidecar.reclaim-foreign-holder" with blocker "port_occupied_unhealthy"; the agent that started that process is gone.
+Seen on: any
+Cause: Titan's screenshot process outlived its agent and keeps the port, so a new agent cannot start its own.
+You fix it:
+1. Read only who holds port 9001: `Get-NetTCPConnection -State Listen -LocalPort 9001` (Windows), `lsof -nP -iTCP:9001 -sTCP:LISTEN` (macOS), `ss -ltnp 'sport = :9001'` (Linux).
+2. It is Titan's left-over only when its command line points into the agent's data folder (the screenshot-daemon subfolder) and no agent process (F7) owns it. Then stop that one process by its process id (`Stop-Process -Id <pid>` on Windows, `kill <pid>` elsewhere), never by name, never the agent.
+3. Start the agent if it is not running (`devices/offline-or-flapping` step 2), then `get_host_deps`: the screenshot row turns ok.
+Ask a person when: the holder is not clearly Titan's — tell the user which program holds the port and never stop it yourself; still blocked after the new agent started — the zip (`devices/collect-logs`).
+
+### PC03 — Your own AI client's sandbox blocks the PC commands
+Signal: a command you ran returns "The network address is invalid." (a scheduled-task query), "Access to a CIM resource was not available to the client" (a process or service query), a refused connection to the agent's local page, or "Access is denied. (os error 5)" on the client's own temp folder.
+Seen on: Windows, clients that run in a sandbox
+Cause: the client's own sandbox, not Titan: it blocks every terminal step of F3 and F7 while it is on.
+You fix it:
+1. Recognise the signature; do not retry the same command and do not read it as a Titan or PC fault.
+2. Tell the user once, in plain words: "I need permission to run commands on your computer for this fix. Please allow it, or switch this assistant to full access for now."
+3. Or give the user the one exact line to run (F2 step 4) and read the result back with the typed tools.
+Ask a person when: always — only the user can change the client's access; if they decline, give the exact line and continue with the typed tools.

@@ -82,6 +82,7 @@ needs this. A fix on their PC from the guide is not on this list unless it inter
 | post content, upload videos or photos | `goals/post-content` |
 | run on many phones, repeat, schedule | `goals/run-at-scale` |
 | gives you a file (CSV, text, a list) | `import/import-a-file` |
+| a state, code or symptom you can read: open `cases/index` first; it names the one page with the fix | `cases/index` |
 | a phone is missing, offline, stuck, not connecting; anything broken on the PC or the phone connection | `devices/index`, `devices/fix-on-the-pc` |
 | something failed, an error, a run stopped | `explain/errors`, `goals/fix-a-failed-run` |
 | share a strategy, use someone else's | `goals/share-a-strategy` |

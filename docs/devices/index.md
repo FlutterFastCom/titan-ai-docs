@@ -29,6 +29,8 @@ stuck on the wrong screen, not for connection problems (`devices/control-the-pho
 | `devices_unavailable` | Titan could not complete the request because a part of Titan behind the phone tools, or one of its processing steps, failed — it can come back from reading phones (list, one phone, screen or screenshot), from renaming a phone, and from phone actions and commands. It is on Titan's side, not the phone or the PC, and may pass on its own | a READ (phones, screen): wait a little (`wait_seconds`) and read once more. Anything that CHANGES something (rename, phone action, command): never repeat it blindly — read the phone first. Send it again only when that read shows the change clearly did not happen; if you cannot tell, stop and tell the user it is unclear. If the PC also shows a local symptom (the PC Agent not running, a service down), check it locally (`devices/fix-on-the-pc`) | nothing to do on the phone or PC. Reading: "Titan can't show your phones right now — I'll try again shortly." Changing: "Titan couldn't confirm that just now — let me check whether it happened." | still failing after a few minutes: only Titan support can fix it |
 
 ## Then pick the page
+A state, code or symptom you can read: open `cases/index` first; it names the one page with the fix.
+
 | what you see | page |
 |---|---|
 | fixing anything on the PC: a terminal command, an administrator prompt, restarting the PC Agent | `devices/fix-on-the-pc` |
