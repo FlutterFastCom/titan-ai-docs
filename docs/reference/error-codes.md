@@ -36,6 +36,7 @@ Plain meanings and fixes live in docs/explain/errors.md. This table only says wh
 | device_trust_pending |  |
 | devices_unavailable | set_device_alias (503) |
 | host_dep_missing |  |
+| host_dep_undetermined |  |
 | invalid_attempt_evidence |  |
 | invalid_leaf |  |
 | invalid_occurrence |  |
