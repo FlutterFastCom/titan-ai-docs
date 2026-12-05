@@ -14,6 +14,11 @@ Read this page first when a tool shows a state, a code or a symptom you can read
 | the agent offline, unpaired or not responding, a phone's trust, a stale or missing report, a source down, an over-limit account | `cases/agent-connection` |
 | a newer agent version offered, an update that failed, an installer that stopped | `cases/agent-install-and-update` |
 | two agents running, a stale state file, screenshots unavailable from a left-over process, or your own commands refused by your AI client | `cases/pc-and-ai-client` |
+| a phone not on USB or only charging, the Apple USB service or usbmux row, a phone dropping out when the PC is busy | `cases/usb-and-trust` |
+| a phone's automation link (`wda`) not ready, no build assigned, a missing or expired build download, black screenshots, a failed WDA call | `cases/wda` |
+| a row of `get_host_deps` missing or undetermined, the screenshot service, a refused `host_deps_action`, the host summary | `cases/host-deps` |
+| a phone's readiness, lifecycle, developer disk, screen, supervision, issue code, guidance, provisioning check or app | `cases/phone-readiness` |
+| a phone's probe states, readiness report, blocked check, a screen that cannot be read, or a refused phone action | `cases/phone-readiness-more` |
 | anything else | `devices/index` |
 
 ## How a card reads
