@@ -15,10 +15,13 @@ Say "the automation link on the phone". You read it and fix what you can yoursel
 2. **You keep the agent running:** read `get_host_deps` and the agent process (F7); not running → start it
    (`devices/offline-or-flapping`, one copy only). **User:** "Keep the phone plugged in, unlocked and awake while it
    sets up the automation link." Titan installs and starts it by itself; after a failure it tries again by itself,
-   usually within seconds, at most ten minutes later.
+   usually within seconds; ten minutes is the cap for a signing failure, and assignment rate limiting can defer another
+   fetch for up to one hour. An upgrade collision can trigger one automatic uninstall and retry of the same verified
+   build; let that attempt finish before you call the replacement failed.
 3. No build assigned (**WDA app** on the phone's page says **Not assigned**, or the web app says
-   "This phone isn’t set up yet." / "Request setup, or contact support if you already did."). You read the assignment and
-   the setup phase in `device_detail`. Setup not requested yet: the user starts it, only after their yes —
+   "This phone isn’t set up yet." / "Request setup, or contact support if you already did."). `device_detail` returns the assignment and the
+   device status; the web card reads the setup request's status and phase separately and shows those before the
+   assignment badge. Setup not requested yet: the user starts it, only after their yes —
    "Open the phone in **Devices**, tab **Phone status**, card **WDA app**, and press **Request setup**." First
    say that this sends the phone to a Titan manager for review and that the request cannot be taken back in the app
    (removing the phone does not stop it), and get a yes. No such button but setup steps on the card: the setup was

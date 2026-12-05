@@ -57,7 +57,9 @@ from "Not connected" to "Connecting" ("Waiting for PC Agent…") to "Connected".
 2. "In Titan, open **Devices**, click **Add phone**, click your iPhone under **Available on this computer**, then
    **Connect and request setup**." First say that this sends the phone to a Titan manager for review and that the
    request cannot be taken back in the app (removing the phone does not stop it), and get a yes. If the phone is
-   already in the Devices list, skip this. A plugged-in phone is never added by
+   already in the Devices list, skip this. A saved phone can still have an unconfirmed or refused setup request: the add
+   flow can offer **Retry setup request**, tell the user to open the phone in **Devices** and tap **Request setup** after
+   leaving the page, or send them to Titan support. A plugged-in phone is never added by
    itself. Adding a phone does not start a run. "Update PC Agent first" → `devices/agent-update` (you do it).
    "Phone limit reached" → the user changes the plan in **Settings → Billing** or removes a phone.
 3. "If it asks **Trust This Computer**, tap **Trust** and enter the passcode." Trust is the user's touch on the phone.
@@ -69,7 +71,8 @@ Finish the phone's first-time setup screens before this if needed.
 `list_devices` / `device_detail` until the phone shows fresh and ready. On the way it passes USB → trust → tunnel →
 automation bridge → ready. If it stops on one of them for more than a few minutes, open the matching page from
 `devices/index` and fix it yourself. One stop is normal for a new phone: until Titan has approved and prepared it,
-**WDA app** on its page says **Not assigned** and the page shows the setup steps. That can take a day or more
+**WDA app** on its page can say **Not assigned** and show the setup steps; while a setup request is pending, the card
+shows an approval or setup-phase badge instead, even though the build is still unassigned. That can take a day or more
 (`devices/automation-bridge` step 3).
 
 The **Add device** page in the web app is not a setup wizard (it says "Device setup unavailable") — never send the

@@ -49,8 +49,8 @@ Phone prompts name the check (or carry Titan's own sentence), never a code. Rout
 | any other sentence in quotes | read `device_detail` and route on its issue code via `devices/device-states` |
 
 ## PC problems (a Systems row) → what you do
-`Problem codes` lists, in order: the row id, the row state, then Titan's message (may be a sentence with odd
-underscores, e.g. `_python not found`) and the reason when the row has them. It does not include the last command result. Row ids: `python`, `pmd3`, `sidecar_deps` (screenshot
+`Problem codes` lists, in order: the row id, the row state, then the issue (in practice its code written with
+underscores; the backend sends no sentence) and the unavailable reason when the row has them. It does not include the last command result. Row ids: `python`, `pmd3`, `sidecar_deps` (screenshot
 packages), `tunneld`, `screenshot_daemon`, `ffmpeg`, `amds` (Windows), `wintun` (Windows), `usbmux` (Linux). You fix it
 yourself; the shared rules F1–F8 are in `devices/fix-on-the-pc`. Start with `devices/host-deps`; the codes below narrow
 it. After each fix read `get_host_deps` again. Two failed rounds on one problem: the Desktop zip (`devices/collect-logs`).
@@ -67,7 +67,7 @@ it. After each fix read `get_host_deps` again. Two failed rounds on one problem:
 | `generic`, `unknown` | no specific result | read `get_host_deps` again, then the PC locally (F7); fix what it shows; two failed rounds → the Desktop zip |
 | `no_candidate_qualified` | screenshots need a supported Python | fix the `python` row first (`devices/host-deps`) |
 | `asset_missing` | screenshot files are missing | reinstall by G1 (`devices/agent-update`) |
-| `port_occupied_unhealthy` | another program blocks screenshots | `devices/host-deps` (`screenshot_daemon`) |
+| `port_occupied_unhealthy` | the screenshot port is held or could not be reclaimed: another program, an unsupported reclaim, a failed listener lookup or a failed reclaim; confirm who holds it before naming another program | `devices/host-deps` (`screenshot_daemon`) |
 | `restart_budget_exhausted` | the screenshot service keeps stopping | `devices/host-deps` (`screenshot_daemon`): the logs first, then one restart |
 
 ## Screen names in the prompt

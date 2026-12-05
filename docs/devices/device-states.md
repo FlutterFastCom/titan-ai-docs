@@ -11,8 +11,8 @@ You read the state and fix what you can yourself; the shared rules F1–F8 are i
 ## Freshness — check it first
 | value | meaning | what to do |
 |---|---|---|
-| fresh | the PC Agent reported within the last ~2 minutes | now read readiness — fresh is NOT ready |
-| stale | the agent is connected but its report is old | don't trust the old values; see `devices/offline-or-flapping` |
+| fresh | the PC Agent's current session reported within the last ~2 minutes | now read readiness — fresh is NOT ready |
+| stale | the agent is connected but its report is old, or it came from a previous session (even under two minutes old): freshness needs a current-session match | don't trust the old values; see `devices/offline-or-flapping` |
 | disconnected | no live agent connection | the agent is closed or offline; it does NOT mean the phone was unplugged |
 | missing | never reported | the agent has not seen it yet |
 Two fields on a phone's status say the same thing in numbers: `evidenceAgeMs` is how old Titan's latest report is
@@ -24,11 +24,13 @@ ready; tell the user how old the evidence is ("last heard from it 20 minutes ago
 `lastKnown` is false and readiness is ready.
 Summary counts: `ready` = fresh AND ready; `blocked` = fresh phones that are not ready; `unknown` = every phone without
 fresh evidence (stale, disconnected or no snapshot), so those phones are not counted under `blocked`.
+For that older evidence `sourceHealth` can report `source_unavailable` with the recovery hint `await_agent_reconnect`:
+that is a source-health signal of its own, independent of the phone's last reported USB value.
 
 ## The phone's stages
 `detached` (not plugged / not seen). For a plugged-in phone the attached-device snapshot takes its lifecycle from trust: `attached`, or
 `trust_pending` (user must tap Trust). Later progress is reported separately by readiness and the tunnel and WDA parts below, not by
-`tunnel_starting`, `wda_starting` or `ready`. Also: `busy` (doing a run — don't interfere unless the run is stuck:
+`tunnel_starting`, `wda_starting` or `ready`. Also: `busy` (used internally by the device actor; the attached-phone status reports `attached` or `trust_pending` from trust, so this lifecycle is not a run-activity signal:
 `devices/control-the-phone`), `recovering` (Titan is fixing it — wait),
 `quarantined` (recovery gave up — read why with `list_agent_diagnostics` and F7, fix the cause, then the Desktop zip in `devices/collect-logs`), `unknown` (no evidence yet).
 
@@ -39,7 +41,7 @@ fresh evidence (stale, disconnected or no snapshot), so those phones are not cou
 | trust | trusted, pending, untrusted, unknown | the user unlocks the phone and taps Trust |
 | tunnel | not_started, starting, ready, failed, paused, unknown | you fix it: `devices/tunnel-down` |
 | automation bridge (WDA) | not_started, installing, launching, session_opening, ready, failed, not_signed, wrong_version, reinstalling, build_missing, download_access_expired, download_unavailable, download_timed_out, unknown | you read and fix it: `devices/automation-bridge`; the build and download values: `cases/wda` WDA03–WDA05 |
-| screen | awake, asleep, locked, unknown | check the screen first; only a confirmed locked phone is the user's step → `devices/phone-locked` |
+| screen | awake, asleep, unknown (or null) | check the screen first; only a confirmed locked phone is the user's step → `devices/phone-locked` |
 | developer disk (DDI) | mounted, not_mounted, mounting, unknown | usually resolves itself; Developer Mode must be on |
 | supervision | supervised, unsupervised, unknown | needed only for some tools (e.g. network reset); never a reason to erase |
 
@@ -53,7 +55,7 @@ Every `StatusIssueCode` has a line saying what you do. After each fix read again
 | `device_trust_pending` | ask the user to unlock the phone and tap Trust (a touch on the phone), then read again |
 | `tunnel_failed` | `devices/tunnel-down`: you run the typed restart |
 | `wda_not_ready` | `devices/automation-bridge` |
-| `presence_uncertain` | the agent cannot confirm the phone is plugged in: you check that the agent is running (F7, `devices/offline-or-flapping`); the user checks the cable and unlocks the phone |
+| `presence_uncertain` | the backend suppresses this code from a phone's public issue, so it does not appear there; if the agent seems unsure the phone is plugged in: you check that the agent is running (F7, `devices/offline-or-flapping`); the user checks the cable and unlocks the phone |
 | `recovery_in_progress` | Titan is fixing it: wait and read again |
 | `quarantined` | recovery gave up: read why with `list_agent_diagnostics` and F7, fix the cause, then the Desktop zip (`devices/collect-logs`) |
 | `observability_lost`, `presence_source_down` | Titan lost sight of the phone; this does not mean it is gone: you check and start the agent (`devices/offline-or-flapping`) |
@@ -75,8 +77,8 @@ Meanings and who can fix each: `explain/device-and-app-codes`.
 `waiting` with `waitingFor` → it waits for that other part; fix that one first · `problem_user` with
 `instruction: true` → one thing for a person to do (the web app shows the same instruction, e.g. "Unlock
 the phone and tap Trust."): a touch on the phone is the user's, a step on the PC is yours · no hint or `unknown` → use the values and reasons below. A hint is advice, not a readiness verdict.
-`tunnel_failed` is shown only while the tunnel is really failed now; an old failure that the agent's current check
-overrules is dropped.
+In a fresh report `tunnel_failed` is shown only while the tunnel is really failed now; an old failure that the agent's current check
+overrules is dropped. A stale or disconnected report can keep the previous `tunnel_failed` as last-known evidence.
 
 Reasons on a part: `dependency_unready`/`missing_deps` → fix what it is blocked by first · `probe_timeout`/
 `probe_failed` → check again once, then read the local log (F7) · `user_action_required` → follow that part's instruction ·

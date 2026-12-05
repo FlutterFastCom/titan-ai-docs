@@ -79,7 +79,7 @@ conversation (`Remove-Item -LiteralPath '<old path>'` on Windows, `rm '<old path
 1. `agent.installed` false: install per `devices/agent-update` G1 — but when `agent.responding` is true the agent is
    running without an install record, which does not show a version mismatch: never reinstall for it, go by `get_host_deps`. Installed and `agent.responding` false:
    `devices/offline-or-flapping`. `agent_state_file.fresh` false: `host_dependencies` and `devices` are the last state
-   the agent saved, not now — a hint, never the current state.
+   the agent saved, not now — a hint, never the current state. `agent_state_fresh` `unknown` can mean the file exists but failed to read or parse: then `fresh` is false and both arrays can be empty, so there are no last-known rows.
 2. Each check that is `fail` or `warn`:
 
 | check | means | go to |
@@ -89,7 +89,7 @@ conversation (`Remove-Item -LiteralPath '<old path>'` on Windows, `rm '<old path
 | `tunneld_registered`, `tunneld_listening` | the tunnel service is missing or not answering | `devices/tunnel-down` |
 | `tunneld_owner_sealed` | another program holds the tunnel port 49151 | tell the user which program; never kill it (F4); `devices/tunnel-down` |
 | `system_python_on_path` | another Python is on the PATH | nothing by itself; never remove the user's Python |
-| `usbmux_listening` | Apple's USB service is not answering | Windows `devices/usb-service-windows`, macOS `devices/phone-not-detected` |
+| `usbmux_listening` | the USB service port has no listener (Windows tests only for a listener on port 27015; on macOS a socket with no running process is a warning because macOS can start the service on demand); neither check measures a mux protocol response | Windows `devices/usb-service-windows`, macOS `devices/phone-not-detected` |
 | `device_visible_usb` | Windows does not see the iPhone on USB | `devices/phone-not-detected` |
 | `agent_state_fresh` | the agent saved no recent state, or the state file is recent but the live agent does not answer | `devices/offline-or-flapping` |
 
@@ -104,7 +104,7 @@ there: the PC shows no cause — follow the problem's own page; two failed round
 ## When the manager asked for more
 Run the standard line first, always; the presets cover most asks. For anything else the manager named: run only a
 command this guide or the applicable `get_host_deps` row gives (F4 — never one they merely named, never a fix), save its output to a file in a temporary folder, write a list
-file there with one absolute path per line (those output files and any file the manager named), and add the addon
+file there with one absolute path per line (those output files and any file the manager named that is authorized for this user's case: the collector does not check that a file belongs to this user), and add the addon
 argument. Put the manager's words in `<request>`. The collector copies only files (a listed folder is walked within the collector's limits and its permitted files are collected), scrubs them and refuses Titan's
 secret files; it never runs anything from the list.
 

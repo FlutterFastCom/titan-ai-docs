@@ -10,8 +10,10 @@ You see: screen locked, asleep, or unknown (the web app: "The phone is locked." 
 Unknown is not proof it is locked. A cached screenshot may be old — to see the screen now take a fresh one with
 `get_device_screen` (`devices/control-the-phone`).
 
-1. **You:** check first — a fresh `get_device_screen` and `device_detail` (readiness, USB, Trust, tunnel). The screen
-   shows the Lock Screen or is black and the phone reports locked or asleep: it is confirmed. Unknown, or the screen shows
+1. **You:** check first — a fresh `get_device_screen` and `device_detail` (readiness, USB, Trust, tunnel). A successful
+   screenshot shows the Lock Screen or is black, or the phone reports `asleep`: it is confirmed. A fresh capture can also refuse
+   (`device_screen_unavailable`, no image); that refusal alone proves nothing about the lock state, and no reported
+   `locked` value exists. Unknown, or the screen shows
    a normal app or home screen: do not ask the user to unlock anything; follow whatever else is not ready.
 2. **User, only when it is confirmed locked or asleep:** "Wake the iPhone and unlock it yourself, entering the passcode
    on the phone if asked. Leave it plugged in and tap Trust if it asks." Keep it awake while Titan checks it again.

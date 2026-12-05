@@ -16,7 +16,9 @@ tools: [preview_queue, create_and_start_queue, create_queue_draft, finalize_queu
 2. Read the run settings' current version ID and pass it as `strategyPresetVersionId` to BOTH the preview and the start
    — otherwise an edit in between changes what runs. `preview_queue` with the setup, AI service, phones (`workerDeviceRowIds` = the numeric `rowId` from
    `list_devices`) and the list that drives it (one run per account/post: `mode:"driver"` with `values`; same value
-   every time: `fixed`; rotate a list across runs: `cycle`). It creates nothing — read its `itemCount`.
+   every time: `fixed`; rotate a list across runs: `cycle`). It creates nothing — read its `itemCount`. A passing
+   preview reserves no phone or driver: the start can still return `run_queue_worker_in_use` or
+   `run_queue_driver_in_use` for the same body (`explain/codes-batch-drafts`).
 3. Say it plainly and confirm: "That's 24 runs across 3 phones, one per account. Start now?"
 4. `create_and_start_queue` with the same body plus `expectedItemCount` — this STARTS it. Want to prepare without
    starting? `create_queue_draft` → … → `finalize_queue_draft` → `start_queue` later.
@@ -69,6 +71,7 @@ Two runs of a strategy whose only input is a product description, across two pho
 ```
 `preview_queue` takes the same body without `expectedItemCount`; send the `itemCount` it returns as `expectedItemCount`.
 Whichever phone is free takes the next run. To pin a run to one phone, add `"assignedWorkerDeviceRowId": 11` next to that run's `value`.
+`workerDeviceRowIds` must list each phone once, and a pinned `assignedWorkerDeviceRowId` must be one of them; a refusal names `/workerDeviceRowIds` or the exact item's assignment in `issues`.
 
 One run per account, with the same caption on every run:
 ```json

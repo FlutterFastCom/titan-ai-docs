@@ -2,7 +2,7 @@
 id: cases/phone-readiness-more
 audience: both
 intents: [facet probe state, readiness report, blocked by, screen cannot be read, phone action refused, why not ready]
-tools: [device_detail, get_device_screen, list_device_agent_updates, wait_seconds]
+tools: [device_detail, get_device_screen, list_device_agent_updates, wait_seconds, list_agent_diagnostics]
 ---
 # Phone readiness cases: probes, reports and refused actions
 
@@ -20,7 +20,7 @@ Read this when a phone's `facetProbeStates`, `observability`, `readinessReports`
 | facet value `locked`, `asleep` | `screen_stream`: the phone is locked or asleep | `devices/phone-locked` |
 | facet value `unavailable` | `wda` unavailable is the user's blocker; `vision` or `screen_stream` unavailable | `cases/wda`; PHN11 |
 | facet value `not_connected` | `wifi_connectivity`: the phone is not on Wi-Fi | PHN09 |
-| facet value `not_configured` | the facet is not set up | PHN09 |
+| facet value `not_configured` | declared in the facet vocabulary, but the current agent's facet projections do not produce it; the setup checks publish their own observed negative values | PHN09 |
 | facet value `unsupervised` | `supervised` facet: not supervised | PHN01 in `cases/phone-readiness` |
 | facet value `not_applicable` | does not apply to this phone — not a fault | — |
 | reason `dependency_unready`, `missing_deps` | a prerequisite is not ready or a host dependency is missing | PHN07 |
@@ -29,7 +29,7 @@ Read this when a phone's `facetProbeStates`, `observability`, `readinessReports`
 | reason `install_failed`, `launch_failed` | an install or launch failed | `cases/wda` |
 | reason `user_action_required` | one thing for a person to do | PHN09 |
 | reason `supervision_identity_missing`, `keybag_missing` | the supervision identity or escrow keybag is not on this PC | PHN01 in `cases/phone-readiness` |
-| reason `pairing_cache_stale` | the PC's stored pairing record is old | `cases/agent-connection` CON06 |
+| reason `pairing_cache_stale` | declared in the facet reason vocabulary, with no current facet producer; use observed trust and health evidence for the pairing diagnosis | `cases/agent-connection` CON06 |
 | reason `not_applicable` | does not apply — not a fault | — |
 | reason `no_candidate_qualified` | no screenshot service candidate qualified | `cases/host-deps` HDP04 |
 | `measurementState` `measuring_lost` | the measurement was lost mid-flight | PHN08 |
@@ -55,8 +55,8 @@ Read this when a phone's `facetProbeStates`, `observability`, `readinessReports`
 | refusal `device_invalid_result` | the phone's answer was unusable; it may have happened | PHN12 |
 | refusal `devices_unavailable` | Titan's device service is unavailable; wait | `explain/device-and-app-codes` |
 | refusal `device_command_rejected` | the PC Agent refused | PHN12 |
-| agent refusal `path_not_allowed`, `result_too_large`, `unknown_op`, `device_not_ready` | what the agent said | PHN12 |
-| error cause `unknown_operation`, `device_not_ready` | the agent is too old; the phone was not ready | PHN12 |
+| agent refusal `path_not_allowed`, `result_too_large`, `unknown_op`, `device_not_ready` | what the agent said: the legacy command route returns each as its own top-level error code, never paired with `device_command_rejected`; the typed phone-action route returns only the generic `device_command_rejected` and does not attach these raw agent codes | PHN12 |
+| error cause `unknown_operation`, `device_not_ready` | at stage `admission` the PC Agent lacks the capability; otherwise the PC Agent did not recognize the operation; the phone was not ready | PHN12 |
 | refusal `device_screen_unavailable` | no screen frame available | PHN11 |
 | refusal `device_vision_unavailable`, `device_vision_unmeasured` | the screen could not be read, or has no usable reading yet | PHN11 |
 | screen read `screen_frame_absent` (404) | no buffered frame; it comes from the buffered JPEG reads (`screen_thumb_jpeg`, `screen_latest_jpeg`), while `get_device_screen` tries a separate fresh capture | PHN11 |
@@ -111,11 +111,11 @@ You fix it:
 Ask a person when: the user wakes and unlocks the phone; repeated on a ready phone — the Desktop zip (`devices/collect-logs`).
 
 ### PHN12 — The PC Agent refused a phone action, or its result was unusable
-Signal: `device_command_rejected` with `path_not_allowed`, `result_too_large`, `unknown_op` or `device_not_ready`; `device_result_too_large`; `device_invalid_result`; cause `unknown_operation`.
+Signal: the legacy route's top-level `path_not_allowed`, `result_too_large`, `unknown_op` or `device_not_ready`, or a phone action's generic `device_command_rejected`; `device_result_too_large`; `device_invalid_result`; cause `unknown_operation`.
 Seen on: any
-Cause: `unknown_op` and `unknown_operation` — the agent is too old for the action; `path_not_allowed` — the agent refuses what was asked; a too large or unusable result — the effect is unknown.
+Cause: `unknown_op` and `unknown_operation` — at stage `admission` the PC Agent lacks the capability; otherwise the PC Agent did not recognize the operation; `path_not_allowed` — the agent refuses what was asked; a too large or unusable result — the effect is unknown.
 You fix it:
 1. `get_device_screen` first; never resend blind.
-2. `unknown_op`: `list_device_agent_updates`, update (`devices/agent-update`, F6 first).
+2. `unknown_operation` at stage `admission`: `list_device_agent_updates`, update (`devices/agent-update`, F6 first). `unknown_op`, or `unknown_operation` at another stage: `device_detail` and `list_agent_diagnostics` first; update only if an update is available.
 3. `device_not_ready`: `device_detail`, then the page of the part that is not ready.
 Ask a person when: `path_not_allowed` repeats — the user's manager; the user approves the update prompt.

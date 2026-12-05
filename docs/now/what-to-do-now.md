@@ -13,10 +13,10 @@ next step in plain words. Do the reads silently — the user only sees your conc
 1. `get_device_summary` — counts: total, ready, fresh, stale, disconnected, blocked, unknown. It can report ready phones and
    `overPhoneLimit` together: check the plan limit before saying everything is ready, because it blocks run creation
    (`phone_limit_exceeded`, `explain/errors`).
-2. `list_device_agent_updates` — any phone whose PC Agent needs an update.
+2. `list_device_agent_updates` — phones whose PC Agent has an advisory or a required update; the "agent update is required" row below applies only to `agentRelease.state` = `update_required`.
 3. `get_host_deps` — whether the user's PC has what the phone connection needs.
 4. `list_queues` and `list_user_runs` (newest first, a few rows) — anything running, anything that just failed.
-5. `list_user_strategies` — strategies they own, that were shared with them, or that are public.
+5. `list_user_strategies` — strategies they own, that were shared with them, or that are public; the unfiltered list also includes private roots visible to an administrator, so use the `source` filter when the decision needs only owned, shared or public ones.
 6. `list_user_presets` — run settings they already saved.
 7. `list_resources` — their saved accounts, descriptions, posts (only when a strategy they want to run needs them).
 

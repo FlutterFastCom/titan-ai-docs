@@ -16,18 +16,18 @@ Read this when a phone's `usb` or `lifecycle`, the `amds` or `usbmux` row, or th
 | `usb=unknown` | USB presence not determined; read again fresh | USB02 if it stays |
 | guidance `usb_detached` | the phone is not on USB (action `check_phone_usb`) | USB03 |
 | `lifecycle=detached` | the phone is not plugged in or not seen | USB03 |
-| `lifecycle=attached` | plugged in, not progressing yet; read trust, tunnel and WDA in that order | `devices/device-states` |
+| `lifecycle=attached` | used for trusted or not-yet-determined trust, including when the phone is ready; check the separate `readiness` field for progress, then read trust, tunnel and WDA in that order | `devices/device-states` |
 | `lifecycle=trust_pending` | waiting for Trust | CON06, CON08 in `cases/agent-connection` |
 | `amds` or `usbmux` row `ok` | healthy (`amds` on Windows, `usbmux` on Linux) | — |
 | `amds` or `usbmux` row `missing` | the service is absent, stopped or not answering | USB01 on Windows, USB02 on Linux |
-| `amds` or `usbmux` row `installing` | wait about a minute, read again | — |
-| `amds` or `usbmux` row "install-failed" | the setup did not finish | USB01 on Windows, USB02 on Linux |
+| `amds` or `usbmux` row `installing` | the mux watchdog writes these rows and does not set `installing`: during a restart it overlays `checking`; read again | — |
+| `amds` or `usbmux` row "install-failed" | the watchdog maps its outcomes to `ok`, `missing` and `unknown`, so a failed automatic restart does not produce an install-failed row | USB01 on Windows, USB02 on Linux |
 | `amds` or `usbmux` row `unknown` | not read yet; read again fresh | — |
 | `amds` or `usbmux` row `checking` true | being checked now — read again | — |
 | `amds` or `usbmux` row applicability not "applicable" | not needed on this PC; not a fault | — |
 
 ### USB01 — Windows: no phone ever appears, the Apple USB service is missing
-Signal: `amds` row `missing` or "install-failed"; `usb=detached` for a phone that is plugged in; the phone list stays empty.
+Signal: `amds` row `missing`; `usb=detached` for a phone that is plugged in; the phone list stays empty.
 Seen on: Windows
 Cause: a fresh Windows has no Apple Mobile Device Service and Titan's installer does not include it; the Microsoft Store "Apple Devices" app cannot register it.
 You fix it:
@@ -41,7 +41,7 @@ Signal: the phone is plugged in and `usb=detached`; the `amds` row (Windows) or 
 Seen on: Windows, Linux
 Cause: three checks in a row found the mux service not answering: it accepts connections but never answers, or its endpoint is absent (on Windows a refused endpoint counts too); older agents checked only that it was running.
 You fix it:
-1. Current agents check every 5 seconds, call three silent checks a stall and restart the service themselves, at least 10 minutes apart and at most three an hour. `wait_seconds` 30 twice, then `get_host_deps`.
+1. Current agents check every 5 seconds, call three silent checks a stall and restart the service themselves, at least 10 minutes apart, at most three an hour, and they stop spending restarts after three unrecovered attempts until the mux answers again. `wait_seconds` 30 twice, then `get_host_deps`.
 2. Still not seen: restart once after F6 — Windows `devices/usb-service-windows` step 1 (the Running case), Linux `devices/phone-not-detected` step 2.
 3. Ask the user to unplug and replug the unlocked phone; read `device_detail` again.
 Ask a person when: the user replugs the phone; two failed rounds — the Desktop zip (`devices/collect-logs`) goes to their manager.

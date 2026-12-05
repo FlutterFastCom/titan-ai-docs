@@ -17,7 +17,7 @@ Read this when the agent's release state, an update diagnostic or an installer o
 | `agentRelease` `version_unknown` | Titan could not read the version; read again, then update | `devices/agent-update` |
 | `agentRelease` `policy_unavailable` | Titan could not decide; conclude nothing, read again later | — |
 | local release "up_to_date" | healthy | — |
-| local release "update_available" | newer version offered; the agent should show an Update button | UPD02 |
+| local release "update_available" | permits an advisory banner; an unseen update result can take precedence, the advisory can be dismissed, and an offer can come without a download action | UPD02 |
 | local release "update_required" | below the minimum | `devices/agent-update` |
 | local release "unknown" | the agent cannot judge its version; read `list_device_agent_updates` | — |
 | diagnostic `agent_update_installed` | Titan accepts it; current agents do not send it; confirm an update by the agent version (`list_devices`, `agentRelease.currentVersion`) | — |
@@ -37,7 +37,7 @@ Read this when the agent's release state, an update diagnostic or an installer o
 ### UPD01 — Mac: every Systems row is red and no phone appears (app not installed properly)
 Signal: python, pmd3, ffmpeg rows `missing` or "install-failed" while the agent says it is ready; agent log "sealed.verify.failed" many times and "ERR_SPAWN_TARGET"; screenshots blocked with "sealed_bundle_missing".
 Seen on: macOS
-Cause: the app runs from Downloads or was copied into Applications instead of being installed by the package, so the sealed runtime is refused. The packaged agent never uses the Mac's own Python.
+Cause: the app runs from Downloads or was copied into Applications instead of being installed by the package, so the sealed runtime is refused. The packaged agent never uses the Mac's own Python. A fresh `unknown` row is not this case: the sealed runtime check can end undetermined on a proof timeout and the screenshot service then reports it unmeasured, so it is not evidence of a broken installation.
 You fix it:
 1. Do not use `host_deps_action` installs or the row Install buttons: they cannot help (the agent refuses typed pmd3 and sidecar installs on a Mac).
 2. Reinstall from the package with G1 in `devices/agent-update` (macOS lines), after F6.

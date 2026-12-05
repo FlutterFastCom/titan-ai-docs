@@ -29,13 +29,13 @@ Read this when the PC Agent's link to Titan, the pairing, a phone's `trust` or t
 | reason `agent_revoked` | fallback rows: the agent is revoked | CON01 |
 | reason `snapshot_stale` | fallback rows are old | CON04 |
 | `authPosture` `configured` | healthy | — |
-| `authPosture` `missing` | the agent holds no credential | CON01 |
-| `authPosture` `invalid` | its credential is refused | CON03 |
+| `authPosture` `missing` | the current agent publishes `configured`, so this is not sent; an absent host snapshot gives a null posture; diagnose a missing credential with local `agent.connectivity` or the cloud pairing state | CON01 |
+| `authPosture` `invalid` | not sent by the current agent; an explicit credential refusal stops its publisher and retires the credential | CON03 |
 | `authPosture` `unknown` | read again | — |
 | `transportPosture` `connected` | healthy | — |
-| `transportPosture` `connecting` | wait and read again | CON02 |
-| `transportPosture` `disconnected` | no link | CON04 |
-| `transportPosture` `degraded` | link unstable | CON05 |
+| `transportPosture` `connecting` | emitted by the local connectivity projection; the current cloud publisher reports `connected`; wait and read again | CON02 |
+| `transportPosture` `disconnected` | the backend derives a disconnection as `connection.state` `disconnected`; the current agent's published transport posture is `connected` | CON04 |
+| `transportPosture` `degraded` | the current cloud publisher emits `connected`; detect dropped connections from `connection.state` and its timestamp across reads | CON05 |
 | `transportPosture` `unknown` | read again | — |
 | issues `auth_missing`, `auth_invalid` | the agent's sign-in; update check before any re-pair | `devices/device-states` |
 | `trust` `trusted` | healthy | — |
@@ -141,7 +141,7 @@ Ask a person when: always — their manager repairs it with the supervision key.
 ### CON09 — The agent is healthy but connects and drops in a loop after an update
 Signal: `agent.connectivity` alternating "connecting" and "connected" while the agent runs; phones appear and vanish.
 Seen on: any
-Cause: Titan rejected a status value the agent's new version sends; it is fixed on Titan's side.
+Cause: not established. The publisher reconnects after any failed status send, so flapping alone does not show that Titan rejected a status value.
 You fix it:
 1. `list_device_agent_updates` and the process (F7): confirm one healthy agent.
 2. Do not re-pair or reinstall.

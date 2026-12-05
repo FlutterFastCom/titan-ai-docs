@@ -34,7 +34,7 @@ trusted observation; it has no evidence that the Trust question appeared on the 
 | `device_not_ready` | the phone could not take the action now. Read the reply's `delivery`: `not_sent` means nothing happened; anything else means it may have happened, so `get_device_screen` first | `device_detail`; follow `devices/index` | the one hands-on step that page names | — |
 | `device_timeout` | no confirmation arrived in time; the action may have happened | `get_device_screen` to see the real state | nothing yet | repeated timeouts on a ready phone: read the PC (`devices/fix-on-the-pc`) before the Desktop zip (`devices/collect-logs`) |
 | `device_rejected` | the phone side did not confirm the action; it may have happened | `get_device_screen`, then `list_agent_diagnostics` | nothing yet | the cause is not in the code; read the failure cause below |
-| `device_unavailable` | the outcome is unresolved (the link dropped mid-action); it may have happened | `device_detail`, then `get_device_screen` | "Keep the phone plugged in and unlocked." | — |
+| `device_unavailable` | the step failed or its outcome is unresolved: the link may have dropped mid-action (it may have happened), but the same code also covers failures before anything was sent, such as an unavailable app catalog or a missing device | `device_detail`, then `get_device_screen` | "Keep the phone plugged in and unlocked." | — |
 | `vision_unavailable` | Titan could not read the screen for this step; the action's effect is unknown | `get_device_screen` once; if it also refuses, treat the phone as not ready | "Wake and unlock the phone." | repeated on a ready phone: collect logs |
 | `vision_unmeasured` | Titan has no usable screen reading yet; effect unknown | wait a few seconds, `get_device_screen` | nothing | same as above |
 | `app_catalog_unavailable` | Titan's list of known apps could not be read right now | wait, retry the same read once; still failing a few minutes later: read the PC (`devices/fix-on-the-pc`) | nothing | still failing after that: the Desktop zip (`devices/collect-logs`) |
@@ -49,7 +49,7 @@ trusted observation; it has no evidence that the Trust question appeared on the 
 | `device_session_unavailable` | the phone's bound session changed or is unavailable, before or during the action; an action that was in flight can have an unknown effect | `device_detail`, then `get_device_screen`; "Keep the phone plugged in and unlocked." | — |
 | `device_invalid_result` | the command receipt was invalid, or the device geometry was rejected before anything was done; the code alone does not show that an action ran | `get_device_screen` first, never resend blind | repeated on a ready phone: collect logs |
 | `device_wrong_state` | the phone is not ready for this; nothing was sent | `device_detail`, `devices/index` | — |
-| `device_command_rejected` | the PC Agent refused the action | read `diagnostic.cause` and `stage` (below); `get_device_screen` | cause not listed: `list_agent_diagnostics` |
+| `device_command_rejected` | the action was refused, usually by the PC Agent; the backend can also produce it itself after a complete app list proves the requested app is absent | read `diagnostic.cause` and `stage` (below); `get_device_screen` | cause not listed: `list_agent_diagnostics` |
 | `device_vision_unavailable`, `device_vision_unmeasured`, `device_screen_unavailable` | no usable screen reading; read-only refusals, nothing was changed | wake and unlock the phone, retry only the read later | repeated on a ready phone: collect logs |
 
 ## Failure cause on a failed phone action (when a refusal or a run carries it)
@@ -60,10 +60,10 @@ A refused phone action, and a failed run (`lastCommandFailure`), can carry a clo
 | `app_not_installed` | a fresh app list proves the app is not on the phone, or (list unreadable, strategy steps) every approved version was tried and refused as not installed | `devices/installed-apps` |
 | `app_choice_required` | several approved versions of the app are installed and none is chosen | `devices/installed-apps` |
 | `wda_rejected` / `wda_unreachable` | the phone's automation link refused / did not answer | `devices/automation-bridge` |
-| `unknown_operation` | the PC Agent is too old to know this action | `devices/agent-update` |
+| `unknown_operation` | read it with its `stage`. At stage `admission`: the connected PC Agent lacks the capability this action needs, so update it. At any other stage: the PC Agent did not recognize the operation (for example its automation link was not ready yet, or the operation is not allowed), which does not by itself prove the PC Agent is old, so read fresh evidence (`device_detail`, `list_agent_diagnostics`) before updating | `devices/agent-update` |
 | `device_not_ready` | the phone was not ready | `devices/index` |
 | `inventory_unavailable` | the app list could not be read (this is NOT proof the app is missing) | wait, `device_detail`, try once more |
 
-Stage says how far it got: `admission` and `inventory` = refused before the phone was asked to do anything (safe to
-fix and try again); `execution` and `verification` = the phone may have done it, so look at the screen first.
+Stage says how far it got: `admission` = refused before the phone was asked to do anything; `inventory` = a read-only
+app-list command may have gone to the phone, but the requested launch was not sent (safe to fix and try again either way); `execution` and `verification` = the phone may have done it, so look at the screen first.
 Only the agent-reported diagnostics (`devices/agent-diagnostics`) also carry a **remedy** hint.

@@ -25,11 +25,11 @@ in `devices/fix-on-the-pc`.
    - **Windows:** read the task and the tunnel logs (F7). "Task cannot be found" means Titan is damaged: reinstall per
      `devices/agent-update`. If it never came up right after an install or update, reinstall the same way (the installer
      recreates the protected log folder the tunnel service needs). Run `schtasks /run /tn "\DeviceAgent\Tunneld"` only
-     when the query shows the task is not running.
+     when the query shows the task is not running. A registered task alone does not make running it the supported fix: the typed paths still refuse a task that has drifted from the installed definition, and a listener that is foreign or stale.
    - **Linux:** `sudo -n /usr/bin/systemctl restart titan-tunneld.service` (F5, F6). If the unit is missing, run the
      Setup line that `get_host_deps` lists for tunneld, through F5.
    - **macOS:** there is no terminal fix; the typed action in step 3 is the only one.
-5. **No terminal on that PC:** give the user the one exact line (F2), then read again.
+5. **No terminal on that PC:** give the user the one exact line (F2), then read again. macOS has no such line: use the typed action in step 3 and read the result.
 6. **You:** read again; a started command is not a fixed tunnel — wait until the tunnel shows ready.
 7. Two failed rounds: `devices/collect-logs` with the `tunnel` preset.
    `devices/agent-diagnostics` may name the failing step. Don't keep restarting.

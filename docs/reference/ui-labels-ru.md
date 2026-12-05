@@ -99,12 +99,14 @@ exactly as written. A label not listed here: describe where it is instead of tra
 | Reset password | Сброс пароля / Сбросить пароль |
 | Resources | Ресурсы |
 | Retry | Повторить |
+| Retry setup request | Повторить запрос на настройку |
 | Revoke | Отозвать / Отозвать доступ |
 | Send again | Отправить ещё раз |
 | Send link | Отправить |
 | Send reset link | Отправить ссылку для сброса |
 | Send verification email | Отправить письмо для подтверждения |
 | Sessions | Сессии |
+| Set a password | Задать пароль |
 | Set it up by hand | Настроить вручную |
 | Settings | Настройки |
 | Setup | Настройка |

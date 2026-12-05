@@ -16,8 +16,8 @@ Read this when a phone's `readiness`, `lifecycle`, `ddi`, `screen`, supervision,
 | `readiness=recovering` | Titan is fixing it; wait and read again | — |
 | `readiness=quarantined` | recovery gave up | `devices/device-states` |
 | `readiness=unknown` | no evidence yet; check the report is fresh | `cases/agent-connection` CON04 |
-| `lifecycle=tunnel_starting` | the tunnel is coming up; wait | `cases/tunnel` |
-| `lifecycle=wda_starting` | the automation link is starting; wait | `cases/wda` |
+| `lifecycle=tunnel_starting` | internal to the device actor; the attached-phone snapshot derives its lifecycle from trust and publishes `attached` or `trust_pending`; read the `tunnel` field for tunnel progress | `cases/tunnel` |
+| `lifecycle=wda_starting` | internal to the device actor; read the `wda` field for WDA progress | `cases/wda` |
 | `lifecycle=ready` | healthy | — |
 | `lifecycle=busy` | the device actor is doing an action (do not interfere unless a run is stuck); the attached-device snapshot derives its lifecycle from trust, so current agents do not show this value there | `devices/control-the-phone` |
 | `lifecycle=recovering` | the agent is recovering the phone; wait; current agents report readiness `recovering` with it, and readiness `ready` beside it is an older agent: PHN06 | PHN06 |
@@ -34,7 +34,7 @@ Read this when a phone's `readiness`, `lifecycle`, `ddi`, `screen`, supervision,
 | `supervised=unsupervised` | not supervised; needed only for some tools | PHN01 |
 | `supervised=unknown` | not determined; read again | — |
 | `supervisionStage=ready` | supervision complete — healthy | — |
-| `supervisionStage=needs_erase` | the phone must be erased before it can be supervised | PHN01 |
+| `supervisionStage=needs_erase` | the current agent does not emit this stage; it emits `awaiting_supervise` and `needs_supervise` from intake markers | PHN01 |
 | `supervisionStage=awaiting_supervise` | waiting to be supervised | PHN01 |
 | `supervisionStage=needs_supervise` | the phone must be supervised | PHN01 |
 | `supervisionStage=needs_configure` | the phone must be configured | PHN01 |
@@ -45,11 +45,11 @@ Read this when a phone's `readiness`, `lifecycle`, `ddi`, `screen`, supervision,
 | issue `recovery_in_progress` | Titan is fixing it; wait | — |
 | issue `quarantined` | recovery gave up | `devices/device-states` |
 | issue `unknown` | cause unknown; read the phone, diagnostics and the PC | `devices/device-states` |
-| guidance `screen_asleep` | the screen is asleep (action `wait`) | `devices/phone-locked` |
+| guidance `screen_asleep` | the screen is asleep (action `check_phone_usb`) | `devices/phone-locked` |
 | guidance `automatic_recovery` | the agent measures or retries by itself (action `wait`) | `explain/device-and-app-codes` |
 | guidance `reason_unknown` | not ready, no known cause | `explain/device-and-app-codes` |
 | guidance `snapshot_missing` | Titan has received no status from the PC Agent for this phone yet (action `wait`) | `explain/device-and-app-codes` |
-| guidance action `ask_administrator` | the WDA setup request | `devices/automation-bridge` step 3 |
+| guidance action `ask_administrator` | the WDA setup request; it also accompanies `reason_unknown` when no specific blocker or automatic recovery is known | `devices/automation-bridge` step 3 |
 | guidance action `wait` | wait and read again | — |
 | guidance action `check_phone_usb` | check the cable | `cases/usb-and-trust` |
 | guidance action `reconnect_agent` | bring the PC Agent back | `cases/agent-connection` CON04 |
@@ -65,7 +65,7 @@ Read this when a phone's `readiness`, `lifecycle`, `ddi`, `screen`, supervision,
 | error cause `app_not_installed` | a fresh app list proves the app is absent | PHN04 |
 | error cause `app_choice_required` | several approved versions installed, none chosen | PHN05 |
 | error cause `wda_rejected` | the phone's automation link refused the command | WDA14 in `cases/wda` |
-| error `app_choice_invalid` | the chosen version is no longer approved | PHN05 |
+| error `app_choice_invalid` | the chosen identifier is not an approved version of the app, or the approved catalog, version set or membership changed since the choice; an uninstalled chosen app gives `app_not_installed` instead | PHN05 |
 | error cause `inventory_unavailable` | the app list could not be read; not proof it is absent | `explain/device-and-app-codes` |
 | error `app_catalog_unavailable` | Titan's app list is unavailable now | `explain/device-and-app-codes` |
 | offered action `install`, `start`, `restart` | a fix kind Titan lists for a row | `host_deps_action` pairs in `devices/fix-on-the-pc` F2 |
@@ -83,7 +83,7 @@ Ask a person when: always — the user decides in the Titan app, which asks them
 ### PHN02 — A provisioning check warns or fails
 Signal: a check key with status `warn` or `fail` in `device_detail`.
 Seen on: any
-Cause: setup is incomplete: `trusted` — no Trust yet; `developerMode` — off; `passcodeOff` — a passcode is set; `trustPopupBlocked` — the Trust popup is blocked; `wifiProfile` — the Wi-Fi profile is not installed; `supervised` — see PHN01.
+Cause: setup is incomplete: `trusted` — no Trust yet, or a warning because the phone or USB service did not answer and trust is inconclusive; `developerMode` — off; `passcodeOff` — a passcode is set; `trustPopupBlocked` — the Trust popup is blocked; `wifiProfile` — the Wi-Fi profile is not installed, or a warning because the probe failed or timed out; `supervised` — see PHN01.
 You fix it:
 1. `device_detail`: name the failing check in plain words.
 2. `trusted`: `cases/agent-connection` CON06. `developerMode`: WDA13 in `cases/wda`.
@@ -103,7 +103,7 @@ Ask a person when: the screen shows a prompt only the phone can answer, the user
 ### PHN04 — A required app is not on the phone (the VPN step fails because ExpressVPN is missing)
 Signal: diagnostic `app_not_installed` (cause "app_not_installed", stage "required_app" or "inventory"); a VPN run step "vpn_effect_unconfirmed" or log `fixed.io.rejected`.
 Seen on: any
-Cause: the app the step opens is not installed; the VPN input name must be exactly ExpressVPN.
+Cause: the app the step opens is not installed; the VPN input name is trimmed and matched without regard to case to ExpressVPN, but a spaced "Express VPN" is still refused.
 You fix it:
 1. `list_device_apps`: confirm the app is absent (an unreadable list is not proof).
 2. `recipes/vpn-connect` for the VPN needs; you cannot install apps (`devices/control-the-phone`).

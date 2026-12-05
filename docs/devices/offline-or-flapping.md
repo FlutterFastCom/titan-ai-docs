@@ -21,9 +21,9 @@ You check and fix this yourself on that PC (F3); the shared rules F1–F8 are in
    - **Running but offline →** read its status and live log (F7) for sign-in or network errors. Check the network with
      `Test-NetConnection <the Titan server your tools use> -Port 443` on Windows, or
      `curl -sS -o /dev/null -w '%{http_code}' https://<that server>/` on macOS and Linux. A sign-in error is
-     `devices/device-states` (`auth_missing` / `auth_invalid`) — never a new pairing code.
-3. **User:** "Keep the phone plugged in, unlocked and awake." If the network check fails, tell the user their network,
-   VPN or firewall is blocking Titan; never change those settings yourself (F4).
+     `devices/device-states` (`auth_missing` / `auth_invalid`); the agent shows it as "repair_needed". Never make a new pairing code yourself: an explicit backend rejection retires the agent's credential and can leave the user to pair again (`devices/connect-a-phone` part 2), while ordinary network failures keep it.
+3. **User:** "Keep the phone plugged in, unlocked and awake." If the network check fails, it shows only that Titan's server was
+   unreachable from that PC at that moment: nothing separates the network, a VPN, a firewall or the server side, so do not blame the user's network, VPN or firewall; never change those settings yourself (F4).
 4. **You:** look again. If one phone keeps flipping between online and offline while others are fine, check its USB
    (`devices/phone-not-detected` step 1).
 5. Still dropping after these: `devices/collect-logs`.

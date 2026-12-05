@@ -12,11 +12,11 @@ Read this when a phone's `tunnel`, the tunneld row, a `tunneld_` check or a tunn
 | Signal | Meaning | Card |
 |---|---|---|
 | `tunnel=ready` | tunnel is up — healthy; look at the next field. If the phone still hangs: | TUN01 |
-| `tunnel=not_started` | never started for this phone; check USB and trust first (`devices/phone-not-detected`), then wait 2 minutes | `devices/tunnel-down` |
+| `tunnel=not_started` | the agent can publish this when prerequisites block a current measurement; it is neither a history of starts nor evidence that the phone never had a tunnel; check USB and trust first (`devices/phone-not-detected`), then wait 2 minutes | `devices/tunnel-down` |
 | `tunnel=starting` | being brought up — wait and read again; right after an agent restart on Windows | TUN03 |
 | `tunnel=failed` | start or proof failed | `devices/tunnel-down`; repeating after an update: TUN06 |
 | `tunnel=paused` | the agent paused it on purpose; right after an agent restart on Windows | TUN03 |
-| `tunnel=unknown` | not determined; read again fresh; repeating after an update | TUN06 |
+| `tunnel=unknown` | not determined; a missing registry entry gives it while the agent rechecks, and it becomes `starting` or `failed` only when the matching recovery evidence exists; read again fresh; repeating after an update | TUN06 |
 | issue `tunnel_failed` | the phone's issue code for a failed tunnel | `devices/tunnel-down` |
 | remediation `start_tunneld` | Titan suggests starting tunneld (its row shows it stopped) | `devices/tunnel-down` step 3 |
 | remediation `restart_tunneld` | Titan suggests a restart | `devices/tunnel-down` step 3; flipping: TUN02 |
@@ -59,7 +59,7 @@ You fix it:
 Ask a person when: it still flips after that one restart and the five minutes — build the zip (`devices/collect-logs`, preset tunnel) and tell the user to send it to their manager.
 
 ### TUN03 — Windows: the tunnel stays down for about 6 minutes after the PC Agent restarts
-Signal: `tunnel=paused` or `starting` right after an agent restart; `tunnel_proof_failed`; reason "service_process_unavailable"; it comes back alone.
+Signal: `tunnel=paused` or `starting` right after an agent restart; `tunnel_proof_failed` (its uploaded cause has its own mapping and no `reason` field); the local Windows serving-proof log reason "service_process_unavailable"; it comes back alone.
 Seen on: Windows, agent below 0.14.9
 Cause: the agent did not check a stopped tunnel task at startup.
 You fix it:
@@ -81,7 +81,7 @@ Ask a person when: the user must approve the administrator prompt; the reinstall
 ### TUN05 — Another program holds the tunnel port
 Signal: check `tunneld_owner_sealed` `fail`, or the tunnel reads ready but belongs to another install, or Titan's tunnel will not start and a macOS install says another program holds port 49151.
 Seen on: any
-Cause: a pymobiledevice3 tunnel started by hand (often by an earlier assistant) answers on the port.
+Cause: another program holds port 49151; the installer and the collector can identify a foreign holder, but neither shows how it was started.
 You fix it:
 1. Read only who owns port 49151: `Get-NetTCPConnection -State Listen -LocalPort 49151` (Windows), `lsof -nP -iTCP:49151 -sTCP:LISTEN` (macOS), `ss -ltnp 'sport = :49151'` (Linux). Titan's own is its sealed Python from the protected runtime folder.
 2. Not Titan's: tell the user which program holds it; never start, stop or replace it yourself (F4).

@@ -3,7 +3,7 @@ id: explain/errors
 audience: both
 intents: [error, failed, refused, not allowed, what does this error mean, why can't I]
 tools: [wait_seconds]
-error_codes: [access_not_granted, api_key_invalid, api_key_route_forbidden, mcp_rate_limited, mcp_wait_rate_limited, strategy_authoring_disabled, run_inputs_missing, invalid_resource_binding, resource_row_not_found, account_in_use, resource_in_use, device_not_ready, phone_limit_exceeded, device_trust_pending, usb_detached, screen_asleep, tunnel_failed, wda_not_ready, snapshot_stale, agent_disconnected, strategy_access_revoked, strategy_unavailable, strategy_not_found, bulk_conflict, resource_timeout, run_queue_draft_incomplete, run_queue_limit_exceeded, run_queue_worker_cap_exceeded, run_queue_worker_device_unavailable, user_proxy_dead, publish_post_invalid, payload_too_large, retry_budget_exhausted, phone_return_timeout, mcp_body_too_large]
+error_codes: [access_not_granted, api_key_invalid, api_key_route_forbidden, mcp_rate_limited, mcp_wait_rate_limited, mcp_wait_busy, strategy_authoring_disabled, run_inputs_missing, invalid_resource_binding, resource_row_not_found, account_in_use, resource_in_use, device_not_ready, phone_limit_exceeded, device_trust_pending, usb_detached, screen_asleep, tunnel_failed, wda_not_ready, snapshot_stale, agent_disconnected, strategy_access_revoked, strategy_unavailable, strategy_not_found, bulk_conflict, resource_timeout, run_queue_draft_incomplete, run_queue_limit_exceeded, run_queue_worker_cap_exceeded, run_queue_worker_device_unavailable, user_proxy_dead, publish_post_invalid, payload_too_large, retry_budget_exhausted, phone_return_timeout, mcp_body_too_large]
 ---
 # Errors in plain words
 
@@ -16,12 +16,13 @@ the code to the user; say the plain meaning and do the fix.
 |---|---|---|
 | `access_not_granted` | "Your Titan access isn't active (or has expired)." | "Open Titan in your browser. It shows what you can do: choose a plan, request a plan, take the free-trial quiz, or message a manager." You cannot turn access on. While access is active, **Settings → User** shows its end as **Access until** |
 | `api_key_invalid` (key wrong, revoked, replaced by **Recreate**, or not sent) | "My connection key to your Titan account no longer works." | ask them to open **Settings → MCP API keys**, press **Recreate** for the key this connection uses (or **Create key** when it is not in the list) and update your connection. A new key refused too: Titan support |
-| `auth_profile_unavailable`, `auth_not_configured`, `api_key_unavailable` | — (temporary: the key is fine) | wait and retry once; do NOT ask for a new key — a new key hits the same outage. Tell the user only if it persists |
+| `auth_profile_unavailable`, `auth_not_configured`, `api_key_unavailable` | — (temporary: Titan could not check the key just now, so it is not established that the key is fine; `auth_not_configured` belongs to the browser sign-in check, which also reports a failed lookup that way, not to the connection-key path) | wait and retry once; do NOT ask for a new key — a new key hits the same outage. Tell the user only if it persists |
 | other `auth_*` | — | see `explain/codes-auth` for the exact meaning before asking the user anything |
 | `api_key_route_forbidden` | — | this action isn't available through a key (often admin-only); don't retry |
 | `strategy_authoring_disabled` | "Your account isn't allowed to build strategies yet." | an administrator must enable it; offer to run shared strategies meanwhile |
 | `mcp_rate_limited` | (nothing unless long) | `wait_seconds` for `retryAfterSeconds` (split into ≤30 s waits), then continue |
 | `mcp_wait_rate_limited` | (nothing unless long) | the wait itself was limited: let its `retryAfterSeconds` pass before you call `wait_seconds` again |
+| `mcp_wait_busy` | (nothing) | what it means and when to wait again: `tools/requests-and-retries` |
 | `mcp_body_too_large` | — | the request was rejected before it was dispatched because its body is too large: send a smaller one |
 
 ## Running
@@ -52,7 +53,7 @@ the code to the user; say the plain meaning and do the fix.
 | code | say | do |
 |---|---|---|
 | `bulk_conflict` | "Some of these already exist or changed — nothing was saved yet." | remove duplicates / re-read, send again |
-| `resource_timeout` | (nothing) | resend the SAME batch with the SAME key |
+| `resource_timeout` | (nothing) | a keyed write: resend the SAME batch with the SAME key; a read (for example the email-code consent list): just read again, it has no key |
 | `payload_too_large` | — | send fewer items per batch |
 | `user_proxy_dead` | "That proxy doesn't answer." | ask them to check it or pick another |
 

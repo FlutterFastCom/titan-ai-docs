@@ -19,10 +19,10 @@ Read this when a PC check of the log collector, the agent's state file, a stray 
 | check `agent_state_fresh` `warn` | no state file, the agent does not answer, or the file is older than 90 seconds | CON04 in `cases/agent-connection` |
 | check `agent_state_fresh` `unknown` | the state file exists but could not be read; run the collector once more | — |
 | `agent_state_file.present` false | no state file on disk: never written, or not installed | CON04 in `cases/agent-connection` |
-| `agent_state_file.fresh` false | the file is stale or the agent does not answer | CON04 in `cases/agent-connection` |
+| `agent_state_file.fresh` false | the file is stale, the agent does not answer, or the file is absent or unparseable; check `present` and the collector's freshness verdict before diagnosing a stale file | CON04 in `cases/agent-connection` |
 | `platform.os` windows, macos, linux | not a fault: it picks the command form; the collector is served for Windows and macOS, and its output records `collector.os` | — |
-| `vision_unavailable` on the first step of every run with the screenshot service blocked | the agent judged the holder of port 9001 not its own (the symptom alone does not name the program) | PC02 |
-| a refusal from your own command or tool: "The network address is invalid.", "Access to a CIM resource was not available to the client", a refused connection to the agent's local page, "Access is denied. (os error 5)" on the client's temp folder | your AI client's sandbox blocks PC commands; Titan is not at fault | PC03 |
+| `vision_unavailable` on the first step of every run with the screenshot service blocked | `vision_unavailable` also covers capture and vision-processing failures, and even `port_occupied_unhealthy` has several causes; only the agent log "screenshot-sidecar.reclaim-foreign-holder" shows it judged the holder of port 9001 not its own | PC02 |
+| a refusal from your own command or tool: "The network address is invalid.", "Access to a CIM resource was not available to the client", "Access is denied. (os error 5)" on the client's temp folder | your AI client's sandbox blocks PC commands; Titan is not at fault; a refused connection to the agent's local page alone is not this signature: it also occurs when the agent is stopped or unreachable, and the collector then records "agent-not-responding" | PC03 |
 
 ### PC01 — Two or more agent processes run
 Signal: check `agent_single_instance` `fail`; two agent lines in the process list (F7) that are not the `--internal-tunneld-runner` line.
@@ -35,7 +35,7 @@ You fix it:
 Ask a person when: F8 is refused or the second agent stays — the user quits it from the tray icon (F1). Never stop one by its name.
 
 ### PC02 — Screenshots unavailable: another program holds port 9001
-Signal: `vision_unavailable` on the first step of every run; agent log "screenshot-sidecar.reclaim-foreign-holder" with blocker "port_occupied_unhealthy".
+Signal: agent log "screenshot-sidecar.reclaim-foreign-holder" with blocker "port_occupied_unhealthy", usually with `vision_unavailable` on the first step of every run (that code alone does not show it).
 Seen on: any
 Cause: the agent frees its own left-over screenshot process by itself; this log means it judged the holder of port 9001 not its own, so another program holds the port.
 You fix it:
@@ -45,7 +45,7 @@ You fix it:
 Ask a person when: always, the user closes the program that holds the port; still blocked after the program was closed and the agent restarted — the zip (`devices/collect-logs`).
 
 ### PC03 — Your own AI client's sandbox blocks the PC commands
-Signal: a command you ran returns "The network address is invalid." (a scheduled-task query), "Access to a CIM resource was not available to the client" (a process or service query), a refused connection to the agent's local page, or "Access is denied. (os error 5)" on the client's own temp folder.
+Signal: a command you ran returns "The network address is invalid." (a scheduled-task query), "Access to a CIM resource was not available to the client" (a process or service query), or "Access is denied. (os error 5)" on the client's own temp folder. A refused connection to the agent's local page alone is not enough: the agent may be stopped (CON04 in `cases/agent-connection`).
 Seen on: Windows, clients that run in a sandbox
 Cause: the client's own sandbox, not Titan: it blocks every terminal step of F3 and F7 while it is on.
 You fix it:

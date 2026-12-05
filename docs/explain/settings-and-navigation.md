@@ -33,7 +33,7 @@ user there.
 ## Settings page sections
 | section | contains |
 |---|---|
-| User | **Account**: nickname (**Change nickname**), email, User ID (with a copy button), **Access until**; **Password** — **Reset password**; **Support access** — a checkbox that lets Titan support view their data to help with problems |
+| User | **Account**: nickname (**Change nickname**), email, User ID (with a copy button), **Access until**; **Password** — **Reset password**, or **Set a password** for an account that signed in only with Google (its first-password email link works for 60 minutes and keeps Google connected); **Support access** — a checkbox that lets Titan support view their data to help with problems |
 | Billing | balance, current plan and its renewal, payments |
 | Invites | invite links for new people (each works once and expires after 7 days; an administrator sets how many) |
 | Sessions | the user's signed-in sessions |

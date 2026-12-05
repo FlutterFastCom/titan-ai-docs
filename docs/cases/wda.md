@@ -21,7 +21,7 @@ Read this when a phone's `wda`, its `wdaAssignment.status`, the issue `wda_not_r
 | `wda=not_signed` | not signed, or trust, lock or Developer Mode not ready; older agents (below 0.25.2) called a locked phone fatal | `devices/automation-bridge` step 4; WDA10 |
 | `wda=wrong_version` | Titan could not confirm the installed app; it can follow a failed verification after a reinstall; a missing file is `build_missing` | `devices/automation-bridge` step 4; WDA12 |
 | `wda=build_missing` | the build file for the assigned version is missing | WDA03 |
-| `wda=download_access_expired` | the download link expired | WDA04 |
+| `wda=download_access_expired` | the assignment's link had expired locally, or the download answered HTTP 403; a 403 alone does not prove the link expired | WDA04 |
 | `wda=download_unavailable` | Titan's download answered with a server error | WDA05 |
 | `wda=download_timed_out` | the download did not finish in time | WDA05 |
 | `wda=unknown` | not determined; read again fresh | `devices/automation-bridge` |
@@ -44,7 +44,7 @@ Signal: `wdaAssignment.status` `missing`; guidance or diagnostic `wda_assignment
 Seen on: any
 Cause: no build is assigned yet; manager approval takes up to 24 hours and Apple registration 12–72 hours. That is a wait, not a fault.
 You fix it:
-1. `device_detail`: read the assignment and the setup phase on the WDA app card.
+1. `device_detail`: read the assignment status and the device evidence; the setup phase shows only on the WDA app card in the web app.
 2. Setup not requested: `devices/automation-bridge` step 3 — say the request goes to a Titan manager and cannot be taken back, get a yes.
 3. Already requested: nothing to repair; read again later.
 Ask a person when: the user presses **Request setup** after their yes; "Declined" or "Setup failed" — the user contacts Titan support.
@@ -64,14 +64,14 @@ Seen on: any
 Cause: the assigned version has no file. The agent tries again about every minute, but only Titan can add the file.
 You fix it:
 1. `device_detail`: confirm the value and that `wdaAssignment.status` is `assigned`.
-2. Wait 5 minutes with `wait_seconds` and read again; nothing on the PC changes it.
+2. Wait 5 minutes with several `wait_seconds` calls of at most 30 seconds each (respect `mcp_wait_rate_limited`) and read again; nothing on the PC changes it.
 3. Do not reinstall the agent and never install an app file by hand.
 Ask a person when: it is still there after 5 minutes — the user's manager must restore or re-assign the build.
 
-### WDA04 — `wda=download_access_expired`: the download link ran out
+### WDA04 — `wda=download_access_expired`: the download access ran out
 Signal: `wda=download_access_expired`.
 Seen on: any
-Cause: the link in the assignment expired before the download. The agent retries by itself within seconds and gets a new link with a fresh assignment; that can take a few minutes.
+Cause: the link in the assignment had expired locally, or the download answered HTTP 403 (a 403 alone does not prove it expired). The agent retries by itself within seconds and gets a new link with a fresh assignment; that can take a few minutes.
 You fix it:
 1. `wait_seconds` 30 twice, then `device_detail`.
 2. Still shown after a few minutes: `list_agent_diagnostics` for the phone and `device_detail` for the agent's report age (`cases/agent-connection`).
@@ -92,7 +92,7 @@ Signal: `wda=failed`; diagnostic `phone_offline_or_unverified` (cause "phone_off
 Seen on: any
 Cause: iOS must verify the developer-signed app online.
 You fix it:
-1. `get_device_screen` and `device_detail`: confirm the phone is unlocked and shows the prompt.
+1. `get_device_screen` and `device_detail`: a fresh capture can refuse while WDA is unavailable (`device_wrong_state`); with no live screenshot, ask the user to confirm on the phone that it is unlocked and shows the prompt.
 2. Check the PC's own network (`devices/offline-or-flapping` step 2).
 3. Read `list_agent_diagnostics` again after the user's step.
 Ask a person when: always, the user on the phone: give it Wi-Fi or mobile data (check by opening a website), unlock it, wait.

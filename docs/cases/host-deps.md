@@ -16,17 +16,17 @@ Read this when a row of `get_host_deps` other than tunneld, `amds` and `usbmux`,
 | row state `missing` | missing or not running | HDP01; `python` HDP02 on Windows, else `devices/host-deps`; `wintun` HDP03; `screenshot_daemon` HDP04 |
 | row state `installing` | an install is running; wait about a minute, read again | — |
 | row state "install-failed" | the install did not finish | HDP01; `python` HDP02 |
-| row state `unknown` | the agent has not decided yet; with issue `host_dep_undetermined` | HDP05 |
+| row state `unknown` | an undetermined probe can set issue `host_dep_undetermined`; a check in progress also uses `unknown` and normally clears the issue while `checking` is true | HDP05 |
 | row `checking` true | being checked now — read again | HDP05 |
 | row applicability `applicable` | the row applies on this PC — healthy | — |
 | row applicability `unsupported_on_host` | not supported on this system; not a fault | — |
-| row applicability `not_required_for_agent` | this agent does not need it; not a fault | — |
-| row applicability `unknown` | read again fresh | HDP05 |
-| `unavailable_reason` `no_candidate_qualified` | no screenshot service candidate qualified | HDP04 |
-| `unavailable_reason` `asset_missing` | a bundled file is missing | HDP04 |
-| `unavailable_reason` `port_occupied_unhealthy` | an unhealthy process holds the service port | HDP04 |
-| `unavailable_reason` `restart_budget_exhausted` | the agent gave up restarting it | HDP04 |
-| `unavailable_reason` `invalid_install_location` | shown on the `python` row, not the screenshot row: the agent runs outside its packaged folder | HDP04 step 2 |
+| row applicability `not_required_for_agent` | a compatibility value with no current producer: current agent rows are `applicable` or `unsupported_on_host`; not a fault | — |
+| row applicability `unknown` | the current applicability rule does not produce it; a current agent can report row state `unknown` while applicability stays `applicable`; read again fresh | HDP05 |
+| `unavailableReason` `no_candidate_qualified` | no screenshot service candidate qualified (`get_host_deps` serves the field as `unavailableReason`; `unavailable_reason` is the agent-side spelling) | HDP04 |
+| `unavailableReason` `asset_missing` | a bundled file is missing | HDP04 |
+| `unavailableReason` `port_occupied_unhealthy` | an unhealthy process holds the service port | HDP04 |
+| `unavailableReason` `restart_budget_exhausted` | the agent gave up restarting it | HDP04 |
+| `unavailableReason` `invalid_install_location` | shown on the `python` row, not the screenshot row: the agent runs outside its packaged folder | HDP04 step 2 |
 | issue `host_dep_missing` | a dependency is missing; read the row | HDP01 |
 | issue `host_dep_undetermined` | the agent could not decide whether a dependency is present | HDP05 |
 | `summary.state` `ready` | all required rows ok — healthy | — |
@@ -64,16 +64,16 @@ You fix it:
 Ask a person when: the reinstall's installer prompts need the user's approval.
 
 ### HDP03 — The `wintun` row is missing
-Signal: `wintun` row `missing` or "install-failed".
+Signal: `wintun` row `missing`; no typed WinTun install runs, so the row is never marked "install-failed".
 Seen on: Windows
-Cause: Titan's packaged network driver part is absent or damaged.
+Cause: the `wintun` row shares the sealed-Python verdict, so it goes `missing` together with `python` and `pmd3` when the sealed runtime fails.
 You fix it:
 1. Reinstall per `devices/agent-update` (F6 first); never download the driver yourself.
 2. `get_host_deps` until the row is ok.
 Ask a person when: the user approves the installer prompt; two failed rounds — the Desktop zip (`devices/collect-logs`).
 
 ### HDP04 — The screenshot service is unavailable (`screenshot_daemon`)
-Signal: `screenshot_daemon` row `missing` with an `unavailable_reason`.
+Signal: `screenshot_daemon` row `missing` with an `unavailableReason`.
 Seen on: any
 Cause: it depends on the reason.
 You fix it:

@@ -14,7 +14,10 @@ A plugged-in phone is never added by itself: it appears in the phone list only a
 phone** in the web app, and a phone removed with **Forget phone** has left the list. That is the user's step
 (`devices/connect-a-phone`): ask first, "In Titan, open **Devices** and click **Add phone**. Is your iPhone listed under
 **Available on this computer**?" If it is, add it as in `devices/connect-a-phone` part 3 (it sends the phone for
-review, so get a yes first). Only if it is not listed there, continue below.
+review, so get a yes first). If it is listed but joining is refused, use that refusal before any cable troubleshooting or
+a repeated Connect: `device_candidate_unavailable` (the candidate disappeared), `agent_update_required` (the PC Agent
+needs an update: `devices/agent-update`) or `device_trust_required` (the first trust handshake did not establish trust).
+Only if it is not listed there, continue below.
 
 1. **Cable and phone.** With a terminal on that PC (F3), check the USB first:
    - Windows: `Get-PnpDevice -PresentOnly | Where-Object InstanceId -Match '^USB\\VID_05AC'`
