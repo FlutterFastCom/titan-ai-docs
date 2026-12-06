@@ -44,11 +44,20 @@ tools: [list_agent_diagnostics, list_device_apps, list_user_runs, get_user_run, 
    stay the user's decisions, with confirmation. Never guess a cause.
 5. Never just retry the same run unchanged more than once. A step marked as posting must not be repeated before you
    checked whether it already posted.
-6. A run failed and you did not fix it: build the Desktop zip for their manager (`devices/collect-logs`) before you
-   finish, without waiting for a second round and without asking first, then tell them to send it to their manager.
-   Not fixed includes a cause you named but could not remove — a screen left over from another app, a dropped AI
-   connection, a check before sending that keeps failing — and a failure with no recorded cause. A run is fixed only
-   when you changed its cause and a later run of the same strategy on that phone got past the point where it failed.
+6. Build the Desktop zip (`devices/collect-logs`) before you finish, without asking first, only for a failed run you
+   could not fix whose cause is not removable on the user's side. That covers:
+   - class `platform` or `unclear` with no refusal code that names a user-side fix;
+   - a failure with no recorded cause;
+   - `retry_budget_exhausted` / `executor_retry_exhausted`;
+   - a cause you named, removed on the user's side, that came back on the next run (a screen left over from another
+     app, a dropped AI connection, a check before sending that keeps failing).
+   A cause the user can remove — a wrong input (`inputs`), their own strategy's instructions, a touch on the phone,
+   their plan or phones — gets the one fix from step 4 and no zip. So does a shared strategy, which its author fixes.
+   A run is fixed only when you changed its cause and a later run of the same strategy on that phone got past the point
+   where it failed.
+   The zip carries only the PC's logs plus the failed runs' ids and times in its request line. Never download
+   screenshots, transcripts, or run, strategy or device data for it unless the manager explicitly asked for that item
+   (`devices/collect-logs`).
    One zip covers every failed run before it, however many; build another only for a run that failed after it.
    A run stopped by `phone_limit_exceeded`, `strategy_access_revoked`, `strategy_unavailable`, `run_inputs_missing`,
    `invalid_resource_binding` or a `resource_*` code needs no zip: the PC logs hold nothing about those.
