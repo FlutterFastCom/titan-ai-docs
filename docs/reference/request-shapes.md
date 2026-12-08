@@ -323,6 +323,7 @@ one of:
 - `kind`: RootGroupKind
 - `name`: string
 - `resourceBindings` (optional): map<string, ResourceBinding>
+- `startState` (optional): null | StartStateDto
 - `steps`: DefinitionNodeDto[]
 
 ## RootGroupKind
@@ -340,6 +341,14 @@ one of:
 
 ## RunStepStatusFilter
 - "all" | "running" | "success" | "failed" | "skipped" | "aborted"
+
+## StartModeDto
+- "home" | "app_fresh" | "continue"
+
+## StartStateDto
+- `app` (optional): string (length 1..155)
+- `mode`: StartModeDto
+- `screenCheck` (optional): string
 
 ## StrategyKindDto
 - "claude_authoring" | "user_facing"
