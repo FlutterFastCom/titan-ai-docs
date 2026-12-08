@@ -46,6 +46,7 @@ Plain meanings and fixes live in docs/explain/errors.md. This table only says wh
 | invalid_page_size | list_queue_draft_argument_options (400), list_queue_draft_driver_options (400), list_queue_draft_items (400) |
 | invalid_resource_binding | create_empty_queue_draft (422), edit_queue_draft (422), clone_queue_as_draft (422), list_queue_draft_argument_options (422), list_queue_draft_driver_options (422), set_queue_draft_default (422), update_queue_draft_item_overrides (422), add_queue_draft_items (422), requeue_queue_item (422) |
 | irreversible_policy |  |
+| leftover_screen |  |
 | observability_lost |  |
 | payload_too_large | create_empty_queue_draft (413), edit_queue_draft (413), clone_queue_as_draft (413), add_queue_draft_workers (413), remove_queue_draft_workers (413), set_queue_draft_default (413), update_queue_draft_item_overrides (413), add_queue_draft_items (413), remove_queue_draft_items (413), finalize_queue_draft (413), cancel_queue_item (413), requeue_queue_item (413) |
 | phone_limit_exceeded |  |
