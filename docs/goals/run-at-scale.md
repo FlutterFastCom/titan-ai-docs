@@ -19,16 +19,26 @@ tools: [preview_queue, create_and_start_queue, create_queue_draft, finalize_queu
    every time: `fixed`; rotate a list across runs: `cycle`). It creates nothing — read its `itemCount`. A passing
    preview reserves no phone or driver: the start can still return `run_queue_worker_in_use` or
    `run_queue_driver_in_use` for the same body (`explain/codes-batch-drafts`).
-3. Say it plainly and confirm: "That's 24 runs across 3 phones, one per account. Start now?"
+3. Once the single test run passed, say it plainly and start without asking. For a strategy that posts, that test is
+   the private test of `goals/run-a-strategy` step 5 (Only me, «Только я»; comments too); no private choice in the
+   strategy or the app: ask once before the first public batch. Then: "That's 24 runs across 3 phones, one per
+   account — starting now."
 4. `create_and_start_queue` with the same body plus `expectedItemCount` — this STARTS it. Want to prepare without
    starting? `create_queue_draft` → … → `finalize_queue_draft` → `start_queue` later.
 5. Watch: `list_queues`, `list_queue_items`, `list_queue_workers`; report progress every few minutes, not every poll.
-6. Run failed items again (`requeue_queue_item`) — confirm with the user first, because it can lead to new posts:
+6. Run failed items again (`requeue_queue_item`) without asking, once you checked that a failed posting item did not
+   already post (a requeue reruns the batch's own release):
    - batch still running (`active`): it stays active and the item runs again soon, by itself;
    - batch finished (`completed`): it becomes `waiting` with all its phones free and does NOT start by itself —
-     `resume_queue` starts it again (confirm that too);
+     `resume_queue` starts it again (no question either);
    - a `waiting` batch stays `waiting`: requeueing another item does not start its phones again;
    - a `ready` or `paused` batch keeps its status.
+7. You fixed and released the strategy while its batch runs: move the rest onto the fix without asking. Titan has no
+   call that swaps a batch's release, so: `soft_pause_queue` (current runs finish), wait with `wait_seconds` until
+   `list_queue_items` shows no item running, then `stop_queue`; make run settings from the new release
+   (`build/7-improve-it` step 4) and start a new batch from them with only the items that did not pass — never an item
+   that passed or already posted. Watch it as in step 5. Do it in one answer: never end your reply between
+   `soft_pause_queue` and the new batch's start; if you must, tell the user the batch is paused and why.
 
 ## The `args` list — copy these shapes
 `args` says what each run gets for each input of the strategy.

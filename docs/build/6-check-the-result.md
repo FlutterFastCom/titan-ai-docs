@@ -18,5 +18,5 @@ error_codes: [transcript_changed]
 - A green run is not proof every repetition worked (a loop is done when one pass succeeded) — check the passes.
 - Never repeat passwords, codes or account data you find in a transcript.
 
-When reporting a failure, say: which step, what the phone showed, the likely cause, and the one fix you propose.
+When reporting a failure, say: which step, what the phone showed, the likely cause, and the fix you are making now (`build/7-improve-it`): a failure is not where you stop.
 Then follow `build/7-improve-it` (builders) or `goals/fix-a-failed-run` (everyone).

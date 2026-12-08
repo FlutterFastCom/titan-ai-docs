@@ -23,7 +23,8 @@ closest recipe is UNPROVEN, say so plainly: "This combination hasn't been tested
 phone first."
 
 ## 3. Build, test, report
-`build/index` step by step, silently. Test on ONE phone. Report what worked in plain words, then offer the next
+`build/index` step by step, silently. Test on ONE phone; when the test fails, fix it and test again until it passes
+(`build/7-improve-it`). Report what worked in plain words, then offer the next
 step ("Run it on all 4 phones?").
 
 Already have a strategy that's close (`list_user_strategies`)? Prefer improving it (`build/7-improve-it`) over a new

@@ -29,7 +29,7 @@ error_codes: [run_create_operation_conflict, run_inputs_missing, invalid_run_inp
   different request is refused (`run_create_operation_conflict`): use a new one for a genuinely new run. Make a new
   `operationId` for every deliberate extra run, or a second identical run will not be created.
 - Then ALWAYS `play_run({path:{run_id}})` — creating does not start it. An empty answer means "accepted", not "done".
-Confirm before starting anything that posts or changes accounts.
+A run that posts publicly starts after a passing private test, without asking (`goals/run-a-strategy` step 5).
 
 ## Refusals (say the plain meaning, fix the cause)
 | code | plain meaning → fix |

@@ -12,7 +12,8 @@ tools: [list_user_strategies, get_media_library, list_resources, write_resources
 3. A posting strategy available? (`list_user_strategies`) → `goals/run-a-strategy`. None and the user can build →
    the proven design in `recipes/post-photos-logged-in`. None and they can't build → "You don't have a posting
    strategy yet — someone who builds strategies needs to share one with you."
-4. Before a public post: confirm once. After: report what you verified ("The post is on the account's profile, 3
+4. Post privately first (Only me) and check it on the account; once that passed, post publicly without asking
+   (`goals/run-a-strategy` step 5). After: report what you verified ("The post is on the account's profile, 3
    photos, private").
 
 Builder notes (internal; never tell a customer running a ready strategy it is "not proven" — judge by its recent runs). Proven today: a private carousel of 3 photos from an account already logged in on the phone (1–9 photos are

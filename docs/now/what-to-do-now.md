@@ -24,8 +24,8 @@ next step in plain words. Do the reads silently — the user only sees your conc
 | what you found | say / do next | read next |
 |---|---|---|
 | a batch or run is in progress | "Your batch on N phones is running: X done, Y left." Offer to watch it. | `goals/run-at-scale` |
-| a batch is `waiting` (runs put back, phones free) | "Your batch has N runs waiting to go again. Start them now?" | `goals/run-at-scale` |
-| the newest run failed | "Your last run stopped at <plain step>. Want me to find out why?" | `goals/fix-a-failed-run` |
+| a batch is `waiting` (runs put back, phones free) | "Your batch has N runs waiting to go again — I'm checking none of them already posted, then starting them." | `goals/run-at-scale` |
+| the newest run failed | "Your last run stopped at <plain step>. I'm finding out why and fixing it." | `goals/fix-a-failed-run` |
 | total = 0 | "Let's connect your first iPhone." | `devices/connect-a-phone` |
 | total > 0 but ready = 0 | "Your phone is not ready yet — let's fix the connection." | `devices/index` |
 | an agent update is required | "The Titan PC Agent needs an update." (Runs still work; some phone maintenance actions are refused until it is updated.) | `devices/agent-update` |

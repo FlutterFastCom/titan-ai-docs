@@ -15,7 +15,11 @@ tools: [create_prompt_part_version, create_tool_set_version, create_prompt_part_
    re-release every parent that calls it (pins never move by themselves).
 4. Run settings are pinned to the old release. Create new run settings from the new release (`create_strategy_preset`),
    then optionally archive the old ones. `put_preset_inputs` only changes inputs, never the release.
-5. Test once on one phone, then report: "Fixed the upload step — it now waits for the editor. It worked on iPhone A."
+5. Test it on one phone (a posting step as a private test, Only me — `goals/run-a-strategy` step 5) and watch it to
+   the end. It failed: back to step 1, no question. It passed: put the real run or batch on the new release
+   (`goals/run-at-scale` step 7) and report after: "Fixed the upload step — it now waits for the editor. It worked on
+   iPhone A."
 
-Change one thing per round. Two failed rounds on the same step: stop and tell the user what you have learned and what
-you would try next.
+Change one thing per round. There is no limit on rounds. Stop only when the next step is the user's (a login or
+CAPTCHA, money or plan, deleting their content), the same step failed the same way after your fix, or you have clear
+evidence of a Titan fault (`goals/fix-a-failed-run` step 6).

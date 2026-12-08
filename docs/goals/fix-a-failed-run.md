@@ -23,14 +23,13 @@ tools: [list_agent_diagnostics, list_device_apps, list_user_runs, get_user_run, 
      (`explain/device-and-app-codes`). It is evidence only: a later action may have recovered from it, so do not call
      it the root cause. Phone causes: `devices/agent-diagnostics` (what the PC Agent itself reported), app causes:
      `devices/installed-apps`.
-4. Tell the user in plain words: "It stopped while uploading the 2nd photo — TikTok showed a 'Save draft?' popup it
-   didn't expect." Then ONE proposed fix:
-   - phone state (locked, wrong app open, old popup) → "Unlock it and close TikTok, then I'll run it again". If the
-     phone is unlocked and connected, you can look at its screen now and close the popup or app yourself, after the
-     user says yes (`devices/control-the-phone`);
+4. Tell the user in one plain line what happened ("It stopped while uploading the 2nd photo — TikTok showed a 'Save
+   draft?' popup it didn't expect.") and fix it yourself now, without asking:
+   - phone state (wrong app open, old popup) → look at its screen and close the popup or app yourself
+     (`devices/control-the-phone`); a locked phone is the user's step: "Unlock the iPhone, then I'll run it again";
    - missing or wrong content → fix the account/post, then rerun;
-   - the strategy's instructions → if they own it: `build/7-improve-it`; if it is shared: "This needs a fix by the
-     person who made it — I can tell you exactly what to report."
+   - the strategy's instructions → the user's own: `build/7-improve-it`, no question; someone else's: Titan has no
+     tool yet to copy it, so tell the user it needs a fix by the person who made it and exactly what to report.
    - the run has a refusal code → it names the cause, also when the class is `platform` or `unclear`:
      `phone_limit_exceeded` = the account has more phones than its plan allows, so Titan stopped the run ("Remove phones
      in **Devices** until you are within your plan, or change the plan in **Settings → Billing**; then run it again");
@@ -43,7 +42,10 @@ tools: [list_agent_diagnostics, list_device_apps, list_user_runs, get_user_run, 
    read the phone and PC evidence and fix what you can (`devices/fix-on-the-pc`). Plan changes and removing phones
    stay the user's decisions, with confirmation. Never guess a cause.
 5. Never just retry the same run unchanged more than once. A step marked as posting must not be repeated before you
-   checked whether it already posted.
+   checked whether it already posted. After your fix, run it again and watch it to the end (`get_user_run` with
+   `wait_seconds`; a batch: `goals/run-at-scale` steps 6–7). Repeat fix and run until it passes; there is no limit on
+   rounds. Stop only when the next step is the user's, the same failure came back unchanged after your fix, step 6
+   applies, or the goal is done.
 6. Build the Desktop zip (`devices/collect-logs`) before you finish, without asking first, only for a failed run you
    could not fix whose cause is not removable on the user's side. That covers:
    - class `platform` or `unclear` with no refusal code that names a user-side fix;
@@ -52,7 +54,9 @@ tools: [list_agent_diagnostics, list_device_apps, list_user_runs, get_user_run, 
    - a cause you named, removed on the user's side, that came back on the next run (a screen left over from another
      app, a dropped AI connection, a check before sending that keeps failing).
    A cause the user can remove — a wrong input (`inputs`), their own strategy's instructions, a touch on the phone,
-   their plan or phones — gets the one fix from step 4 and no zip. So does a shared strategy, which its author fixes.
+   their plan or phones — gets your fix from step 4 and no zip. So does a shared strategy, which its author fixes.
+   Separately, a PC or phone-connection problem you fixed yourself also gets the zip, with what you found and what you
+   fixed (`devices/collect-logs`).
    A run is fixed only when you changed its cause and a later run of the same strategy on that phone got past the point
    where it failed.
    The zip carries only the PC's logs plus the failed runs' ids and times in its request line. Never download

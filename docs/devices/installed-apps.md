@@ -55,4 +55,4 @@ Other refusals (phone not ready, timeout, too many commands): `explain/device-an
 
 ## Talking to the user
 Say apps by name ("TikTok"), never identifiers. After a choice: "Titan will use the second TikTok on this phone from
-now on. Want me to start the run again?"
+now on. I'm starting the run again."

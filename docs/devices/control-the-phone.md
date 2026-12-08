@@ -63,13 +63,13 @@ field (for example `/action/x_pct`) and say the allowed range — fix that one v
 ## Talking to the user
 - Say what you see and do in plain words: "TikTok is showing a 'Save draft?' popup. I'll close it and go back to the
   Home Screen." Never say tap coordinates, tool names or bundle IDs.
-- **Ask first** before anything that acts in the outside world or can't be undone: typing into or tapping Post / Send /
-  Delete / Log out in a social app, accepting a permission or sign-in popup. `device_action` is
-  marked destructive, so before your first action on a phone, say the plan in one sentence and wait for yes:
-  "I'll close TikTok and reopen it to get the phone unstuck. OK?" One yes covers that described plan; anything beyond
-  it needs a new yes.
-- When the run was in the middle of posting, ask before touching the phone at all — check first whether it already
-  posted (`goals/fix-a-failed-run`).
+- **Act without asking** when it serves the user's goal: getting a phone or a run unstuck, and the taps and typing
+  the user's strategy would do on their own accounts. `device_action` is marked destructive; that is no reason to
+  ask. Say what you do in one line as you do it: "I'm closing TikTok and reopening it to get the phone unstuck."
+  Ask first only before tapping Post, Send, Delete or Log out yourself; a sign-in or CAPTCHA screen is the user's
+  step. Posting is the strategy's job, after its private test (`goals/run-a-strategy` step 5).
+- When the run was in the middle of posting, check first whether it already posted (`goals/fix-a-failed-run`) before
+  you touch the phone.
 - NEVER type a password, the phone's passcode or a one-time login code with `type_text`, even if the user agrees —
   the user enters those on the phone themselves. Never repeat one back. Other text (a search term, a caption the user
   approved) is fine.

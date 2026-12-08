@@ -14,7 +14,8 @@ service, and it needs no administrator prompt (never run it through F5).
 ## The zip is the last resort, and only the PC goes in it
 First fix it yourself: read the runs, steps, transcripts, screenshots, agent diagnostics and device records through your
 tools, find the cause and remove it. That is always the first path. The zip is for what you could not fix and the user
-cannot fix on their side: it goes to the manager because Titan's side needs a fix.
+cannot fix on their side: it goes to the manager because Titan's side needs a fix. It also goes to the manager after
+you fixed a PC or phone-connection problem yourself, so Titan learns what broke and what fixed it.
 
 The manager reads runs, steps, transcripts, screenshots, strategies, presets, releases, device records, agent
 diagnostics and activity in Titan themselves. So never save, download or pack any of that on your own — not into the
@@ -26,6 +27,8 @@ plus only the extra items a manager explicitly asked for (`## When the manager a
 - **To read the PC.** With a terminal on that PC (F3), when the cloud reads do not show the cause or the agent is
   offline (`devices/fix-on-the-pc` F2), and again after each fix. Read its `STATE.json` first (below).
 - **To build the zip for the manager**, without asking first, when:
+  - you fixed a PC or phone-connection problem yourself: build it after the fix, with what you found and what you
+    fixed in `<request>`; or
   - a phone or PC problem is still there after two failed rounds on the same problem; or
   - a run failed, you could not fix it, and its cause is not removable on the user's side (`goals/fix-a-failed-run`
     step 6): build it before you finish, at the latest before your last answer in this conversation. A cause you named
@@ -129,7 +132,8 @@ manager can read in Titan: name the runs in `<request>`. The collector's addon l
 scrub apply unchanged.
 
 ## Tell the user
-Fixed, and no failed run left unfixed: delete your zip and say it is fixed. Otherwise say: "I saved <file>.zip on your
+Fixed, and no failed run left unfixed: say it is fixed, keep the zip if you fixed a PC or phone-connection problem
+(it tells Titan what broke and what fixed it, "Send <file>.zip to your manager"), and delete it otherwise. Otherwise say: "I saved <file>.zip on your
 Desktop. Send this file to your manager." Never paste `STATE.json`, log lines, names or IDs into the chat.
 
 ## Without the collector
