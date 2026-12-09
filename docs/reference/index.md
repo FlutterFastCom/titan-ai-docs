@@ -9,7 +9,7 @@ audience: both
 > Generated from the Titan code — do not edit by hand. For the assistant only: never show tool names, arguments or codes to the user.
 
 
-191 tools in 23 groups.
+193 tools in 23 groups.
 
 
 | group | tools | file |
@@ -33,7 +33,7 @@ audience: both
 | run-queues | 8 | tools-run-queues.md |
 | run-requirements | 1 | tools-run-requirements.md |
 | runs | 5 | tools-runs.md |
-| strategies | 45 | tools-strategies.md |
+| strategies | 47 | tools-strategies.md |
 | tool-catalog | 14 | tools-tool-catalog.md |
 | user-proxies | 5 | tools-user-proxies.md |
 | wifis | 5 | tools-wifis.md |

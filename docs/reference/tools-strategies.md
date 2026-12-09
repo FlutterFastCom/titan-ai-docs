@@ -4,7 +4,7 @@ generated: true
 audience: both
 ---
 
-# Tools — strategies (45)
+# Tools — strategies (47)
 
 > Generated from the Titan code — do not edit by hand. For the assistant only: never show tool names, arguments or codes to the user.
 
@@ -21,6 +21,12 @@ audience: both
 - does: List paged distinct {ownerUserId,ownerNickname} options from strategies visible under your current rights: mine, shared and all current public for ordinary callers; global strategy owners for current admins. Search trims whitespace: blank applies no search, a full hyphenated UUID matches exactly, otherwise a case-insensitive literal nickname substring narrows the visible set (at most 64 Unicode characters, no NUL). Use the selected ownerUserId in ownerIds; labels do not replace UUID selection or create a general user directory or email/profile lookup. Read permission requires granted access, not author capability.
 - input: query { page?: integer; size?: integer; includeArchived?: boolean; search?: string }
 - returns: PaginatedResponse_StrategyOwnerOptionResponse
+- flags: read-only
+
+## find_strategies
+- does: Find strategies you can run. Words match the name, description, tags or readable recipe text; filter by app, action, platform, interface language, source or required input kinds. Each result carries its tags, required inputs and 30-day run facts; the answer has one summary line.
+- input: query { q?: string; app?: string; action?: string; platform?: string; language?: string; source?: string; inputsWithin?: string; page?: integer; size?: integer }
+- returns: StrategySearchResponse
 - flags: read-only
 
 ## get_user_strategy
@@ -123,6 +129,12 @@ audience: both
 - does: Turn READ on or off for one exact sealed release of your strategy. READ lets everyone who may run the strategy read that release's recipe and their own full runs of it, so turning it on is sharing: ask the user first. When `get_release_read_scan` has findings, send acknowledgeFindings true once the user saw them (else strategy_read_scan_unacknowledged). Turning READ off is always allowed.
 - input: path { strategy_id: string } · body ReadableReleaseRequest { acknowledgeFindings?: boolean; readable: boolean; releaseId: string }
 - returns: ReleaseResponse
+- flags: changes data
+
+## set_release_tags
+- does: Tag a released version once: 1-5 app catalog names, 1-4 actions, one platform (a catalog app, other or none) and 1-5 interface languages. Repeating identical tags succeeds; different tags are refused.
+- input: path { strategy_id: string; release_id: string } · body ReleaseTagsRequest { actions: string[]; apps: string[]; interfaceLanguages: string[]; platform: string }
+- returns: ReleaseTagsResponse
 - flags: changes data
 
 ## clone_strategy_release
