@@ -1,0 +1,10 @@
+---
+id: tools/phone-control
+kind: reference
+title: "Phone control"
+summary: "Read for: phone screen, tap or swipe, device action, fresh capture"
+tools: ["device_action", "get_device_screen"]
+---
+# Phone control
+
+Phone control. get_device_screen takes ONE new capture from the current phone session and returns one real JPEG image block plus safe text metadata: true width/height, receivedAt as the frame's backend receipt time, captureCommandId and frameSeq. device_id is the exact UDID, not numeric rowId; send no body or {} and no query parameters. It is a fresh capture, evidenced by the exact command/frame correlation, not the cached thumbnail or latest buffered frame: when the new image is absent or invalid the call refuses and never substitutes an old one. device_action sends exactly one closed safe action and returns delivery=acknowledged with effect=unverified; the UI may not have changed. Coordinates are screen fractions from 0 to 1, durations are milliseconds, and there is no Back action. A running phone strategy may interleave with either call, so read the returned screen at its own age instead of assuming an exclusive phone. A post-action capture can fail independently: screen=null with screenError is still the acknowledged result, not a mutation failure, and you should inspect fresh state with get_device_screen before issuing any new action. Safe here means limited to the documented variants, not universally harmless or repairable: accept-alert, type-text and app actions can have real consequences. Both operations charge the shared per-user device-command budget once per logical request, so honour device_command_rate_limited and its retryAfterSeconds (device_busy carries no retry delay). The shared rate limiter can return a retry delay; device_busy is a separate agent-capacity refusal with no retry delay; device_result_too_large may leave the effect of a mutation unknown. Never automatically repeat a mutation after a timeout, uncertain or lost reply; a successful wait proves nothing changed. Clients that cached the earlier tool list must re-list to see get_device_screen and device_action.
