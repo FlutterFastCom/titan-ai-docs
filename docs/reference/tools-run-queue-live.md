@@ -4,7 +4,7 @@ generated: true
 audience: both
 ---
 
-# Tools — run-queue-live (12)
+# Tools — run-queue-live (13)
 
 > Generated from the Titan code — do not edit by hand. For the assistant only: never show tool names, arguments or codes to the user.
 
@@ -59,6 +59,13 @@ audience: both
 - returns: RunQueueLiveActionResponse
 - flags: changes data · destructive: confirm with the user first
 - refusals: 400: run_queue_invalid_request · 404: run_queue_not_found · 409: run_queue_is_draft, run_queue_status_conflict, run_queue_busy
+
+## move_queue_to_release
+- does: Move a ready, active, paused or waiting queue onto run settings of a fixed release: send the `strategyPresetVersionId` of run settings made from a release of the queue's strategy, of your copy of it, or of the strategy it was copied from (settings of an unrelated strategy are refused with run_queue_release_not_same_strategy). Items that have not started run on the new release, running items finish on the release they started with, and items that passed or failed are not run again (requeue a failed one afterwards to run it on the fix). Mail-code approvals for unchanged rules carry over. Answers movedItems and runningItems; moving to the current run settings changes nothing.
+- input: path { queue_id: string } · body MoveQueueToReleaseRequest { strategyPresetVersionId: string }
+- returns: MoveQueueToReleaseResponse
+- flags: changes data · destructive: confirm with the user first
+- refusals: 400: run_queue_invalid_request · 403: access_not_granted · 404: run_queue_not_found, strategy_not_found, adapter_not_found, user_proxy_not_found, wifi_not_found, device_not_found, resource_row_not_found · 409: run_queue_is_draft, run_queue_status_conflict, run_queue_busy, strategy_unavailable, strategy_access_revoked, resource_type_not_installed, resource_schema_version_mismatch, resource_row_revision_conflict · 413: payload_too_large · 422: run_queue_release_not_same_strategy, publish_post_invalid, invalid_resource_binding, run_inputs_missing · 503: run_queue_unavailable, auth_profile_unavailable, api_key_unavailable
 
 ## cancel_queue_item
 - does: Destructive: cancel one eligible live queue item (`list_queue_items` shows `canCancel`). Copy its `claimGeneration` into request `expectedClaimGeneration` and its `scheduleVersion` into `expectedScheduleVersion`; preserve an explicit `null` schedule version. If refused as not cancellable, re-read list_queue_items canCancel and lifecycle. A running item cannot be cancelled singly; stop_queue (terminal) and hard_pause_queue (pause with interruption) affect the whole queue including other items, so use them only when that wider effect is intended. Soft pause does not interrupt it; resume does not restore interrupted items.

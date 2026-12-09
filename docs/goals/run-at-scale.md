@@ -2,7 +2,7 @@
 id: goals/run-at-scale
 audience: both
 intents: [many phones, all accounts, batch, repeat, schedule, every day, queue, run for each account]
-tools: [preview_queue, create_and_start_queue, create_queue_draft, finalize_queue_draft, start_queue, list_queues, list_queue_items, list_queue_workers, pause_queue_worker, requeue_queue_item, resume_queue, soft_pause_queue, stop_queue]
+tools: [preview_queue, create_and_start_queue, create_queue_draft, finalize_queue_draft, start_queue, list_queues, list_queue_items, list_queue_workers, pause_queue_worker, requeue_queue_item, resume_queue, soft_pause_queue, stop_queue, move_queue_to_release]
 ---
 # Run on many phones / for many accounts / repeatedly
 
@@ -33,12 +33,11 @@ tools: [preview_queue, create_and_start_queue, create_queue_draft, finalize_queu
      `resume_queue` starts it again (no question either);
    - a `waiting` batch stays `waiting`: requeueing another item does not start its phones again;
    - a `ready` or `paused` batch keeps its status.
-7. You fixed and released the strategy while its batch runs: move the rest onto the fix without asking. Titan has no
-   call that swaps a batch's release, so: `soft_pause_queue` (current runs finish), wait with `wait_seconds` until
-   `list_queue_items` shows no item running, then `stop_queue`; make run settings from the new release
-   (`build/7-improve-it` step 4) and start a new batch from them with only the items that did not pass — never an item
-   that passed or already posted. Watch it as in step 5. Do it in one answer: never end your reply between
-   `soft_pause_queue` and the new batch's start; if you must, tell the user the batch is paused and why.
+7. You fixed and released the strategy while its batch runs: move the rest onto the fix without asking. Make run
+   settings from the new release (`build/7-improve-it` step 4), then call `move_queue_to_release` with their version
+   ID: items that have not started run on the fix, running items finish on the release they started with, and items
+   that passed or failed are not run again (requeue a failed one as in step 6 to run it on the fix). Watch it as in
+   step 5. Someone else's strategy: move the batch onto your fixed copy (`goals/fix-a-failed-run` step 4).
 
 ## The `args` list — copy these shapes
 `args` says what each run gets for each input of the strategy.

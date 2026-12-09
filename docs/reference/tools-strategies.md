@@ -4,7 +4,7 @@ generated: true
 audience: both
 ---
 
-# Tools — strategies (37)
+# Tools — strategies (45)
 
 > Generated from the Titan code — do not edit by hand. For the assistant only: never show tool names, arguments or codes to the user.
 
@@ -30,7 +30,7 @@ audience: both
 - flags: read-only
 
 ## get_strategy_overview
-- does: View a strategy source for its actual owner, or for a current granted administrator with owner-equivalent strategy source and redacted-review rights through a session, API key or MCP, selecting current or an exact canonical versionNumber. Ordinary foreign shared/public roots remain masked. The current header may differ from the selected version. Returns the real immutable tree and existing permitted exact called definitions with explicit unavailable omissions. Ordinary prompt source is caller-owned under the existing whole-preset/member admission; a current granted administrator may read referenced exact preset and member-part source across owners only within this strategy's admitted closure. Global exact tool display pins remain available. View-only: no execution, credential or foreign resource/setup values and no standalone foreign prompt-catalog rights. Finite byte/cardinality/depth limits apply; complete compact JSON is capped at 6291456 bytes with no truncation.
+- does: View a strategy source for its actual owner, or for a current granted administrator with owner-equivalent strategy source and redacted-review rights through a session, API key or MCP, selecting current or an exact canonical versionNumber. Ordinary foreign shared/public roots remain masked, except that a caller who may run the strategy reads the recipe of a READ release (versionNumber selects its release, else the newest READ release) with unreadable pieces as omissions and no email-code rules; a release without READ answers strategy_not_readable (403), a withdrawn or unsealed one strategy_unavailable (409). The current header may differ from the selected version. Returns the real immutable tree and existing permitted exact called definitions with explicit unavailable omissions. Ordinary prompt source is caller-owned under the existing whole-preset/member admission; a current granted administrator may read referenced exact preset and member-part source across owners only within this strategy's admitted closure. Global exact tool display pins remain available. View-only: no execution, credential or foreign resource/setup values and no standalone foreign prompt-catalog rights. Finite byte/cardinality/depth limits apply; complete compact JSON is capped at 6291456 bytes with no truncation.
 - input: path { strategy_id: string } · query { versionNumber?: string; view?: string; presetId?: string; presetVersionId?: string }
 - returns: StrategyOverviewReadResponse
 - flags: read-only
@@ -112,6 +112,54 @@ audience: both
 - input: path { strategy_id: string } · body ReusableReleaseRequest { releaseId: string; reusable: boolean }
 - returns: ReleaseResponse
 - flags: changes data
+
+## get_release_read_scan
+- does: Read the secret scan of one exact release of your strategy before making it readable: API keys, passwords, emails, @handles and long secret tokens found in its prompts and start screen check, each with a masked preview.
+- input: path { strategy_id: string; release_id: string }
+- returns: ReadScanResponse
+- flags: read-only
+
+## set_release_readable
+- does: Turn READ on or off for one exact sealed release of your strategy. READ lets everyone who may run the strategy read that release's recipe and their own full runs of it, so turning it on is sharing: ask the user first. When `get_release_read_scan` has findings, send acknowledgeFindings true once the user saw them (else strategy_read_scan_unacknowledged). Turning READ off is always allowed.
+- input: path { strategy_id: string } · body ReadableReleaseRequest { acknowledgeFindings?: boolean; readable: boolean; releaseId: string }
+- returns: ReleaseResponse
+- flags: changes data
+
+## clone_strategy_release
+- does: Copy one release you may read, your own or someone else's READ release (`isReadable` on `list_releases`), into a new strategy you own; then fix, release and run the copy like your own. A release you may not read is refused.
+- input: path { strategy_id: string; release_id: string } · body CloneReleaseRequest { name?: string|null }
+- returns: CloneReleaseResponse
+- flags: changes data
+
+## suggest_strategy_fix
+- does: Offer the author the fix you made in your copy of their strategy (made with `clone_strategy_release`); they can accept or decline it.
+- input: path { strategy_id: string } · body SubmitFixSuggestionRequest { cloneVersionId: string; note: string; proofRunId: string }
+- returns: FixSuggestionItemResponse
+- flags: changes data
+
+## list_strategy_fix_suggestions
+- does: List the fix suggestions you sent or received (paginated).
+- input: query { role?: string; page?: integer; size?: integer }
+- returns: PaginatedResponse_FixSuggestionItemResponse
+- flags: read-only
+
+## get_strategy_fix_suggestion
+- does: Read one fix suggestion you sent or received.
+- input: path { suggestion_id: string }
+- returns: FixSuggestionDetailResponse
+- flags: read-only
+
+## accept_strategy_fix_suggestion
+- does: Accept a fix suggestion offered for your strategy.
+- input: path { suggestion_id: string }
+- returns: AcceptFixSuggestionResponse
+- flags: changes data
+
+## decline_strategy_fix_suggestion
+- does: Destructive: decline a fix suggestion offered for your strategy.
+- input: path { suggestion_id: string }
+- returns: FixSuggestionItemResponse
+- flags: changes data · destructive: confirm with the user first
 
 ## add_shares
 - does: add shares: confirm selected UUID recipients (userIds only, no release selector); nickname discovery never selects a write target. Acknowledgement keeps sorted userIds and matching recipients with transaction-observed nicknames. Recipients may run every eligible sealed release, selected by releaseId. Caller rights and exact pins apply. Ordinary keys stay actual-root-owner scoped; a current granted administrator has owner-equivalent strategy rights on any owner's strategy through a session, API key or MCP, recorded as the real actor.

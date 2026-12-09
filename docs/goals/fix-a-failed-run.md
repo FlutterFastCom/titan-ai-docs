@@ -2,7 +2,7 @@
 id: goals/fix-a-failed-run
 audience: both
 intents: [run failed, why did it fail, error, stopped, it did not work, broken]
-tools: [list_agent_diagnostics, list_device_apps, list_user_runs, get_user_run, list_user_run_steps, list_activity, get_user_message_screenshot, read_run_transcript, device_detail, get_device_screen, device_action]
+tools: [list_agent_diagnostics, list_device_apps, list_user_runs, get_user_run, list_user_run_steps, list_activity, get_user_message_screenshot, read_run_transcript, device_detail, get_device_screen, device_action, clone_strategy_release, suggest_strategy_fix]
 ---
 # A run failed — find out why and fix it
 
@@ -11,7 +11,7 @@ tools: [list_agent_diagnostics, list_device_apps, list_user_runs, get_user_run, 
    fix list in `build/5-run-it`. Phone problems → `devices/index`.
 3. Failed during a step: `list_activity`, `get_user_message_screenshot` for what the phone showed then (a stored
    picture — for what it shows NOW use `get_device_screen`); `read_run_transcript` for
-   what the AI tried — a regular user needs to own the whole strategy chain; a granted administrator can read the full
+   what the AI tried — full when you own the whole strategy chain or every piece you do not own is a READ release you may run; a granted administrator can read the full
    transcript of a run they own, even on someone else's strategy (`build/6-check-the-result`).
    A failed run's detail also carries a safe diagnosis — read it before guessing:
    - `failureClass`: `inputs` (a setting, account, AI service or proxy is wrong; `input` says which kind and field),
@@ -28,8 +28,11 @@ tools: [list_agent_diagnostics, list_device_apps, list_user_runs, get_user_run, 
    - phone state (wrong app open, old popup) → look at its screen and close the popup or app yourself
      (`devices/control-the-phone`); a locked phone is the user's step: "Unlock the iPhone, then I'll run it again";
    - missing or wrong content → fix the account/post, then rerun;
-   - the strategy's instructions → the user's own: `build/7-improve-it`, no question; someone else's: Titan has no
-     tool yet to copy it, so tell the user it needs a fix by the person who made it and exactly what to report.
+   - the strategy's instructions → the user's own: `build/7-improve-it`, no question; someone else's: copy the release
+     it ran with `clone_strategy_release` (its author must have made that release readable: `isReadable` in
+     `list_releases`), fix the copy (`build/7-improve-it`) and run the copy, all without asking; then tell the user
+     they can offer the fix to its author (`suggest_strategy_fix`). A release that is not readable: tell the user it
+     needs a fix by the person who made it and exactly what to report.
    - the run has a refusal code → it names the cause, also when the class is `platform` or `unclear`:
      `phone_limit_exceeded` = the account has more phones than its plan allows, so Titan stopped the run ("Remove phones
      in **Devices** until you are within your plan, or change the plan in **Settings → Billing**; then run it again");
@@ -54,7 +57,7 @@ tools: [list_agent_diagnostics, list_device_apps, list_user_runs, get_user_run, 
    - a cause you named, removed on the user's side, that came back on the next run (a screen left over from another
      app, a dropped AI connection, a check before sending that keeps failing).
    A cause the user can remove — a wrong input (`inputs`), their own strategy's instructions, a touch on the phone,
-   their plan or phones — gets your fix from step 4 and no zip. So does a shared strategy, which its author fixes.
+   their plan or phones — gets your fix from step 4 and no zip. So does a shared strategy, fixed in your copy or by its author.
    Separately, a PC or phone-connection problem you fixed yourself also gets the zip, with what you found and what you
    fixed (`devices/collect-logs`).
    A run is fixed only when you changed its cause and a later run of the same strategy on that phone got past the point

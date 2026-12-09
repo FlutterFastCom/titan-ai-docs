@@ -18,7 +18,7 @@ dependency; never point at "the latest" instead.
 
 ## Share or publish (only when the user asks — confirm first)
 - Share with people: `add_shares({path:{strategy_id}, body:{userIds:[...]}})` (up to 100). They can run every live
-  release; they never see the steps or AI instructions. Undo: `remove_shares`.
+  release; they see the steps and AI instructions only of a release you made readable (`set_release_readable`, READ). Undo: `remove_shares`.
 - Public for everyone: `publish_strategy`. Undo: `unpublish_strategy`.
 - Withdraw one bad release so nobody can start it anymore: `withdraw_strategy_release` (undo: `restore_strategy_release`).
 Say it plainly first: "This makes it available to everyone on Titan. Go ahead?"

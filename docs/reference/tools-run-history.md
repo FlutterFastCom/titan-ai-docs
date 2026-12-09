@@ -18,7 +18,7 @@ audience: both
 - flags: read-only
 
 ## get_user_run_chat
-- does: Read one run chat you ran. transcript=full: you wholly own the strategy source, and chatSetup/adapterSnapshot/argInvocation are retained values; stored passwords and email codes are replaced with [redacted]. transcript=unavailable: another author's source; only the safe outcome remains. Use read_run_transcript for the complete bounded transcript.
+- does: Read one run chat you ran. transcript=full: you wholly own the strategy source or every piece you do not own is a READ release you may run, and chatSetup/adapterSnapshot/argInvocation are retained values; stored passwords and email codes are replaced with [redacted]. transcript=unavailable: another author's source without READ; only the safe outcome remains. Use read_run_transcript for the complete bounded transcript.
 - input: path { chat_id: string }
 - returns: ChatDetailResponse
 - flags: read-only
@@ -54,7 +54,7 @@ audience: both
 - flags: read-only
 
 ## get_user_run
-- does: Read one run you ran with its outcome, failureClass and transcript availability (full when you wholly own the strategy source; unavailable otherwise). Full views show retained values; run chats replace stored passwords and email codes with [redacted].
+- does: Read one run you ran with its outcome, failureClass and transcript availability (full when you wholly own the strategy source or every piece you do not own is a READ release you may run; unavailable otherwise). Full views show retained values; run chats replace stored passwords and email codes with [redacted].
 - input: path { run_id: string }
 - returns: UserRunDetailResponse
 - flags: read-only
