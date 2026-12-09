@@ -9,13 +9,14 @@ audience: both
 > Generated from the Titan code — do not edit by hand. For the assistant only: never show tool names, arguments or codes to the user.
 
 
-190 tools in 22 groups.
+191 tools in 23 groups.
 
 
 | group | tools | file |
 |---|---|---|
 | agent-pairing | 1 | tools-agent-pairing.md |
 | ai-usage | 2 | tools-ai-usage.md |
+| assistant | 1 | tools-assistant.md |
 | bundle-catalog | 9 | tools-bundle-catalog.md |
 | device-media | 2 | tools-device-media.md |
 | devices | 9 | tools-devices.md |
