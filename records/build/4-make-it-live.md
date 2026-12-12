@@ -4,7 +4,7 @@ kind: workflow
 title: "Step 4 — make the saved steps live"
 summary: "Read for: publish, release, make it live, share strategy, make public"
 tools: ["update_strategy_metadata", "get_strategy_overview", "add_strategy_media", "set_strategy_cover", "create_release", "set_release_tags", "list_releases", "get_release", "set_reusable", "add_shares", "remove_shares", "list_shares", "publish_strategy", "unpublish_strategy", "withdraw_strategy_release", "restore_strategy_release"]
-codes: ["invalid_share_recipients", "share_recipient_not_found"]
+codes: ["strategy_presentation_incomplete", "invalid_share_recipients", "share_recipient_not_found"]
 ---
 # Step 4 — make the saved steps live
 
@@ -21,7 +21,8 @@ A strategy you create is not finished while its page shows an empty field. Fill 
 - `estimatedMinutes` — your estimate of one run in whole minutes (1–1440), from the steps, loops and waits.
 
 Then read the strategy back with `get_strategy_overview` and check every field above is filled in both languages. Do not
-release while one is empty: fill it first. The phone-changes notice and the run requirements (iPhone, account, other
+release while one is empty: fill it first. Titan refuses such a release with `strategy_presentation_incomplete`; its `error.issues`
+name the empty fields — fill exactly those and send the same release again. The phone-changes notice and the run requirements (iPhone, account, other
 data) are computed by Titan from the steps; you do not write them.
 
 ## Offer a cover image (always ask)

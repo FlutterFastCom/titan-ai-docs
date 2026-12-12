@@ -4,7 +4,7 @@ kind: reference
 title: "Errors in plain words"
 summary: "Read for: error, failed, refused, not allowed, what does this error mean, why can't I"
 tools: ["wait_seconds"]
-codes: ["access_not_granted", "api_key_invalid", "api_key_route_forbidden", "mcp_rate_limited", "mcp_wait_rate_limited", "mcp_wait_busy", "strategy_authoring_disabled", "run_inputs_missing", "invalid_resource_binding", "resource_row_not_found", "account_in_use", "resource_in_use", "device_not_ready", "phone_limit_exceeded", "device_trust_pending", "usb_detached", "screen_asleep", "tunnel_failed", "wda_not_ready", "snapshot_stale", "agent_disconnected", "strategy_access_revoked", "strategy_unavailable", "strategy_not_found", "bulk_conflict", "resource_timeout", "run_queue_draft_incomplete", "run_queue_limit_exceeded", "run_queue_worker_cap_exceeded", "run_queue_worker_device_unavailable", "user_proxy_dead", "publish_post_invalid", "payload_too_large", "retry_budget_exhausted", "phone_return_timeout", "mcp_body_too_large"]
+codes: ["access_not_granted", "api_key_invalid", "api_key_route_forbidden", "mcp_rate_limited", "mcp_wait_rate_limited", "mcp_wait_busy", "strategy_authoring_disabled", "strategy_presentation_incomplete", "run_inputs_missing", "invalid_resource_binding", "resource_row_not_found", "account_in_use", "resource_in_use", "device_not_ready", "phone_limit_exceeded", "device_trust_pending", "usb_detached", "screen_asleep", "tunnel_failed", "wda_not_ready", "snapshot_stale", "agent_disconnected", "strategy_access_revoked", "strategy_unavailable", "strategy_not_found", "bulk_conflict", "resource_timeout", "run_queue_draft_incomplete", "run_queue_limit_exceeded", "run_queue_worker_cap_exceeded", "run_queue_worker_device_unavailable", "user_proxy_dead", "publish_post_invalid", "payload_too_large", "retry_budget_exhausted", "phone_return_timeout", "mcp_body_too_large"]
 links: ["build/5-run-it", "devices/agent-diagnostics", "devices/automation-bridge", "devices/index", "devices/installed-apps", "devices/tunnel-down", "explain/codes-auth", "explain/codes-batch-drafts", "explain/codes-batch-live", "explain/codes-run-email", "explain/codes-run-text-media", "explain/codes-run-tools", "explain/device-and-app-codes", "goals/fix-a-failed-run", "import/accounts", "import/posts", "recipes/tiktok-login", "tools/requests-and-retries"]
 ---
 # Errors in plain words
@@ -58,6 +58,7 @@ the code to the user; say the plain meaning and do the fix.
 | `resource_timeout` | (nothing) | a keyed write: resend the SAME batch with the SAME key; a read (for example the email-code consent list): just read again, it has no key |
 | `payload_too_large` | — | send fewer items per batch |
 | `user_proxy_dead` | "That proxy doesn't answer." | ask them to check it or pick another |
+| `strategy_presentation_incomplete` (409, releasing) | (nothing — your own step) | the strategy page is not filled: each `error.issues` entry `missing_field` names one empty field (`description`, `fullDescription`, `estimatedMinutes`). Fill exactly those with `update_strategy_metadata` (`build/4-make-it-live`; write both `en` and `ru` yourself), then send the SAME request again — same `strategyVersionId`, or the same fix-suggestion accept |
 
 ## More codes, by area
 Sign-in and keys: `explain/codes-auth` · setting up a batch: `explain/codes-batch-drafts` · a batch that exists:
