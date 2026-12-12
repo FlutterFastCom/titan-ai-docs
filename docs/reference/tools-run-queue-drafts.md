@@ -19,42 +19,42 @@ audience: both
 - refusals: 400: run_queue_draft_invalid_request, run_queue_limit_exceeded · 401: auth_missing_token, auth_malformed_token, auth_invalid_token, auth_expired_token, auth_not_configured · 403: access_not_granted · 503: auth_profile_unavailable, run_queue_unavailable
 
 ## create_empty_queue_draft
-- does: Create one blank progressive run queue draft keyed by a fresh canonical UUID in `operation_id`; the body is `{}` or `{"title": "..."}` (optional queue title, 1-200 characters after trimming). This is not the initialized `create_queue_draft`, which takes required initial values and has no keyed receipt. Retain the operation_id: after an uncertain response read get_queue_draft_create_receipt with the same operation_id or retry the identical PUT; a changed request needs a fresh operation_id.
+- does: Create one blank progressive run queue draft keyed by a fresh canonical UUID in `operation_id`; the body is `{}` or `{"title": "..."}` (optional queue title, 1-200 characters after trimming). This is not the initialized draft create, which takes required initial values and has no keyed receipt. Retain the operation_id: after an uncertain response read the create receipt of the same operation_id or retry the identical PUT; a changed request needs a fresh operation_id.
 - input: path { operation_id: string } · body CreateEmptyQueueDraftRequest { title?: string|null }
 - returns: DraftOperationResponse
 - flags: changes data · destructive: confirm with the user first
 - refusals: 400: run_queue_draft_invalid_request, run_queue_limit_exceeded · 401: auth_missing_token, auth_malformed_token, auth_invalid_token, auth_expired_token, auth_not_configured · 403: access_not_granted · 404: run_queue_draft_operation_not_found, run_queue_not_found, preset_not_found, strategy_not_found, adapter_not_found, user_proxy_not_found, wifi_not_found, device_not_found, resource_row_not_found · 409: run_queue_draft_operation_conflict, run_queue_draft_changed, run_queue_not_draft, run_queue_draft_reset_required, run_queue_worker_in_use, run_queue_driver_in_use, run_queue_clone_source_not_cloneable, run_queue_clone_source_changed, resource_type_not_installed, resource_schema_version_mismatch, resource_row_revision_conflict · 410: run_queue_deleted · 413: payload_too_large · 422: run_queue_draft_incomplete, run_queue_clone_unsupported, publish_post_invalid, invalid_resource_binding, run_inputs_missing · 503: auth_profile_unavailable, run_queue_unavailable
 
 ## get_queue_draft_create_receipt
-- does: Read the owner-scoped receipt of a `create_empty_queue_draft` operation by its canonical `operation_id`; missing, foreign and wrong-action receipts remain masked. A read never applies an operation.
+- does: Read the owner-scoped receipt of a blank draft create operation by its canonical `operation_id`; missing, foreign and wrong-action receipts remain masked. A read never applies an operation.
 - input: path { operation_id: string }
 - returns: DraftOperationResponse
 - flags: read-only
 - refusals: 400: run_queue_draft_invalid_request · 401: auth_missing_token, auth_malformed_token, auth_invalid_token, auth_expired_token, auth_not_configured · 403: access_not_granted · 404: run_queue_draft_operation_not_found, run_queue_not_found · 503: auth_profile_unavailable, run_queue_unavailable
 
 ## edit_queue_draft
-- does: Destructive: edit an existing owned draft keyed by a fresh canonical UUID in `operation_id`, with `queueId` and `expectedRevision` (no `kind` member); omit `driver` to keep it; `title` sets the queue title, `null` clears it, omit it to keep it. A driver replacement supplies an entity-field `selector` and the complete desired `items` list; for each entity-field driver item supply an explicit `{kind:"entity",rowId:"..."}` value. Retain the operation_id: after an uncertain response read get_queue_draft_edit_receipt with the same operation_id or retry the identical PUT; a changed request needs a fresh operation_id.
+- does: Destructive: edit an existing owned draft keyed by a fresh canonical UUID in `operation_id`, with `queueId` and `expectedRevision` (no `kind` member); omit `driver` to keep it; `title` sets the queue title, `null` clears it, omit it to keep it. A driver replacement supplies an entity-field `selector` and the complete desired `items` list; for each entity-field driver item supply an explicit `{kind:"entity",rowId:"..."}` value. Retain the operation_id: after an uncertain response read the edit receipt of the same operation_id or retry the identical PUT; a changed request needs a fresh operation_id.
 - input: path { operation_id: string } · body EditQueueDraftRequest { driver?: null | EditDriverRequest; expectedRevision: string; incompatibleAssignmentPolicy?: "reject"|"reset"; queueId: string; setup?: null | EditSetupRequest; title?: string|null }
 - returns: DraftOperationResponse
 - flags: changes data · destructive: confirm with the user first
 - refusals: 400: run_queue_draft_invalid_request, run_queue_limit_exceeded · 401: auth_missing_token, auth_malformed_token, auth_invalid_token, auth_expired_token, auth_not_configured · 403: access_not_granted · 404: run_queue_draft_operation_not_found, run_queue_not_found, preset_not_found, strategy_not_found, adapter_not_found, user_proxy_not_found, wifi_not_found, device_not_found, resource_row_not_found · 409: run_queue_draft_operation_conflict, run_queue_draft_changed, run_queue_not_draft, run_queue_draft_reset_required, run_queue_worker_in_use, run_queue_driver_in_use, run_queue_clone_source_not_cloneable, run_queue_clone_source_changed, resource_type_not_installed, resource_schema_version_mismatch, resource_row_revision_conflict · 410: run_queue_deleted · 413: payload_too_large · 422: run_queue_draft_incomplete, run_queue_clone_unsupported, publish_post_invalid, invalid_resource_binding, run_inputs_missing · 503: auth_profile_unavailable, run_queue_unavailable
 
 ## get_queue_draft_edit_receipt
-- does: Read the owner-scoped receipt of an `edit_queue_draft` operation by its canonical `operation_id`; missing, foreign and wrong-action receipts remain masked. A read never applies an operation.
+- does: Read the owner-scoped receipt of a keyed draft edit operation by its canonical `operation_id`; missing, foreign and wrong-action receipts remain masked. A read never applies an operation.
 - input: path { operation_id: string }
 - returns: DraftOperationResponse
 - flags: read-only
 - refusals: 400: run_queue_draft_invalid_request · 401: auth_missing_token, auth_malformed_token, auth_invalid_token, auth_expired_token, auth_not_configured · 403: access_not_granted · 404: run_queue_draft_operation_not_found, run_queue_not_found · 503: auth_profile_unavailable, run_queue_unavailable
 
 ## clone_queue_as_draft
-- does: Clone an owned queue as a new draft keyed by a fresh canonical UUID in `operation_id`; the body is exactly `{sourceQueueId}`. Active, paused, waiting or completed sources are accepted; draft/ready and stopped ones are refused by different codes. Retain the operation_id: after an uncertain response read get_queue_draft_clone_receipt with the same operation_id or retry the identical PUT; a changed request needs a fresh operation_id.
+- does: Clone an owned queue as a new draft keyed by a fresh canonical UUID in `operation_id`; the body is exactly `{sourceQueueId}`. Active, paused, waiting or completed sources are accepted; draft/ready and stopped ones are refused by different codes. Retain the operation_id: after an uncertain response read the clone receipt of the same operation_id or retry the identical PUT; a changed request needs a fresh operation_id.
 - input: path { operation_id: string } · body CloneQueueAsDraftRequest { sourceQueueId: string }
 - returns: DraftOperationResponse
 - flags: changes data · destructive: confirm with the user first
 - refusals: 400: run_queue_draft_invalid_request, run_queue_limit_exceeded · 401: auth_missing_token, auth_malformed_token, auth_invalid_token, auth_expired_token, auth_not_configured · 403: access_not_granted · 404: run_queue_draft_operation_not_found, run_queue_not_found, preset_not_found, strategy_not_found, adapter_not_found, user_proxy_not_found, wifi_not_found, device_not_found, resource_row_not_found · 409: run_queue_draft_operation_conflict, run_queue_draft_changed, run_queue_not_draft, run_queue_draft_reset_required, run_queue_worker_in_use, run_queue_driver_in_use, run_queue_clone_source_not_cloneable, run_queue_clone_source_changed, resource_type_not_installed, resource_schema_version_mismatch, resource_row_revision_conflict · 410: run_queue_deleted · 413: payload_too_large · 422: run_queue_draft_incomplete, run_queue_clone_unsupported, publish_post_invalid, invalid_resource_binding, run_inputs_missing · 503: auth_profile_unavailable, run_queue_unavailable
 
 ## get_queue_draft_clone_receipt
-- does: Read the owner-scoped receipt of a `clone_queue_as_draft` operation by its canonical `operation_id`; missing, foreign and wrong-action receipts remain masked. A read never applies an operation.
+- does: Read the owner-scoped receipt of a keyed queue clone operation by its canonical `operation_id`; missing, foreign and wrong-action receipts remain masked. A read never applies an operation.
 - input: path { operation_id: string }
 - returns: DraftOperationResponse
 - flags: read-only
@@ -96,7 +96,7 @@ audience: both
 - refusals: 400: run_queue_draft_invalid_request · 401: auth_missing_token, auth_malformed_token, auth_invalid_token, auth_expired_token, auth_not_configured · 403: access_not_granted · 404: run_queue_not_found · 409: run_queue_not_draft · 410: run_queue_deleted · 503: auth_profile_unavailable, run_queue_unavailable
 
 ## add_queue_draft_workers
-- does: Add devices to an existing owned draft. `deviceIds` are UDID text from `list_devices` or list_queue_draft_device_options, not numeric row IDs. A new device must be owned, ready and available; an already-present member may return `alreadyPresent`. A lost response has no keyed receipt; read current workers before retrying.
+- does: Add devices to an existing owned draft. `deviceIds` are UDID text from the device list or this draft's device options, not numeric row IDs. A new device must be owned, ready and available; an already-present member may return `alreadyPresent`. A lost response has no keyed receipt; read current workers before retrying.
 - input: path { queue_id: string } · body DraftWorkersAddRequest { deviceIds: string[] }
 - returns: DraftWorkersAddResponse
 - flags: changes data
@@ -124,7 +124,7 @@ audience: both
 - refusals: 400: run_queue_draft_invalid_request, run_queue_limit_exceeded · 401: auth_missing_token, auth_malformed_token, auth_invalid_token, auth_expired_token, auth_not_configured · 403: access_not_granted · 404: run_queue_not_found, adapter_not_found, user_proxy_not_found, resource_row_not_found · 409: run_queue_draft_changed, run_queue_not_draft, run_queue_draft_exclusive_default_forbidden, strategy_access_revoked, strategy_unavailable, resource_type_not_installed, resource_schema_version_mismatch, resource_row_revision_conflict · 410: run_queue_deleted · 413: payload_too_large · 422: run_queue_draft_incomplete, invalid_resource_binding, run_inputs_missing · 503: auth_profile_unavailable, run_queue_unavailable
 
 ## update_queue_draft_item_overrides
-- does: Destructive: update adapter, proxy or non-driver argument overrides for scheduled draft items. This cannot change the driver value. `itemId` comes from `list_queue_draft_items`; each accepted write advances draft revision, so re-read before a retry after an uncertain result.
+- does: Destructive: update adapter, proxy or non-driver argument overrides for scheduled draft items. This cannot change the driver value. `itemId` comes from the draft's item list; each accepted write advances draft revision, so re-read before a retry after an uncertain result.
 - input: body DraftItemsPutRequest { items: DraftItemPutRequest[]; queueId: string }
 - returns: DraftItemWriteResponse
 - flags: changes data · destructive: confirm with the user first
@@ -152,7 +152,7 @@ audience: both
 - refusals: 400: run_queue_draft_invalid_request, invalid_page, invalid_page_size, run_queue_limit_exceeded · 401: auth_missing_token, auth_malformed_token, auth_invalid_token, auth_expired_token, auth_not_configured · 403: access_not_granted · 404: run_queue_not_found, preset_not_found, strategy_not_found, adapter_not_found, user_proxy_not_found, wifi_not_found, device_not_found · 409: run_queue_not_draft, run_queue_draft_changed · 410: run_queue_deleted · 422: run_queue_draft_incomplete · 503: auth_profile_unavailable, run_queue_unavailable
 
 ## finalize_queue_draft
-- does: Finalize a draft into a ready queue without starting work. `expectedRevision` must match the current draft revision from `get_queue_draft`; call `start_queue` only if execution is wanted. Before finalizing, inspect get_queue_draft, list_queue_draft_workers, list_queue_draft_items and get_queue_draft_defaults for the pin, driver, items, workers, required values and adapter. If the default llmAdapterId is null, pick an existing own adapter from list_adapters/list_adapter_options and call set_queue_draft_default with kind=llmAdapter and numeric llmAdapterId, then re-read the revision; adapter configuration is UI-only. One edit does not guarantee readiness.
+- does: Finalize a draft into a ready queue without starting work. `expectedRevision` must match the current draft revision from the draft read; start the queue only if execution is wanted. Before finalizing, inspect the draft, its workers, its items and its defaults for the pin, driver, items, workers, required values and adapter. If the default llmAdapterId is null, pick an existing own adapter from the adapter list and set it as the draft default with kind=llmAdapter and numeric llmAdapterId, then re-read the revision; adapter configuration is UI-only. One edit does not guarantee readiness.
 - input: path { queue_id: string } · body RunQueueDraftRequest { expectedRevision: string }
 - returns: DraftRunResponse
 - flags: changes data · destructive: confirm with the user first

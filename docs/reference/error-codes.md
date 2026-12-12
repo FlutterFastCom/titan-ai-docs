@@ -15,6 +15,7 @@ Plain meanings and fixes live in docs/explain/errors.md. This table only says wh
 | code | returned by |
 |---|---|
 | access_not_granted | delete_queue_drafts (403), create_empty_queue_draft (403), get_queue_draft_create_receipt (403), edit_queue_draft (403), get_queue_draft_edit_receipt (403), clone_queue_as_draft (403), get_queue_draft_clone_receipt (403), list_queue_draft_argument_options (403), list_queue_draft_driver_options (403), list_queue_draft_device_options (403), get_queue_draft (403), list_queue_draft_workers (403), … (26) |
+| account_banned |  |
 | adapter_not_found | create_empty_queue_draft (404), edit_queue_draft (404), clone_queue_as_draft (404), get_queue_draft (404), get_queue_draft_defaults (404), set_queue_draft_default (404), update_queue_draft_item_overrides (404), add_queue_draft_items (404), list_queue_draft_items (404), finalize_queue_draft (404), start_queue (404), move_queue_to_release (404) |
 | agent_disconnected |  |
 | api_key_invalid | requeue_queue_item (401) |

@@ -125,7 +125,7 @@ exactly as written. A label not listed here: describe where it is instead of tra
 | Systems can't be checked now. | Системы сейчас не проверить. |
 | Systems need attention. | Системы требуют внимания. |
 | Systems status may be out of date. Reconnecting. | Статус систем может быть устаревшим. Переподключаемся. |
-| Technical details | Технические данные |
+| Technical details | Технические данные / Технические детали |
 | Titan navigation | Навигация Titan |
 | Trust | Доверие |
 | tunneld | tunneld |

@@ -18,7 +18,7 @@ audience: both
 - flags: read-only
 
 ## read_titan_guide
-- does: Read the Titan guide that ships with this server: how to help the user, what screens and errors mean, how to fix the user's phones and PC yourself, and the order of calls for a goal. Without page it returns the list of pages; with page it returns that page. Read assistant/how-to-work before your first answer. The text is help for you: do not quote page or tool names to the user.
+- does: Read the published Titan guide: how to help the user, what screens and errors mean, how to fix the user's phones and PC yourself, and the order of calls for a goal. Without page it returns the list of pages; with page it returns that page. The text is help for you: do not quote page or tool names to the user.
 - input: page?: string
 - returns: page text, or the page list
 - flags: read-only

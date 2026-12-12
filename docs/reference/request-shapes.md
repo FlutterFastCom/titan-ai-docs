@@ -50,6 +50,7 @@ one of:
 - { action: "create"; data: object; resourceId: string (length 36..36); schemaVersion: integer (1..1000); secrets: object; typeId: string (length 36..36) }
 - { accountStatus?: BatchAccountStatusSchema; action: "replace"; data: object; expectedRevision: string (length 0..19); resourceId: string (length 36..36); schemaVersion: integer (1..1000); secrets: object }
 - { action: "delete"; expectedRevision: string (length 0..19); resourceId: string (length 36..36) }
+- { action: "clear_ban"; expectedRevision: string (length 0..19); resourceId: string (length 36..36) }
 
 ## BudgetsBody
 - `maxDurationMs`: integer (1..2147483647)
@@ -350,8 +351,43 @@ one of:
 - `mode`: StartModeDto
 - `screenCheck` (optional): string
 
+## StepBehaviourDto
+- "aiChooses" | "usesYourSettings" | "fixed"
+
+## StepCardFactsDto
+- `doneWhen` (optional): string | null (length 0..300)
+- `looksAt` (optional): string | null (length 0..300)
+- `mayDo` (optional): string | null (length 0..300)
+- `mustAvoid` (optional): string | null (length 0..300)
+
+## StepCardLanguageDto
+- `howItWorks` (optional): null | StepCardFactsDto
+- `summary` (optional): string | null (length 0..200)
+
+## StepCardRequestDto
+- `behaviour` (optional): null | StepBehaviourDto
+- `key`: string (length 1..any)
+- `text`: null | StepCardTextDto
+
+## StepCardTextDto
+- `en` (optional): null | StepCardLanguageDto
+- `ru` (optional): null | StepCardLanguageDto
+
+## StrategyFullDescriptionDto
+- `en`: string (length 1..50000)
+- `ru`: string (length 1..50000)
+
 ## StrategyKindDto
 - "claude_authoring" | "user_facing"
+
+## StrategyMediaSourceDto
+one of:
+- { dataBase64: string; kind: "upload" }
+- { chatId: string; kind: "runScreenshot"; messageId: integer (-9223372036854775808..9223372036854775807) }
+
+## StrategyPhoneChangesDto
+- `en`: string (length 1..300)
+- `ru`: string (length 1..300)
 
 ## UpdateUserProxyAuthRequest
 one of:

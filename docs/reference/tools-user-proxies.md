@@ -36,7 +36,7 @@ audience: both
 - flags: changes data · destructive: confirm with the user first
 
 ## probe_user_proxy
-- does: Observe one owned proxy with the existing bounded fixed-target CONNECT/HEAD check; omit body or send {}. Returns alive/dead and checkedAt, not a permanent health guarantee; unavailable is not dead. One probe per owner/proxy, 32 globally, a five-second network-observation budget after descriptor resolution; authentication and database/descriptor work add latency. Respect retryAfterSeconds on user_proxy_probe_busy and wait_seconds before retrying. No proxy credentials or target body is returned.
+- does: Observe one owned proxy with the existing bounded fixed-target CONNECT/HEAD check; omit body or send {}. Returns alive/dead and checkedAt, not a permanent health guarantee; unavailable is not dead. One probe per owner/proxy, 32 globally, a five-second network-observation budget after descriptor resolution; authentication and database/descriptor work add latency. Respect retryAfterSeconds on user_proxy_probe_busy and wait before retrying. No proxy credentials or target body is returned.
 - input: path { proxy_id: string } · body EmptyProbeBody {  }
 - returns: UserProxyProbeResponse
 - flags: read-only

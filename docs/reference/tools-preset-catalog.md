@@ -24,7 +24,7 @@ audience: both
 - flags: read-only
 
 ## create_prompt_part_preset
-- does: create prompt part preset (a prompt-composition preset, not a strategy execution setup). Caller rights and exact pins apply. Returns currentVersionRowId: use exactly that as an LLM step promptVersionId. On preset_catalog_conflict, read list_prompt_part_presets/get_prompt_part_preset and reconcile the intended create/update; do not retry unchanged or overwrite blindly.
+- does: create prompt part preset (a prompt-composition preset, not a strategy execution setup). Caller rights and exact pins apply. Returns currentVersionRowId: use exactly that as an LLM step promptVersionId. On preset_catalog_conflict, read the current preset catalog and reconcile the intended create/update; do not retry unchanged or overwrite blindly.
 - input: body CreatePresetRequest { description?: string|null; initialVersion: InitialPresetVersionBody; initialVersionNotes?: string|null; name: string }
 - returns: PresetWithVersionsResponse
 - flags: changes data

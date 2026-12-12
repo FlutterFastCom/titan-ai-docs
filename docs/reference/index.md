@@ -9,7 +9,7 @@ audience: both
 > Generated from the Titan code — do not edit by hand. For the assistant only: never show tool names, arguments or codes to the user.
 
 
-193 tools in 23 groups.
+199 tools in 23 groups.
 
 
 | group | tools | file |
@@ -22,7 +22,7 @@ audience: both
 | devices | 9 | tools-devices.md |
 | host-deps | 2 | tools-host-deps.md |
 | llm-adapters | 2 | tools-llm-adapters.md |
-| media | 3 | tools-media.md |
+| media | 4 | tools-media.md |
 | native | 2 | tools-native.md |
 | preset-catalog | 10 | tools-preset-catalog.md |
 | prompt-parts | 10 | tools-prompt-parts.md |
@@ -33,9 +33,9 @@ audience: both
 | run-queues | 8 | tools-run-queues.md |
 | run-requirements | 1 | tools-run-requirements.md |
 | runs | 5 | tools-runs.md |
-| strategies | 47 | tools-strategies.md |
+| strategies | 52 | tools-strategies.md |
 | tool-catalog | 14 | tools-tool-catalog.md |
 | user-proxies | 5 | tools-user-proxies.md |
 | wifis | 5 | tools-wifis.md |
 
-Every nested type an input names (72) is spelled out in request-shapes.md.
+Every nested type an input names (80) is spelled out in request-shapes.md.
