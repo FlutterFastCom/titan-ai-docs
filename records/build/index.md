@@ -4,7 +4,7 @@ kind: workflow
 title: "Building a strategy — the order (for you; the user never sees these steps)"
 summary: "Read for: build a strategy, create a strategy, make an automation, how do I build"
 tools: ["create_strategy", "save_definition", "create_release"]
-links: ["build/1-content", "build/2-ai-steps", "build/3-steps", "build/4-make-it-live", "build/5-run-it", "build/6-check-the-result", "build/7-improve-it", "goals/build-a-strategy", "import/import-a-file", "recipes/index"]
+links: ["build/tag-a-strategy", "build/1-content", "build/2-ai-steps", "build/3-steps", "build/4-make-it-live", "build/5-run-it", "build/6-check-the-result", "build/7-improve-it", "goals/build-a-strategy", "import/import-a-file", "recipes/index"]
 ---
 # Building a strategy — the order (for you; the user never sees these steps)
 
@@ -32,5 +32,6 @@ Rules for the whole flow:
 - Pins never move by themselves: an AI step uses an exact composition version, a sub-strategy call uses an exact
   version, run settings use an exact release.
 - Build sub-strategies first (they must be released before a parent can be released), then the parent.
+- After every release, tag it (`build/tag-a-strategy`): you do it, every time, without asking.
 - Test on ONE phone before any batch.
 - Tell the user progress in plain words: "Steps saved. Making it live now." — never the IDs.

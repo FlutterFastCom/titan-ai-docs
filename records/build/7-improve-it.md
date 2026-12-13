@@ -13,7 +13,7 @@ links: ["goals/fix-a-failed-run", "goals/run-a-strategy", "goals/run-at-scale"]
    `create_prompt_part_version` (and/or `create_tool_set_version`) → `create_prompt_part_preset_version` with the
    complete `{chatConfigAuthored, parts, toolSetVersionId}`.
 3. `get_definition` → put the new composition version on that step → `save_definition` with the current
-   `expectedVersionId` → `create_release` for the new version. If it is a sub-strategy, release it and then update and
+   `expectedVersionId` → `create_release` for the new version, then re-check its tags (`build/tag-a-strategy`). If it is a sub-strategy, release it and then update and
    re-release every parent that calls it (pins never move by themselves).
 4. Run settings are pinned to the old release. Create new run settings from the new release (`create_strategy_preset`),
    then optionally archive the old ones. `put_preset_inputs` only changes inputs, never the release.
