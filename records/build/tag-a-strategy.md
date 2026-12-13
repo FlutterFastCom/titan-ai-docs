@@ -44,9 +44,9 @@ called strategies. Judge from the steps, not from the name.
 ## 4. Set them
 `set_release_tags({path:{strategy_id, release_id}, body:{apps, actions, platform, interfaceLanguages}})` on the
 current `releaseId`. A refusal names the field and the values it expects: fix that field and send again.
-Tags copied from the previous release can be replaced once by your call. Tags already set by a call on this
-release cannot be changed: never make a new release only to change tags. Tell the user plainly that the tags will be
-corrected with the strategy's next real change, and set them right on that release.
+The call replaces whatever tags the release has (copied or set before), at any time; the same tags again change
+nothing. So a wrong tag or a user's re-tag request is fixed at once on the current release — never make a new release
+only to change tags.
 
 ## 5. Check and say it
 Read `find_strategies` again and confirm the new `tags`. Tell the user one plain line, for example
