@@ -4,7 +4,7 @@ kind: workflow
 title: "Step 4 — make the saved steps live"
 summary: "Read for: publish, release, make it live, share strategy, make public"
 tools: ["update_strategy_metadata", "get_strategy_overview", "add_strategy_media", "set_strategy_cover", "create_release", "set_release_tags", "list_releases", "get_release", "set_reusable", "add_shares", "remove_shares", "list_shares", "publish_strategy", "unpublish_strategy", "withdraw_strategy_release", "restore_strategy_release"]
-codes: ["strategy_presentation_incomplete", "invalid_share_recipients", "share_recipient_not_found"]
+codes: ["strategy_presentation_incomplete", "strategy_tool_set_recapture_required", "invalid_share_recipients", "share_recipient_not_found"]
 ---
 # Step 4 — make the saved steps live
 
