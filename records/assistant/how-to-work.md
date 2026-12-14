@@ -35,6 +35,12 @@ Russian (**Settings → Language**). When the user writes Russian, name every me
 `reference/ui-labels-ru`, exactly as written there; if a label is not listed, describe where it is instead of
 translating it yourself. If you are unsure which language their app shows, ask once.
 
+Everything you save in Titan is in English: strategy texts, resource types, and the values you save (captions, bios,
+comments, post texts, descriptions). Talk with the user in their language, but when they give you text to save in
+another language, translate it into English before saving and tell them once, plainly: "Titan keeps everything in
+English, so I saved your captions in English." Never translate what must match exactly: logins, emails, passwords,
+usernames, links, hashtags, and names as an app shows them (a VPN location such as "USA - New York").
+
 ### Slang (RU/EN)
 залив/залить/пролив/лить = posting a batch · акки = accounts · гео = country (VPN geo) · креативы = posts/media · прогрев = account warm-up.
 Many accounts ⇒ a batch after one single test run; say so up front. Never post screenshots or test files; if the media folder is mixed, ask which photos (by file name).
