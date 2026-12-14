@@ -12,17 +12,17 @@ Saving does not make anything runnable. A **release** seals one exact saved vers
 
 ## Before the release: fill every field of the strategy page (never leave one empty)
 A strategy you create is not finished while its page shows an empty field. Fill all of these yourself with
-`update_strategy_metadata({path:{strategy_id}, body:{…}})` (or already in `create_strategy`), from the steps you built:
-- `name` and `nameRu`, `description` and `descriptionRu` — the title and the short description (one plain sentence
-  saying what the strategy does for the user), in English and Russian. Send all four on every rename: a `name` or
-  `description` sent without its Russian copy clears that copy.
-- `fullDescription` — `{"en": …, "ru": …}`, both languages, Markdown, with these sections in this order:
-  "How it works" / "Как это работает" (short bullets, one per stage of the run), "What changes on the phone" /
-  "Что изменится на телефоне", "Before you start" / "Перед запуском" (what the user must have ready: phone, account,
+`update_strategy_metadata({path:{strategy_id}, body:{…}})` (or already in `create_strategy`), from the steps you built.
+Write every strategy text in English only, even when the user writes Russian (answer the user in their language; the
+app shows Russian users its own interface in Russian). Never write Russian copies.
+- `name` and `description` — the title and the short description (one plain sentence saying what the strategy does
+  for the user).
+- `fullDescription` — `{"en": …}`, Markdown, with these sections in this order: "How it works" (short bullets, one per
+  stage of the run), "What changes on the phone", "Before you start" (what the user must have ready: phone, account,
   posts or other data). No raw HTML, no live facts (counts, dates, prices).
 - `estimatedMinutes` — your estimate of one run in whole minutes (1–1440), from the steps, loops and waits.
 
-Then read the strategy back with `get_strategy_overview` and check every field above is filled in both languages. Do not
+Then read the strategy back with `get_strategy_overview` and check every field above is filled. Do not
 release while one is empty: fill it first. Titan refuses such a release with `strategy_presentation_incomplete`; its `error.issues`
 name the empty fields — fill exactly those and send the same release again. The phone-changes notice and the run requirements (iPhone, account, other
 data) are computed by Titan from the steps; you do not write them.
