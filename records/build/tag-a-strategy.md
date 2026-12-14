@@ -26,15 +26,19 @@ called strategies. Judge from the steps, not from the name.
 
 ## 2. Work out the four values
 - `apps` (1–5): every app the steps open, check, install, remove or post into, by its Titan catalog name
-  (for example `TikTok`, `Instagram`, `ExpressVPN`, `Settings`, `Photos`), including the apps of called strategies.
+  (for example `TikTok`, `Instagram`, `ExpressVPN`, `Settings`, `Photos`), including the apps of called strategies
+  and the apps the AI reaches by taps: picking photos → `Photos`; installing → `App Store`; changing a phone
+  setting → `Settings`.
 - `actions` (1–4), what the user gets, from: `post_video`, `post_photo`, `post_story`, `log_in`, `sign_up`,
   `warm_up`, `engage`, `edit_profile`, `check_account`, `read_code`, `set_up_network`, `other`.
   Examples: an upload that also sets the bio → `edit_profile`, `post_photo`, `post_video`; a login → `log_in`;
   a VPN connect or network reset → `set_up_network`; sign-out, install or cleanup → `other`.
 - `platform`: the one app where the result lands (the social app it posts to or logs into), else `other`, or `none`
   for a phone-only strategy (Settings, Photos).
-- `interfaceLanguages` (1–5): the app languages the steps rely on. Steps that name English buttons only → `["en"]`;
-  English and Russian buttons → `["en", "ru"]`; steps that never depend on screen words → `["any"]`.
+- `interfaceLanguages` (1–5): only the app languages a successful run has PROVEN. A language counts once a run of
+  this release succeeded on a phone whose app was set to it. Tested only on English phones → `["en"]`. Never `any`:
+  search treats `any` as "works in every language", so one wrong `any` sends a Russian user a strategy that fails
+  on their phone.
 
 ## 3. Compare with what it has now
 `find_strategies({query:{q:"<the strategy's name>"}})` → the item with this `strategyId` → its `releaseId` and `tags`.

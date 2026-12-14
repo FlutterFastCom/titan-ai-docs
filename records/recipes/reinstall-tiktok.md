@@ -17,5 +17,10 @@ tools: ["list_tools", "create_strategy", "save_definition", "create_release"]
 
 Not proven: that cleanup erases every saved login from the phone's keychain or iCloud.
 
+On a phone without WDA: uninstalling and the "is it installed?" check need no WDA. The install tool does; instead an
+AI step with base tools opens the App Store (`launch_app`), searches the app, taps Get and waits until the app is
+installed. NOT proven yet from a phone where the app was absent — a run on a phone that already has the app proves
+nothing about installing. Test it once from an absent app.
+
 ## Ask
 "Which phone? Should saved logins be removed too? Is the phone signed into the App Store?"

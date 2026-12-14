@@ -10,7 +10,12 @@ tools: ["list_tools", "create_strategy", "save_definition", "create_release"]
 One AI step with the `reset_network_settings` tool: it navigates, confirms, and waits for the phone to be usable again
 (about 2 minutes offline in the recorded run). Mark the step `irreversible`.
 
-Needs: a supervised iPhone set to English, awake and unlocked at the start (it does not unlock a locked phone).
+Needs: a supervised iPhone with WDA, set to English, awake and unlocked at the start (it does not unlock a locked
+phone).
+
+On a supervised phone without WDA: an AI step with base tools can tap through Settings → General → Transfer or Reset
+→ Reset → Reset Network Settings and declare the reset as a phone effect. It still needs a supervised phone. NOT
+proven yet — test it on one phone first and say so.
 Success means the reset was confirmed and the phone came back — it does not independently prove the network data was
 erased. Repeating resets many times in a row is not proven.
 

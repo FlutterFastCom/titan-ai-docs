@@ -10,6 +10,11 @@ first_step: "Call device_detail: USB, trust, tunnel, developer disk and Develope
 ---
 # The automation link (WDA) is not ready
 
+First ask whether WDA is needed at all. On iOS 18 and later Titan controls the phone without WDA, and most
+strategies need none: `get_strategy_run_readiness` says per phone whether the user's strategy can start. If it can,
+WDA not being ready is not a problem — say nothing about it and run. Set WDA up only when the user's strategy or an
+iPhone below iOS 18 needs it.
+
 You see: the automation bridge not ready, failed, wrong_version, not_signed, or the web app says "WDA isn’t working."
 Say "the automation link on the phone". You read it and fix what you can yourself; the shared rules F1–F8 are in
 `devices/fix-on-the-pc`. The user is asked only for the phone steps and the one request below.

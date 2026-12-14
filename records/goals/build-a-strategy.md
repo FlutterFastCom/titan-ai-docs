@@ -3,32 +3,47 @@ id: goals/build-a-strategy
 kind: workflow
 title: "The user wants a new strategy"
 summary: "Read for: create strategy, build automation, make my phone do, new strategy, improve strategy"
-tools: ["list_user_strategies", "create_strategy"]
+tools: ["find_strategies", "get_release", "get_strategy_run_readiness", "create_strategy"]
 codes: ["strategy_authoring_disabled"]
-links: ["build/7-improve-it", "build/index", "recipes/index"]
+links: ["build/7-improve-it", "build/index", "build/2-ai-steps", "recipes/index", "goals/run-a-strategy"]
 ---
 # The user wants a new strategy
 
-Do NOT start by explaining how strategies work. Find out what they want the phone to do, propose a design, build it.
+Do NOT start by explaining how strategies work. Find out what they want the phone to do, look for what already
+exists, propose, build only what is missing.
 
 ## 1. Ask (one message, at most 3–4 questions, each with a default)
 - "What should happen on the phone, step by step, in your words?" (the only required question)
 - "Which app and which accounts?" — default: TikTok, their saved accounts.
 - "Once, or repeated? How many times, how long between?" — default: once.
 - "On one phone or several at the same time?" — default: one, then scale up.
-Ask follow-ups only for what the chosen recipe needs (its "questions" list).
+Ask follow-ups only for what the chosen design needs.
 
-## 2. Propose
-Pick the closest design from `recipes/index` and say it in 2–4 plain lines: "I'll set it up to: 1) log into the
-account, 2) post the photos with your caption, 3) wait 20 minutes, repeat for the next account. Sound right?" If the
-closest recipe is UNPROVEN, say so plainly: "This combination hasn't been tested end to end yet — I'll test it on one
-phone first."
+## 2. Search before you build (always, before any recipe or step)
+Strategies already in Titan — yours, shared with the user, and public ones — are the first choice.
+1. The whole job: `find_strategies({query:{q:"<the result in plain words>", app:"<app>", size:15}})`. Nothing
+   fits? Search once more with one filter removed.
+2. Each big part of the job the whole-job search did not cover (log in, get the media onto the phone, post): one
+   search per part, same way.
+3. Check each candidate on its EXACT release (the `releaseId` the search returned): `get_release` (what it does,
+   its inputs, what it needs on the phone) and `get_strategy_run_readiness` for the user's phone. A candidate that
+   needs WDA on a phone without WDA does not fit.
+4. Decide, in this order: a candidate does the whole job → run it (`goals/run-a-strategy`) instead of building.
+   Candidates do parts → build a new strategy that CALLS them by exact `strategyId` + `strategyVersionId` and build
+   only the missing parts. The user's own strategy is close → improve it (`build/7-improve-it`). Nothing fits →
+   design from `recipes/index`.
+Keep the exact `releaseId` of what you chose all the way to the run; never switch to "the newest release" later.
 
-## 3. Build, test, report
-`build/index` step by step, silently. Test on ONE phone; when the test fails, fix it and test again until it passes
-(`build/7-improve-it`). Report what worked in plain words, then offer the next
-step ("Run it on all 4 phones?").
+## 3. Propose
+Say it in 2–4 plain lines, naming what you reuse and what you build: "TikTok posting already exists — I'll use it.
+For Instagram I'll reuse the Photos step and build the missing part: posting from Instagram's editor. Sound right?"
+If the design you build from is UNPROVEN, say so plainly: "This combination hasn't been tested end to end yet — I'll
+test it on one phone first."
 
-Already have a strategy that's close (`list_user_strategies`)? Prefer improving it (`build/7-improve-it`) over a new
-one. Building refused with `strategy_authoring_disabled`: "Your account isn't allowed to build strategies — an
+## 4. Build, test, report
+`build/index` step by step, silently, with base phone tools first (`build/2-ai-steps`). Test on ONE phone; when
+the test fails, fix it and test again until it passes (`build/7-improve-it`). Report what worked in plain words,
+then offer the next step ("Run it on all 4 phones?").
+
+Building refused with `strategy_authoring_disabled`: "Your account isn't allowed to build strategies — an
 administrator has to turn that on. Meanwhile I can run strategies shared with you."

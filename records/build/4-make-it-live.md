@@ -15,8 +15,15 @@ A strategy you create is not finished while its page shows an empty field. Fill 
 `update_strategy_metadata({path:{strategy_id}, body:{…}})` (or already in `create_strategy`), from the steps you built.
 Write every strategy text in English only, even when the user writes Russian (answer the user in their language; the
 app shows Russian users its own interface in Russian). Never write Russian copies.
-- `name` and `description` — the title and the short description (one plain sentence saying what the strategy does
-  for the user).
+- `name` — the title, as `<App or iPhone> — <what it does>`, plus a condition only when it changes the result:
+  "TikTok — Install from the App Store", "iPhone — Reset network settings", "Instagram — Publish a Reel from
+  Photos, signed in". Never put the control mode or test words in it: no "(HID)", "WDA", "test", "copy", "v2",
+  step numbers or "S1 block:" — Titan shows WDA and supervision from the steps. Two strategies with the same result
+  may differ in the condition, never in a mode word.
+- `description` — one plain sentence: where it starts, what it delivers, what the user sees after ("Starts on the
+  home screen with TikTok signed in; posts the chosen video privately; the post shows under the lock tab"). Use the
+  words a user would search with (post, upload, VPN, install). This sentence and the name are what search reads to
+  find the strategy by meaning.
 - `fullDescription` — `{"en": …}`, Markdown, with these sections in this order: "How it works" (short bullets, one per
   stage of the run), "What changes on the phone", "Before you start" (what the user must have ready: phone, account,
   posts or other data). No raw HTML, no live facts (counts, dates, prices).

@@ -3,7 +3,7 @@ id: goals/run-a-strategy
 kind: workflow
 title: "Run a strategy (own, shared or public)"
 summary: "Read for: run strategy, start, run on my phone, use strategy, use shared strategy"
-tools: ["list_user_strategies", "list_releases", "get_release_run_inputs", "get_release_input_options", "list_user_presets", "create_strategy_preset", "list_devices", "list_adapter_options", "create_run", "play_run", "get_user_run", "wait_seconds", "get_device_screen"]
+tools: ["find_strategies", "get_release", "get_strategy_run_readiness", "list_user_strategies", "list_releases", "get_release_run_inputs", "get_release_input_options", "list_user_presets", "create_strategy_preset", "list_devices", "list_adapter_options", "create_run", "play_run", "get_user_run", "wait_seconds", "get_device_screen"]
 links: ["build/5-run-it", "build/6-check-the-result", "devices/control-the-phone", "devices/installed-apps", "goals/run-at-scale", "import/import-a-file"]
 ---
 # Run a strategy (own, shared or public)
@@ -16,12 +16,17 @@ Rules for every run (they apply before the steps):
 - Photos: never post screenshots, test files or obviously non-content files. If the media folder is mixed, ask which photos (by file name); do not pick from all files.
 - First answer: at most 5 lines, no IDs or technical detail unless asked; ask short, specific questions.
 
-1. Which strategy: `list_user_strategies`. More than one fits? Ask by name, not by ID.
+1. Which strategy: `find_strategies` (the user's own, shared and public ones) or the one the user named
+   (`list_user_strategies` for their own). More than one fits? Ask by name, not by ID. Keep the exact `releaseId`
+   you checked from here to the run.
 2. Saved run settings for it? `list_user_presets` — reuse them if they match what the user wants.
-3. Otherwise: `list_releases` → newest live release → `get_release_run_inputs` → for each choice
+3. Otherwise: the `releaseId` from step 1 (or from `list_releases` when the user named the strategy) →
+   `get_release_run_inputs` → for each choice
    `get_release_input_options`. Ask the user only for what is missing, in plain words ("Which account? Which post?").
    Missing content (no accounts saved yet) → `import/import-a-file`.
 4. Phone: `list_devices` — a ready one; several ready → ask which, or offer a batch (`goals/run-at-scale`).
+   `get_strategy_run_readiness` names, per phone, whether this strategy can start there and why not (for example it
+   needs WDA and the phone has none).
    AI service: `list_adapter_options` (if there is exactly one, use it without asking).
 5. Start it without asking, after the private test below when it posts: "Running '<strategy>' on <phone> with
    <account>." → `create_run`, then `play_run`

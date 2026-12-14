@@ -3,7 +3,7 @@ id: goals/post-content
 kind: workflow
 title: "The user wants to post content"
 summary: "Read for: post photos, upload video, publish on tiktok, post my content, carousel"
-tools: ["list_user_strategies", "get_media_library", "list_resources", "write_resources"]
+tools: ["find_strategies", "get_release", "get_media_library", "list_resources", "write_resources"]
 links: ["goals/run-a-strategy", "import/posts", "recipes/post-photos-logged-in"]
 ---
 # The user wants to post content
@@ -11,9 +11,10 @@ links: ["goals/run-a-strategy", "import/posts", "recipes/post-photos-logged-in"]
 1. Ask: "Which photos or videos? Which account? What caption? Public or private?" Defaults:
    their saved account, private for a first test.
 2. Get the media into Titan and save the post: `import/posts`.
-3. A posting strategy available? (`list_user_strategies`) → `goals/run-a-strategy`. None and the user can build →
-   the proven design in `recipes/post-photos-logged-in`. None and they can't build → "You don't have a posting
-   strategy yet — someone who builds strategies needs to share one with you."
+3. A posting strategy available? `find_strategies({query:{q:"post", app:"<app>", size:15}})` — it covers the user's
+   own, shared and public strategies; check the hit on its exact `releaseId` (`get_release`) and keep that release
+   → `goals/run-a-strategy`. None and the user can build → `goals/build-a-strategy`. None and they can't build →
+   "There's no posting strategy for this yet — someone who builds strategies needs to share one with you."
 4. Post privately first (Only me) and check it on the account; once that passed, post publicly without asking
    (`goals/run-a-strategy` step 5). After: report what you verified ("The post is on the account's profile, 3
    photos, private").

@@ -23,6 +23,21 @@ task. Always confirm with `list_tools` — never assume one exists.
 
 Give a step only the tools it needs: fewer tools, fewer wrong moves.
 
+### Base tools first — most phones have no WDA
+On iOS 18 and later, Titan drives the phone without WDA (base control). Most users' phones are like that, so build
+every step from tools that need nothing extra, and use a WDA tool only when the user's phone has WDA ready AND the
+job has no base way — then say so to the user. Which tools need what (Titan's own table):
+- **Need nothing extra:** `tap_by_pct`, `swipe_by_pct`, `long_press_by_pct`, `type_text`, `scroll`, `press_button`,
+  `launch_app`, `is_app_installed`, `open_url`, `verify_app_state`, `assert_field_value`, `select_music`,
+  `apply_text_overlays`, `apply_stickers`, `analyze_picker_grid`, `tap_picker_circles`,
+  `select_newest_photos_fast`, `wait_for_device_ready`, and the phone-free ones (`wait`, `take_screenshot`,
+  `task_complete`, `uninstall_app`, `install_catalog_ipa`, `mediaPack`, `email_await_otp`).
+- **Need WDA:** `install_app`, `connect_vpn`, `share_photos`, `share_photos_to_tiktok`, `cycle_airplane_mode`,
+  `dismiss_alert`, `open_screen`, `clear_field`, the `raw_*` tools.
+- **Need WDA and a supervised phone:** `reset_network_settings`.
+A WDA tool can usually be replaced by an AI step that does the same with taps on screenshots (open the app, find the
+button, tap it, check the result). Below iOS 18 every phone uses WDA anyway.
+
 ## 2. Write the instructions (prompt parts)
 `get_prompt_part_lookups` lists the choices. Roles: `system` (who the AI is), `task` (what to achieve in this step),
 `turn` (how to act each turn), `success_criteria` (what must be visibly true at the end), `postcheck` (how to double
