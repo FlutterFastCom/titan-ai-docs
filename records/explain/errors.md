@@ -59,8 +59,8 @@ the code to the user; say the plain meaning and do the fix.
 | `payload_too_large` | — | send fewer items per batch |
 | `user_proxy_dead` | "That proxy doesn't answer." | ask them to check it or pick another |
 | `strategy_presentation_incomplete` (409, releasing) | (nothing — your own step) | the strategy page is not filled: each `error.issues` entry `missing_field` names one empty field (`description`, `fullDescription`, `estimatedMinutes`). Fill exactly those with `update_strategy_metadata` (`build/4-make-it-live`; English only), then send the SAME request again — same `strategyVersionId`, or the same fix-suggestion accept |
-| `strategy_full_description_incomplete`, `strategy_full_description_too_long` (saving) | (nothing — your own step) | the full description at `/fullDescription/en` is blank or too long (at most 50,000 characters): write or shorten the English text and save again |
-| `strategy_step_card_incomplete` (saving step cards) | (nothing — your own step) | a step card's English summary is blank: `error.issues` points at `/cards/{i}/text/en/summary`; write that summary and save the cards again |
+| `strategy_full_description_incomplete`, `strategy_full_description_too_long` (400, saving) | (nothing — your own step) | the full description at `/fullDescription/en` is blank or too long (at most 50,000 characters): write or shorten the English text and save again |
+| `strategy_step_card_incomplete` (400, saving step cards) | (nothing — your own step) | a step card's English summary is blank: `error.issues` points at `/cards/{i}/text/en/summary`; write that summary and save the cards again |
 | `strategy_tool_set_recapture_required` (409, saving, releasing or copying) | (nothing — your own step) | a step's tool set was sealed before Titan knew one of its tools, so that tool is unusable; `error.issues` names the step, the tool set version and the tool(s). Make a fresh version of that tool set with the same tools (`create_tool_set_version`), a new prompt composition version pointing at it, put the new `promptVersionId` on that step, then save and release again (`build/2-ai-steps`) |
 
 ## More codes, by area
