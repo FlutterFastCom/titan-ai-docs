@@ -58,7 +58,7 @@ Say it in 2–4 plain lines, naming what you reuse and what you build: "TikTok p
 For Instagram I'll reuse the Photos step and build the missing part: posting from Instagram's editor. Sound right?"
 If the design you build from is UNPROVEN, say so plainly: "This combination hasn't been tested end to end yet — I'll
 test it on one phone first."
-After the test passes, put it into the recommended library yourself (`build/8-enter-the-library`).
+After the test passes, an install or uninstall strategy goes into the recommended library (`build/8-enter-the-library`); nothing else is submitted.
 
 ## 4. Build, test, report
 `build/index` step by step, silently, with base phone tools first (`build/2-ai-steps`). Test on ONE phone; when
