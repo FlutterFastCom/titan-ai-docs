@@ -1,57 +1,68 @@
 ---
 id: build/tag-a-strategy
 kind: workflow
-title: "Tag a strategy — you do it every time you touch one"
-summary: "Read for: tag strategy, retag, app chip missing, no tags, strategy has no app, after release, after change"
+title: "Tag or retag a release — say what it delivers"
+summary: "Read for: tag strategy, retag, app chip missing, no tags, wrong tags, after release, after change, user asks to retag"
 tools: ["get_strategy_overview", "find_strategies", "set_release_tags"]
 links: ["build/4-make-it-live", "build/7-improve-it"]
 ---
-# Tag a strategy — you do it every time you touch one
+# Tag or retag a release — say what it delivers
 
-Tags (apps, actions, platform, interface languages) are how the Strategies page shows the app chip and how
-`find_strategies` filters. Nobody else sets them: you do, without asking, and you never leave a strategy you touched
-untagged or wrongly tagged.
+Tags tell search what a release DELIVERS. You set them, without asking: after every release you make, when the user
+asks, and when you notice a release you work with has none. A wrong tag hides a good strategy or offers a broken one,
+so tag from what the steps really do, never from the name.
 
-## When — stop and run this page
-- **You created a strategy**: right after its first `create_release`.
-- **You changed a strategy**: right after every new `create_release` (a fix, a new step, a new app, a new tool).
-  A new release copies the tags of the previous release; they may no longer fit what the steps now do.
-- **The user asks** to tag or re-tag a strategy, or says its app chip is missing or wrong.
-- **You notice** a strategy you are working with has no tags (`find_strategies` shows `tags: null`).
-Do it for every called sub-strategy you released too.
+## 1. Read what the release really does
+`get_strategy_overview({path:{strategy_id}})`: each step's prompt text, the start app, the called strategies and
+their exact releases. Ask yourself: at the END of a successful run, what is true that was not true before?
 
-## 1. Read what the strategy really does
-`get_strategy_overview({path:{strategy_id}})`: the steps, each step's prompt text, the start app (`startState`) and the
-called strategies. Judge from the steps, not from the name.
+## 2. Write 1–4 outcome clauses (the first is the main job)
+A clause is `{service, action, surface, format?, audience?}`:
+- `service` — the catalog app where the result lands (`TikTok`, `Instagram`, `YouTube`, `X`, `Threads`, `OnlyFans`…),
+  or `iphone` for the phone itself (network, VPN, settings, the photo library).
+- `action` — what it COMPLETES: publish, schedule, delete_post · watch_feed, like, comment, reply,
+  moderate_comment, follow, unfollow, repost, quote_repost, send_message, save_bookmark, add_to_collection ·
+  read_stats, read_inbox · sign_up, log_in, log_out, clear_saved_login, retrieve_code, enter_code, edit_profile,
+  set_privacy, switch_account, list_accounts, check_account, recover_account, delete_account · install_app,
+  uninstall_app, update_app, open_screen · import_media, handoff_media, select_media, edit_media, delete_media ·
+  connect_vpn, disconnect_vpn, reset_network, toggle_airplane, check_network, restart_phone, set_setting.
+- `surface` — where on the service: post, reel, short, story, highlight, live, draft, feed, comment, dm, profile,
+  account, account_status, analytics, shop, app, app_editor, photos_library, network, vpn, proxy, language,
+  photo_sync, verification.
+- `format` (only when it carries a payload): video, photo, carousel (ONE post with several items), text, audio, link.
+- `audience` (only when delivery depends on it): public, only_me, unlisted, restricted, close_friends, paywalled.
 
-## 2. Work out the four values
-- `apps` (1–5): every app the steps open, check, install, remove or post into, by its Titan catalog name
-  (for example `TikTok`, `Instagram`, `ExpressVPN`, `Settings`, `Photos`), including the apps of called strategies
-  and the apps the AI reaches by taps: picking photos → `Photos`; installing → `App Store`; changing a phone
-  setting → `Settings`.
-- `actions` (1–4), what the user gets, from: `post_video`, `post_photo`, `post_story`, `log_in`, `sign_up`,
-  `warm_up`, `engage`, `edit_profile`, `check_account`, `read_code`, `set_up_network`, `other`.
-  Examples: an upload that also sets the bio → `edit_profile`, `post_photo`, `post_video`; a login → `log_in`;
-  a VPN connect or network reset → `set_up_network`; sign-out, install or cleanup → `other`.
-- `platform`: the one app where the result lands (the social app it posts to or logs into), else `other`, or `none`
-  for a phone-only strategy (Settings, Photos).
-- `interfaceLanguages` (1–5): only the app languages a successful run has PROVEN. A language counts once a run of
-  this release succeeded on a phone whose app was set to it. Tested only on English phones → `["en"]`. Never `any`:
-  search treats `any` as "works in every language", so one wrong `any` sends a Russian user a strategy that fails
-  on their phone.
+Rules:
+- The action is the result at the end. Logging in halfway through a posting job is not this release's action —
+  unless the release promises and checks the signed-in state too.
+- A Reel, a Short, a Story are SURFACES: `instagram · publish · reel · video`, never a new word.
+- Install / uninstall: service = the app, surface `app`, nothing else (`TikTok · install_app · app`).
+- A part that hands photos to an app's editor is `handoff_media · app_editor`, not publish.
+- "Warm-up" is not a value: tag what it does (`TikTok · watch_feed · feed`, `TikTok · like · feed`).
+- Nothing fits? Use the closest clause that is TRUE and describe the rest in the description; never stretch a value.
 
-## 3. Compare with what it has now
-`find_strategies({query:{q:"<the strategy's name>"}})` → the item with this `strategyId` → its `releaseId` and `tags`.
-- Same as yours → done.
-- `tags: null`, copied tags that no longer fit, or the user asked → step 4.
+| the release… | clauses |
+|---|---|
+| posts a private TikTok video | `TikTok · publish · post · video · only_me` |
+| publishes an Instagram Reel | `Instagram · publish · reel · video` |
+| sends a DM on OnlyFans to a list | `OnlyFans · send_message · dm` |
+| hands Photos media to TikTok's editor | `TikTok · handoff_media · app_editor` |
+| connects the VPN | `iphone · connect_vpn · vpn` |
+| resets network settings | `iphone · reset_network · network` |
+| installs TikTok | `TikTok · install_app · app` |
+
+## 3. Apps (1–5) and interface languages (0–5)
+- `apps`: every app the steps open or operate, by catalog name — including apps reached by taps (picking photos →
+  `Photos`; installing → `App Store`; a setting → `Settings`) and the apps of called releases.
+- `interfaceLanguages`: only languages a successful run of THIS release PROVED (the app was in that language on the
+  phone). Only English phones tested → `["en"]`. Not tested at all → `[]` (unknown). There is no `any`.
 
 ## 4. Set them
-`set_release_tags({path:{strategy_id, release_id}, body:{apps, actions, platform, interfaceLanguages}})` on the
-current `releaseId`. A refusal names the field and the values it expects: fix that field and send again.
-The call replaces whatever tags the release has (copied or set before), at any time; the same tags again change
-nothing. So a wrong tag or a user's re-tag request is fixed at once on the current release — never make a new release
-only to change tags.
+`set_release_tags({path:{strategy_id, release_id}, body:{outcomes, apps, interfaceLanguages}})` on the exact release.
+It replaces the release's tags at any time — never make a new release only to change tags. A refusal lists issues
+with the field that is wrong (for example `/outcomes/0/surface`): fix exactly those and send again. Old-style
+`actions` / `platform` bodies are refused.
 
-## 5. Check and say it
-Read `find_strategies` again and confirm the new `tags`. Tell the user one plain line, for example
-"Tagged it as Instagram · posting photos and videos." Never show the field names.
+## 5. Read back and say it
+`find_strategies` → this `releaseId` → confirm `tags`. Tell the user one plain line ("Tagged as: publishes a private
+TikTok video"). Never show field names.
