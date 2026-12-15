@@ -11,7 +11,7 @@ links: ["goals/run-a-strategy", "import/posts", "recipes/post-photos-logged-in"]
 1. Ask: "Which photos or videos? Which account? What caption? Public or private?" Defaults:
    their saved account, private for a first test.
 2. Get the media into Titan and save the post: `import/posts`.
-3. A posting strategy available? `find_strategies({query:{service:"<app>", action:"publish", surface:"post", size:15}})` (surface `reel`, `short` or `story` when that is what they post) and, because older strategies may have no outcome tags yet, `find_strategies({query:{q:"post", app:"<app>", size:15}})` — it covers the user's
+3. A posting strategy available? `find_strategies({query:{service:"<app>", action:"publish", surface:"post", size:15}})` (surface `reel`, `short` or `story` when that is what they post) and, because older strategies may have no outcome tags yet, `find_strategies({query:{q:"post <app>", size:15}})` (no `app` filter: it matches tagged apps only) — it covers the user's
    own, shared and public strategies; check the hit on its exact `releaseId` (`get_release`) and keep that release
    → `goals/run-a-strategy`. None and the user can build → `goals/build-a-strategy`. None and they can't build →
    "There's no posting strategy for this yet — someone who builds strategies needs to share one with you."

@@ -23,8 +23,9 @@ Ask follow-ups only for what the chosen design needs.
 Strategies already in Titan — yours, shared with the user, and public ones — are the first choice. Search them:
 1. The whole job, two searches: (a) by tags — `find_strategies({query:{service:"<app or iphone>",
    action:"<action>", surface:"<surface>", size:15}})`, the same words as tags (`build/tag-a-strategy`), matched
-   within one outcome; (b) by words — `find_strategies({query:{q:"<the result in plain words>", app:"<app>",
-   size:15}})`. Do both: many older strategies have no outcome tags yet and only (b) finds them. Nothing fits?
+   within one outcome; (b) by words, with NO `app` filter — `find_strategies({query:{q:"<the app and the result in plain words>",
+   size:15}})`. Do both: many older strategies have no outcome tags yet and only (b) finds them; the `app` filter
+   matches tagged apps only, so it would hide them. Nothing fits?
    Drop one filter and search again.
 2. Each big part of the job the whole-job search did not cover (log in, get the media onto the phone, post): one
    search per part, same way.
