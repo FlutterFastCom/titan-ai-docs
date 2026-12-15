@@ -32,6 +32,16 @@ A clause is `{service, action, surface, format?, audience?}`:
 - `format` (only when it carries a payload): video, photo, carousel (ONE post with several items), text, audio, link.
 - `audience` (only when delivery depends on it): public, only_me, unlisted, restricted, close_friends, paywalled.
 
+Which clauses, in which order (fixed, so the same steps always get the same tags):
+1. First: the main job, the deliverable the user asked for.
+2. Then only what is still true when the run ends: the net change from start to end. Something done and undone later
+   is not a clause (a login wiped by an uninstall, an install followed by an uninstall). A restart is never a clause
+   unless it IS the job.
+3. Order after the first, fixed: account state (signed in or out at the end, profile edited, privacy set) → phone
+   state (network reset, VPN, airplane, setting) → app presence (installed or removed at the end) → media added or
+   removed.
+4. More than 4 → keep the first 4 in that order. Fewer is fine: never pad.
+
 Rules:
 - The action is the result at the end. Logging in halfway through a posting job is not this release's action —
   unless the release promises and checks the signed-in state too.
