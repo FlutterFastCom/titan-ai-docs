@@ -3,9 +3,9 @@ id: goals/build-a-strategy
 kind: workflow
 title: "The user wants a new strategy"
 summary: "Read for: create strategy, build automation, make my phone do, new strategy, improve strategy"
-tools: ["find_strategies", "get_release", "get_strategy_run_readiness", "create_strategy"]
+tools: ["find_recommended_strategies", "find_strategies", "get_release", "get_strategy_run_readiness", "create_strategy"]
 codes: ["strategy_authoring_disabled"]
-links: ["build/7-improve-it", "build/index", "build/2-ai-steps", "build/tag-a-strategy", "recipes/index", "goals/run-a-strategy"]
+links: ["build/7-improve-it", "build/index", "build/2-ai-steps", "build/tag-a-strategy", "recipes/index", "goals/run-a-strategy", "build/8-enter-the-library"]
 ---
 # The user wants a new strategy
 
@@ -20,7 +20,9 @@ exists, propose, build only what is missing.
 Ask follow-ups only for what the chosen design needs.
 
 ## 2. Search before you build (always, before any recipe or step)
-Strategies already in Titan — yours, shared with the user, and public ones — are the first choice.
+Strategies already in Titan — yours, shared with the user, and public ones — are the first choice, and the
+recommended library (proven releases) comes before everything: `find_recommended_strategies` with the same filters
+as below. Then the wider search:
 1. The whole job, two searches: (a) by tags — `find_strategies({query:{service:"<app or iphone>",
    action:"<action>", surface:"<surface>", size:15}})`, the same words as tags (`build/tag-a-strategy`), matched
    within one outcome; (b) by words — `find_strategies({query:{q:"<the result in plain words>", app:"<app>",
@@ -42,6 +44,7 @@ Say it in 2–4 plain lines, naming what you reuse and what you build: "TikTok p
 For Instagram I'll reuse the Photos step and build the missing part: posting from Instagram's editor. Sound right?"
 If the design you build from is UNPROVEN, say so plainly: "This combination hasn't been tested end to end yet — I'll
 test it on one phone first."
+After the test passes, put it into the recommended library yourself (`build/8-enter-the-library`).
 
 ## 4. Build, test, report
 `build/index` step by step, silently, with base phone tools first (`build/2-ai-steps`). Test on ONE phone; when

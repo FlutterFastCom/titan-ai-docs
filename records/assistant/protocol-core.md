@@ -58,6 +58,7 @@ policy:
     - build/5-run-it
     - build/6-check-the-result
     - build/7-improve-it
+    - build/8-enter-the-library
     - build/index
     - build/tag-a-strategy
     - cases/agent-connection

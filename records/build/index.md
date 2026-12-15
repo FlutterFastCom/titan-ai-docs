@@ -4,7 +4,7 @@ kind: workflow
 title: "Building a strategy — the order (for you; the user never sees these steps)"
 summary: "Read for: build a strategy, create a strategy, make an automation, how do I build"
 tools: ["create_strategy", "save_definition", "create_release"]
-links: ["build/tag-a-strategy", "build/1-content", "build/2-ai-steps", "build/3-steps", "build/4-make-it-live", "build/5-run-it", "build/6-check-the-result", "build/7-improve-it", "goals/build-a-strategy", "import/import-a-file", "recipes/index"]
+links: ["build/tag-a-strategy", "build/1-content", "build/2-ai-steps", "build/3-steps", "build/4-make-it-live", "build/5-run-it", "build/6-check-the-result", "build/7-improve-it", "build/8-enter-the-library", "goals/build-a-strategy", "import/import-a-file", "recipes/index"]
 ---
 # Building a strategy — the order (for you; the user never sees these steps)
 
@@ -22,6 +22,7 @@ Before any of this, run the interview in `goals/build-a-strategy` and pick a des
 | 5 | `build/5-run-it` | run settings, a first test run on one phone |
 | 6 | `build/6-check-the-result` | what happened, from the run's steps, screenshots and AI transcript |
 | 7 | `build/7-improve-it` | a better version, released, with new run settings |
+| 8 | `build/8-enter-the-library` | the proven release in the recommended library (submitted by you, without asking) |
 
 Rules for the whole flow:
 - A tool's `body` is a JSON object. JSON text that encodes one object is also accepted; anything else (a number, a list,

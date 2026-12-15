@@ -45,7 +45,9 @@ If you cannot make images, say so plainly and continue without a cover.
 
 ## Release
 1. Release every called sub-strategy first (each exact called version needs its own live release).
-2. `create_release({path:{strategy_id}, body:{strategyVersionId:<versionId from the save>}})` → `releaseId`.
+2. `create_release({path:{strategy_id}, body:{strategyVersionId:<versionId from the save>, outcomeClaims:[…]}})` →
+   `releaseId`. `outcomeClaims` = what a run of this release changes, in tag clauses (`build/8-enter-the-library`);
+   without them the release can never enter the recommended library.
 3. Tag it now: run page `build/tag-a-strategy` (you do this after every release, without asking).
 4. If other strategies should be able to call this one: `set_reusable({path:{strategy_id}, body:{releaseId, reusable:true}})`.
 
