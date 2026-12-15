@@ -39,6 +39,10 @@ as below. Then the wider search:
    design from `recipes/index`.
 Keep the exact `releaseId` of what you chose all the way to the run; never switch to "the newest release" later.
 
+**Signing in.** Build or reuse a log-in part only when it signs in fully on its own (saved account plus an email-code
+rule, like the TikTok log-in strategy). Otherwise the strategy assumes the app is already signed in: say so in its
+description, and never build a step that stops for a person to finish signing in.
+
 ## 3. Propose
 Say it in 2–4 plain lines, naming what you reuse and what you build: "TikTok posting already exists — I'll use it.
 For Instagram I'll reuse the Photos step and build the missing part: posting from Instagram's editor. Sound right?"
