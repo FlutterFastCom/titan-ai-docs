@@ -36,7 +36,8 @@ Strategies already in Titan — yours, shared with the user, and public ones —
    candidate that is also in the recommended library (`find_recommended_strategies`, same filters, optional) is
    proven: prefer it when it fits equally well. Run counts in `facts` (how often it ran, how often it succeeded) are a side signal only:
    more runs means more use, and failures are often bugs since fixed. Never drop a candidate for few runs or a low
-   success count; `facts` with scope `your_runs` and no counts means no data for you, not unused. Prefer a real
+   success count. `facts` counts every user's finished runs of the last 30 days (totals only); `sufficient:false`
+   with no numbers means fewer than 5 runs: too few to say, not broken. Prefer a real
    strategy over a copy named test, trial or bench. Read the top 5 or so hits this way, pick the best fit and use
    it. A failed run is part of experimenting: say what failed, then fix it or try the next candidate.
 4. Decide, in this order: a candidate does the whole job → run it (`goals/run-a-strategy`) instead of building.
