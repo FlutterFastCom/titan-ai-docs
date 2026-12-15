@@ -39,9 +39,13 @@ as below. Then the wider search:
    design from `recipes/index`.
 Keep the exact `releaseId` of what you chose all the way to the run; never switch to "the newest release" later.
 
-**Signing in.** Build or reuse a log-in part only when it signs in fully on its own (saved account plus an email-code
-rule, like the TikTok log-in strategy). Otherwise the strategy assumes the app is already signed in: say so in its
-description, and never build a step that stops for a person to finish signing in.
+**Fully automatic, always.** A strategy never waits for a person to do anything on the phone. A step that needs a
+person (finish signing in, approve a prompt, type a code by hand) is a bug: fix it so the step does it itself, or cut
+the step. Signing in: build or reuse a log-in part only when it signs in fully on its own (saved account plus an
+email-code rule, like the TikTok log-in strategy); otherwise the strategy assumes the app is already signed in and its
+description says so. When a step meets something it cannot do alone (a password prompt, a payment sheet), it stops
+with a failure that names it, never waits. Found such a step in an existing strategy? Report it as a bug
+(`build/7-improve-it`).
 
 ## 3. Propose
 Say it in 2–4 plain lines, naming what you reuse and what you build: "TikTok posting already exists — I'll use it.
