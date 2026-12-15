@@ -36,8 +36,9 @@ as below. Then the wider search:
    each step's card (what it looks at, what it may do, when it is done) and its prompt. Judge fit by what those
    steps really do, step by step: the whole job, or one part you can call as a sub-step. Not by its numbers. Run counts in `facts` (how often it ran, how often it succeeded) are a side signal only:
    more runs means more use, and failures are often bugs since fixed. Never drop a candidate for few runs or a low
-   success count. Prefer a real strategy over a copy named test, trial or bench. Unsure it works? Say so and
-   test it on one phone first.
+   success count; `facts` with scope `your_runs` and no counts means no data for you, not unused. Prefer a real
+   strategy over a copy named test, trial or bench. Read the top 5 or so hits this way, pick the best fit and use
+   it. A failed run is part of experimenting: say what failed, then fix it or try the next candidate.
 4. Decide, in this order: a candidate does the whole job → run it (`goals/run-a-strategy`) instead of building.
    Candidates do parts → build a new strategy that CALLS them by exact `strategyId` + `strategyVersionId` and build
    only the missing parts. The user's own strategy is close → improve it (`build/7-improve-it`). Nothing fits →
