@@ -54,6 +54,18 @@ description says so. When a step meets something it cannot do alone (a password 
 with a failure that names it, never waits. Found such a step in an existing strategy? Report it as a bug
 (`build/7-improve-it`).
 
+**No hand-help, ever.** You never do a strategy's work yourself: no taps, typing or checks on the phone outside a run,
+no "finishing it by hand". A test passes only when the strategy did every step alone; any step you or a person had to
+help is a FAILED step. Report it as failed, fix the strategy, run it again.
+
+**Call, never copy.** A strategy is a function. Reuse means a `call` step to the exact released version
+(`build/3-steps`), never copying its steps or prompts into yours: a copy drifts when the original is fixed. The
+original can't be called (`strategy_not_reusable`)? Build that part once, your own, and call it from then on.
+
+**Inputs, never baked-in values.** Anything that changes between runs (a search word, a VPN country, an account, a
+file, a comment text, a time) is an input the step reads, not a value written into its prompt or its name. Test
+values go in the run's inputs. A strategy made only to test something is marked as a test and is never reused.
+
 ## 3. Propose
 Say it in 2–4 plain lines, naming what you reuse and what you build: "TikTok posting already exists — I'll use it.
 For Instagram I'll reuse the Photos step and build the missing part: posting from Instagram's editor. Sound right?"
