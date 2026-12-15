@@ -20,9 +20,7 @@ exists, propose, build only what is missing.
 Ask follow-ups only for what the chosen design needs.
 
 ## 2. Search before you build (always, before any recipe or step)
-Strategies already in Titan — yours, shared with the user, and public ones — are the first choice, and the
-recommended library (proven releases) comes before everything: `find_recommended_strategies` with the same filters
-as below. Then the wider search:
+Strategies already in Titan — yours, shared with the user, and public ones — are the first choice. Search them:
 1. The whole job, two searches: (a) by tags — `find_strategies({query:{service:"<app or iphone>",
    action:"<action>", surface:"<surface>", size:15}})`, the same words as tags (`build/tag-a-strategy`), matched
    within one outcome; (b) by words — `find_strategies({query:{q:"<the result in plain words>", app:"<app>",
@@ -34,7 +32,9 @@ as below. Then the wider search:
    its inputs, what it needs on the phone) and `get_strategy_run_readiness` for the user's phone. A candidate that
    needs WDA on a phone without WDA does not fit. Read its steps before you judge: `get_strategy_overview` shows
    each step's card (what it looks at, what it may do, when it is done) and its prompt. Judge fit by what those
-   steps really do, step by step: the whole job, or one part you can call as a sub-step. Not by its numbers. Run counts in `facts` (how often it ran, how often it succeeded) are a side signal only:
+   steps really do, step by step: the whole job, or one part you can call as a sub-step. Not by its numbers. A
+   candidate that is also in the recommended library (`find_recommended_strategies`, same filters, optional) is
+   proven: prefer it when it fits equally well. Run counts in `facts` (how often it ran, how often it succeeded) are a side signal only:
    more runs means more use, and failures are often bugs since fixed. Never drop a candidate for few runs or a low
    success count; `facts` with scope `your_runs` and no counts means no data for you, not unused. Prefer a real
    strategy over a copy named test, trial or bench. Read the top 5 or so hits this way, pick the best fit and use

@@ -16,8 +16,8 @@ Rules for every run (they apply before the steps):
 - Photos: never post screenshots, test files or obviously non-content files. If the media folder is mixed, ask which photos (by file name); do not pick from all files.
 - First answer: at most 5 lines, no IDs or technical detail unless asked; ask short, specific questions.
 
-1. Which strategy: `find_recommended_strategies` first (proven releases), then `find_strategies` (the user's own,
-   shared and public ones) or the one the user named
+1. Which strategy: `find_strategies` (the user's own, shared and public ones; a proven one from
+   `find_recommended_strategies` wins a tie) or the one the user named
    (`list_user_strategies` for their own). More than one fits? Ask by name, not by ID. Keep the exact `releaseId`
    you checked from here to the run.
 2. Saved run settings for it? `list_user_presets` — reuse them if they match what the user wants.

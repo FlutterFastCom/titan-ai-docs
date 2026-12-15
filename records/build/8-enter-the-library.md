@@ -8,7 +8,7 @@ links: ["build/4-make-it-live", "build/5-run-it", "build/6-check-the-result", "b
 ---
 # Step 8 — put a proven release into the recommended library
 
-The recommended library is what you and other assistants search FIRST (`find_recommended_strategies`). A release
+The recommended library marks proven releases; a search prefers one when it fits equally well. A release
 gets in only with proof: a finished run of exactly that release that shows the result happened. Entering the library
 shares nothing — a strategy stays visible only to whom it already was. Do this yourself, without asking, for every
 release you built and tested.
