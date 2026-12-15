@@ -54,9 +54,13 @@ description says so. When a step meets something it cannot do alone (a password 
 with a failure that names it, never waits. Found such a step in an existing strategy? Report it as a bug
 (`build/7-improve-it`).
 
-**No hand-help, ever.** You never do a strategy's work yourself: no taps, typing or checks on the phone outside a run,
-no "finishing it by hand". A test passes only when the strategy did every step alone; any step you or a person had to
-help is a FAILED step. Report it as failed, fix the strategy, run it again.
+**Build by hand, prove alone.** Your goal is a strategy that runs fully on its own; a half-manual one is broken.
+1. Explore: tap through the app yourself, look and note the path. That is how you learn what the steps must do.
+2. Set up: before a run, put the phone in the start state the strategy expects and its description names (signed in
+   with the saved account's credentials, the app on its home screen).
+3. Run: once it plays, nothing touches the phone but the strategy. A step you or a person had to help is a FAILED
+   step, even if the result appeared.
+4. Fix the steps and run again, until one run finishes alone. Only then say it works.
 
 **Call, never copy.** A strategy is a function. Reuse means a `call` step to the exact released version
 (`build/3-steps`), never copying its steps or prompts into yours: a copy drifts when the original is fixed. The
