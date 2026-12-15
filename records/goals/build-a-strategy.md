@@ -22,7 +22,7 @@ Ask follow-ups only for what the chosen design needs.
 ## 2. Search before you build (always, before any recipe or step)
 Strategies already in Titan — yours, shared with the user, and public ones — are the first choice. Search them:
 1. The whole job, two searches: (a) by tags — `find_strategies({query:{service:"<app or iphone>",
-   action:"<action>", surface:"<surface>", size:15}})`, the same words as tags (`build/tag-a-strategy`), matched
+   action:"<action>", surface:"<surface>", size:15}})`, the same words as tags (`get_tag_vocabulary`, `build/tag-a-strategy`), matched
    within one outcome; (b) by words, with NO `app` filter — `find_strategies({query:{q:"<the app and the result in plain words>",
    size:15}})`. Do both: many older strategies have no outcome tags yet and only (b) finds them; the `app` filter
    matches tagged apps only, so it would hide them. Nothing fits?

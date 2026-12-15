@@ -3,7 +3,7 @@ id: build/tag-a-strategy
 kind: workflow
 title: "Tag or retag a release — say what it delivers"
 summary: "Read for: tag strategy, retag, app chip missing, no tags, wrong tags, after release, after change, user asks to retag"
-tools: ["get_strategy_overview", "find_strategies", "set_release_tags"]
+tools: ["get_strategy_overview", "find_strategies", "set_release_tags", "get_tag_vocabulary"]
 links: ["build/4-make-it-live", "build/7-improve-it"]
 ---
 # Tag or retag a release — say what it delivers
@@ -18,18 +18,13 @@ their exact releases. Ask yourself: at the END of a successful run, what is true
 
 ## 2. Write the outcome clauses: every action the strategy does (the first is the main job)
 A clause is `{service, action, surface, format?, audience?}`:
+The allowed words come from the server: call `get_tag_vocabulary` before you write tags. It lists every action,
+surface, format and audience and the clause cap, from the same list the server checks against. Never use a word it
+does not list.
 - `service` — the catalog app where the result lands (`TikTok`, `Instagram`, `YouTube`, `X`, `Threads`, `OnlyFans`…),
   or `iphone` for the phone itself (network, VPN, settings, the photo library).
-- `action` — what it COMPLETES: publish, schedule, delete_post · watch_feed, like, comment, reply,
-  moderate_comment, follow, unfollow, repost, quote_repost, send_message, save_bookmark, add_to_collection ·
-  read_stats, read_inbox · sign_up, log_in, log_out, clear_saved_login, retrieve_code, enter_code, edit_profile,
-  set_privacy, switch_account, list_accounts, check_account, recover_account, delete_account · install_app,
-  uninstall_app, update_app, open_screen · import_media, handoff_media, select_media, edit_media, delete_media ·
-  connect_vpn, disconnect_vpn, reset_network, toggle_airplane, check_network, restart_phone, set_setting ·
-  search, create_group, pin, react, forward.
-- `surface` — where on the service: post, reel, short, story, highlight, live, draft, feed, comment, dm, profile,
-  account, account_status, analytics, shop, app, app_editor, photos_library, network, vpn, proxy, language,
-  photo_sync, verification.
+- `action` — what the step COMPLETES (publish, like, log_in, install_app, connect_vpn, search, …).
+- `surface` — where on the service (post, reel, feed, dm, account, app, network, vpn, phone, …).
 - `format` (only when it carries a payload): video, photo, carousel (ONE post with several items), text, audio, link.
 - `audience` (only when delivery depends on it): public, only_me, unlisted, restricted, close_friends, paywalled.
 
@@ -39,7 +34,8 @@ Which clauses, in which order (fixed, so the same steps always get the same tags
    includes actions undone later (log in before an uninstall, an install, a restart). The same clause appears once,
    at its first place. Pure navigation (opening an app or a screen on the way) is not an action.
 3. The tags describe the whole strategy, so two strategies that differ by one step differ in tags.
-4. The server caps the number of clauses (today 4): above the cap, keep the main job and the next ones in step order.
+4. The cap is in `get_tag_vocabulary` (24 today). More actions than the cap: keep the main job and the next ones in
+   step order, and say in the full description that the tags list only the first ones.
 
 Rules:
 - A Reel, a Short, a Story are SURFACES: `instagram · publish · reel · video`, never a new word.
