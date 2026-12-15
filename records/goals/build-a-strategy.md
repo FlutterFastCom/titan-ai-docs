@@ -32,8 +32,9 @@ as below. Then the wider search:
    search per part, same way.
 3. Check each candidate on its EXACT release (the `releaseId` the search returned): `get_release` (what it does,
    its inputs, what it needs on the phone) and `get_strategy_run_readiness` for the user's phone. A candidate that
-   needs WDA on a phone without WDA does not fit. Judge fit by what it does (name, description, tags, inputs),
-   not by its numbers. Run counts in `facts` (how often it ran, how often it succeeded) are a side signal only:
+   needs WDA on a phone without WDA does not fit. Read its steps before you judge: `get_strategy_overview` shows
+   each step's card (what it looks at, what it may do, when it is done) and its prompt. Judge fit by what those
+   steps really do, step by step: the whole job, or one part you can call as a sub-step. Not by its numbers. Run counts in `facts` (how often it ran, how often it succeeded) are a side signal only:
    more runs means more use, and failures are often bugs since fixed. Never drop a candidate for few runs or a low
    success count. Prefer a real strategy over a copy named test, trial or bench. Unsure it works? Say so and
    test it on one phone first.
