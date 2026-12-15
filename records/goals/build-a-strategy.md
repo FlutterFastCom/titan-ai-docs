@@ -55,7 +55,8 @@ with a failure that names it, never waits. Found such a step in an existing stra
 (`build/7-improve-it`).
 
 **Build by hand, prove alone.** Your goal is a strategy that runs fully on its own; a half-manual one is broken.
-1. Explore: tap through the app yourself, look and note the path. That is how you learn what the steps must do.
+1. Explore: tap through the app yourself, look and note the path, or let the user show it (a screen recording or
+   screenshots of doing it once by hand). That is how you learn what the steps must do.
 2. Set up: before a run, put the phone in the start state the strategy expects and its description names (signed in
    with the saved account's credentials, the app on its home screen).
 3. Run: once it plays, nothing touches the phone but the strategy. A step you or a person had to help is a FAILED
