@@ -23,6 +23,7 @@ new version.
 A green run is not proof when the result was already there before the run. Start from the other state:
 - **Install / uninstall** (`install_app`, `uninstall_app`): Titan reads the phone's installed apps itself at the start
   and the end of the run. Install: the app must be ABSENT at the start. Uninstall: PRESENT at the start. Judged at once.
+  The run must be one nobody helped by hand, and a test strategy (`isTest`) never enters the library.
 - **Everything else** (posting, a media handoff, VPN, settings): there is no library entry for these. Do not submit
   them; the strategy stays findable by search like any other. Public or destructive results need the owner's separate OK.
 
