@@ -70,7 +70,11 @@ original can't be called (`strategy_not_reusable`)? Build that part once, your o
 
 **Inputs, never baked-in values.** Anything that changes between runs (a search word, a VPN country, an account, a
 file, a comment text, a time) is an input the step reads, not a value written into its prompt or its name. Test
-values go in the run's inputs. A strategy made only to test something is marked as a test and is never reused.
+values go in the run's inputs. Before saving, `preview_definition` (same body as the save, saves nothing) shows a
+copied step and every `prompt_fixed_value` warning; the save returns the same warnings. Turn each flagged value into
+an input, or keep it only if it never changes (a button label, an app name). A strategy made only to test something
+gets `isTest: true` (on create, or in the metadata update): it is hidden from search, never enters the library and
+no other strategy can call it.
 
 ## 3. Propose
 Say it in 2–4 plain lines, naming what you reuse and what you build: "TikTok posting already exists — I'll use it.
