@@ -15,7 +15,7 @@ whether it already posted.
 ## Text writing
 | code | meaning | can you fix it | ask the user | only Titan |
 |---|---|---|---|---|
-| `text_generate_binding_missing` | the step's saved prompt is not properly attached to this run | own strategy: check the step and the run settings pick the saved prompt (`build/7-improve-it`), run again | shared strategy: "This needs a fix by the person who made the strategy." | — |
+| `text_generate_binding_missing` | the step's saved prompt is not properly attached to this run | own strategy: check the step and the run settings pick the saved prompt (`build/7-improve-it`), run again | shared strategy: fix your copy of its release (`goals/fix-a-failed-run` step 3) | — |
 | `text_generate_run_required` | text writing works only inside a real run and was called outside one | no | — | yes if it appears in a normal run |
 | `text_generate_prompt_not_found` | the saved prompt the step uses no longer exists | own strategy: pick an existing saved prompt in the step | "The text template this strategy uses was deleted. Which one should it use instead?" | — |
 | `text_generate_unavailable` | writing failed: the AI service did not answer or timed out, or its setup (service, proxy, length limit) could not be used | check the AI service (`list_adapters`) and the proxy (`probe_user_proxy`), then run again | if the service is broken: "Your AI service isn't answering. Please check its key or balance in Titan." | if the service is fine |
@@ -28,7 +28,7 @@ whether it already posted.
 | `picker_capture_failed` | Titan could not take a picture of the phone's photo picker | check the phone (`device_detail`), run again | "Keep the phone unlocked and awake while it picks photos." | — |
 | `picker_decode_failed` | the picture of the picker came back unreadable | run again | — | if it repeats |
 | `picker_state_unavailable` | Titan could not compare two pictures of the picker to tell whether it stopped moving | run again | — | if it repeats |
-| `picker_map_missing` | the run tried to tap photo numbers before the picker was scanned (a step-order problem) | no | shared strategy: "This needs a fix by the person who made the strategy." | — |
+| `picker_map_missing` | the run tried to tap photo numbers before the picker was scanned (a step-order problem) | no | shared strategy: fix your copy of its release (`goals/fix-a-failed-run` step 3) | — |
 | `picker_ids_missing` | none of the photo numbers it tried to tap exist in the last scan | run again | — | — |
 | `music_panel_unavailable` | Titan could not take a picture of the music panel, so it could not choose a sound | check the phone, run again | "Keep the phone unlocked and awake while it posts." | — |
 | `encoder_unavailable` | the PC Agent has not reported a working video converter for its current session, so videos cannot be prepared | read the ffmpeg row of `get_host_deps`; fix it with `host_deps_action` ffmpeg+install or, for Titan's packaged copy, per `devices/host-deps`; if the row is ok, restart the PC Agent yourself once (`devices/offline-or-flapping`, F6) and read again | nothing | if it still fails |

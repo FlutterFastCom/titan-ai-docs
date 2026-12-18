@@ -49,7 +49,7 @@ the code to the user; say the plain meaning and do the fix.
 | `run_queue_draft_incomplete` | "The batch isn't fully set up yet." | the refusal does not say what is missing: read the draft and its run settings, set the missing piece (often the AI service), read the draft again, then finalize |
 | `run_queue_limit_exceeded`, `run_queue_worker_cap_exceeded` | "That's more than one batch can hold." | split it or use fewer phones |
 | `run_queue_worker_device_unavailable` | "One of the phones isn't available." | drop it or fix it (`devices/index`) |
-| other `run_queue_*` with "changed" or "conflict" | — | something changed meanwhile: read the current state, then retry once |
+| other `run_queue_*` with "changed" or "conflict" | — | something changed meanwhile: read the current state, then follow that code's row (`explain/codes-batch-live`, `explain/codes-batch-drafts`) |
 
 ## Saving content
 | code | say | do |

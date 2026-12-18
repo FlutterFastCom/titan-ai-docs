@@ -9,8 +9,7 @@ links: ["devices/collect-logs", "import/accounts"]
 # Email-code and login-link codes inside a run
 
 These are what Titan's run AI got back while reading a mailbox for a login code or link. You see them in a run's steps
-(`list_user_run_steps`) and transcript (`read_run_transcript`, owned strategies only); you cannot call those tools
-yourself. Fix the cause, then run again. Never echo a mailbox password or code.
+(`list_user_run_steps`) and transcript (`read_run_transcript`, `build/6-check-the-result`). Fix the cause, then run again. Never echo a mailbox password or code.
 
 | code | meaning | can you fix it | ask the user | only Titan |
 |---|---|---|---|---|

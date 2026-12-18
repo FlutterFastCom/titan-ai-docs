@@ -16,5 +16,5 @@ from whichever account was already logged in.
 Run one single test run first, then the batch; check each post landed on the right account.
 
 ## Ask
-"Which accounts? One post each, or several? Same post for all or different ones? How long between accounts? Stop if one
-fails?"
+"Which accounts? One post each, or several? Same post for all or different ones?" A batch has no pause between runs and no stop after a
+failure (`goals/run-at-scale`); never offer either.

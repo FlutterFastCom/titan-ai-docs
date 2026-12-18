@@ -31,5 +31,5 @@ through OAuth — a password or app password for these providers is saved withou
 that needs the login code is refused with `invalid_resource_binding`. Do not create such a mailbox from a password.
 Tell the user: "Titan can't read Gmail / Outlook / Yahoo codes with a password. Titan support has to connect that
 inbox for you." Password (or app-password) sign-in works for the other providers (Mail.ru, Yandex, GMX, WEB.DE) and
-for a custom IMAP server. For those, ask: "Should Titan read the login codes from these email inboxes? Then I also
-need each inbox's password or app password."
+for a custom IMAP server. For those, say: "So Titan can read the login codes, I need each inbox's password or app
+password."

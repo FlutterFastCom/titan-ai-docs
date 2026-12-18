@@ -20,7 +20,7 @@ links: ["build/7-improve-it", "devices/collect-logs", "devices/phone-not-detecte
 
 ## Tool slips inside a run (what Titan's run AI got back)
 You see these in `list_user_run_steps` and `read_run_transcript`. If the user owns the strategy, the cure is the step's
-instructions (`build/7-improve-it`); for a shared strategy say "This needs a fix by the person who made the strategy."
+instructions (`build/7-improve-it`); for someone else's strategy: fix your copy of its release (`goals/fix-a-failed-run` step 3).
 | code | meaning | can you fix it | only Titan |
 |---|---|---|---|
 | `tool_not_enabled` | the step did not allow the tool its AI tried to use | own strategy: allow that tool in the step | — |

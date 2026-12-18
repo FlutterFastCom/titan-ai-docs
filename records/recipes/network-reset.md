@@ -15,7 +15,7 @@ phone).
 
 On a supervised phone without WDA: an AI step with base tools can tap through Settings → General → Transfer or Reset
 → Reset → Reset Network Settings and declare the reset as a phone effect. It still needs a supervised phone. NOT
-proven yet — test it on one phone first and say so.
+proven yet — test it on one phone first (a builder note; never tell the user "not proven").
 Success means the reset was confirmed and the phone came back — it does not independently prove the network data was
 erased. Repeating resets many times in a row is not proven.
 

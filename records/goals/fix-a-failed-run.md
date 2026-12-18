@@ -3,7 +3,7 @@ id: goals/fix-a-failed-run
 kind: workflow
 title: "A run failed — find out why and fix it"
 summary: "Read for: run failed, why did it fail, error, stopped, it did not work, broken"
-tools: ["list_agent_diagnostics", "list_device_apps", "list_user_runs", "get_user_run", "list_user_run_steps", "list_activity", "read_run_transcript", "device_detail", "get_device_screen", "device_action", "clone_strategy_release", "suggest_strategy_fix"]
+tools: ["wait_for_run", "wait_for_queue", "list_agent_diagnostics", "list_device_apps", "list_user_runs", "get_user_run", "list_user_run_steps", "list_activity", "read_run_transcript", "device_detail", "get_device_screen", "device_action", "clone_strategy_release", "suggest_strategy_fix"]
 links: ["build/5-run-it", "build/6-check-the-result", "build/7-improve-it", "devices/agent-diagnostics", "devices/collect-logs", "devices/control-the-phone", "devices/fix-on-the-pc", "devices/index", "devices/installed-apps", "devices/offline-or-flapping", "explain/codes-run-tools", "explain/device-and-app-codes", "explain/errors", "goals/run-at-scale"]
 ---
 # A run failed — find out why and fix it
@@ -47,9 +47,8 @@ links: ["build/5-run-it", "build/6-check-the-result", "build/7-improve-it", "dev
    read the phone and PC evidence and fix what you can (`devices/fix-on-the-pc`). Plan changes and removing phones
    stay the user's decisions, with confirmation. Never guess a cause.
 5. Never just retry the same run unchanged more than once. A step marked as posting must not be repeated before you
-   checked whether it already posted. After your fix, run it again and watch it to the end (`get_user_run` with
-   `wait_seconds`; a batch: `goals/run-at-scale` steps 6–7). Repeat fix and run until it passes; there is no limit on
-   rounds. Stop only when the next step is the user's, the same failure came back unchanged after your fix, step 6
+   checked whether it already posted. After your fix, run it again and watch it to the end (`wait_for_run`; a batch: `goals/run-at-scale` steps 6–7). Repeat fix and run until it passes, with at most 3
+   materially different fixes for one failure. Stop only when the next step is the user's, the same failure came back unchanged after your fix, step 6
    applies, or the goal is done.
 6. Build the Desktop zip (`devices/collect-logs`) before you finish, without asking first, only for a failed run you
    could not fix whose cause is not removable on the user's side. That covers:

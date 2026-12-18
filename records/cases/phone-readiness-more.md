@@ -112,7 +112,7 @@ You fix it:
 1. `get_device_screen` once; the cached thumbnail tools never show the screen now.
 2. `device_detail`: asleep or locked — `devices/phone-locked`; the link not ready — `cases/wda`.
 3. Retry only the read, after a few seconds.
-Ask a person when: the user wakes and unlocks the phone; repeated on a ready phone — the Desktop zip (`devices/collect-logs`).
+Ask a person when: the phone is confirmed locked or asleep (`devices/phone-locked`) — the user wakes and unlocks it; repeated on a ready phone — the Desktop zip (`devices/collect-logs`).
 
 ### PHN12 — The PC Agent refused a phone action, or its result was unusable
 Signal: the legacy route's top-level `path_not_allowed`, `result_too_large`, `unknown_op` or `device_not_ready`, or a phone action's generic `device_command_rejected`; `device_result_too_large`; `device_invalid_result`; cause `unknown_operation`.

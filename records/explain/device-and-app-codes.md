@@ -52,7 +52,7 @@ trusted observation; it has no evidence that the Trust question appeared on the 
 | `device_invalid_result` | the command receipt was invalid, or the device geometry was rejected before anything was done; the code alone does not show that an action ran | `get_device_screen` first, never resend blind | repeated on a ready phone: collect logs |
 | `device_wrong_state` | the phone is not ready for this; nothing was sent | `device_detail`, `devices/index` | — |
 | `device_command_rejected` | the action was refused, usually by the PC Agent; the backend can also produce it itself after a complete app list proves the requested app is absent | read `diagnostic.cause` and `stage` (below); `get_device_screen` | cause not listed: `list_agent_diagnostics` |
-| `device_vision_unavailable`, `device_vision_unmeasured`, `device_screen_unavailable` | no usable screen reading; read-only refusals, nothing was changed | wake and unlock the phone, retry only the read later | repeated on a ready phone: collect logs |
+| `device_vision_unavailable`, `device_vision_unmeasured`, `device_screen_unavailable` | no usable screen reading; read-only refusals, nothing was changed | look at the screen state first (`devices/phone-locked`): ask to unlock only when it is confirmed locked; retry only the read later | repeated on a ready phone: collect logs |
 
 ## Failure cause on a failed phone action (when a refusal or a run carries it)
 A refused phone action, and a failed run (`lastCommandFailure`), can carry a closed diagnosis: a **cause** and a

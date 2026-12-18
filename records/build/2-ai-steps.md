@@ -17,8 +17,7 @@ and one **prompt composition** that ties them together.
 (`list_tool_sets`, `get_tool_set_version`); otherwise `create_tool_set({body:{name, toolIds:[...]}})` (1–100 enabled tools,
 in order) and keep the returned tool-set version ID. Useful phone tools that exist today include: launching apps,
 typing text, waiting (max 10 s per call), waiting for an email login code, installing / uninstalling / checking an app,
-connecting ExpressVPN to a location (`connect_vpn`), resetting network settings (`reset_network_settings`), sharing the
-newest photos to TikTok (`share_photos_to_tiktok`), preparing post media, reading slide overlay text, and finishing a
+preparing post media, reading slide overlay text, and finishing a
 task. Always confirm with `list_tools` — never assume one exists.
 
 Give a step only the tools it needs: fewer tools, fewer wrong moves.

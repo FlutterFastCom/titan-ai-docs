@@ -65,7 +65,7 @@ it. After each fix read `get_host_deps` again. Two failed rounds on one problem:
 | `remediation_failed` | Titan's own install or start did not work | read `get_host_deps` again; then one `host_deps_action` for that row (only tunneld start or restart, pmd3, sidecar_deps or ffmpeg install; what each can do on Windows, macOS and Linux: `devices/host-deps`), or that row's terminal fix from its page or its `commands` in `get_host_deps`; then `devices/host-deps` |
 | `probe_failed` | the check itself failed | read the PC locally (F7), then the row's fix in `devices/host-deps` |
 | `pkexec_not_found` | the Linux administrator-prompt helper (`pkexec`) is not installed, so no prompt could be shown | use F5's Windows or macOS form, or `sudo -n`; otherwise the user runs the line you give them |
-| `denied` | the user refused the administrator prompt | say once what it was for and ask once whether to try again; no, or a second refusal: stop |
+| `denied` | the user refused the administrator prompt | say once what it was for and stop |
 | `manual_fallback`, `unsupported_on_host` | Titan cannot do this step on this computer | reinstall the PC Agent yourself with G1 (`devices/agent-update`); Linux: no installer is published — say so and stop |
 | `python_missing` | Python is missing, so packages cannot install | fix the `python` row first (`devices/host-deps`) |
 | `invalid_install_location` | Titan's Python is in a place Titan cannot use | reinstall by G1 (`devices/agent-update`) |
