@@ -19,6 +19,10 @@ exists, propose, build only what is missing.
 - "On one phone or several at the same time?" — default: one, then scale up.
 Ask follow-ups only for what the chosen design needs.
 
+Before building anything, send the plan in one message: main job · done when (what is true at the end) · start state
+· inputs · parts (each an existing strategy and release you reuse, or a new part with the searches that found
+nothing) · open questions. Build only when open questions is empty. Reuse first; the new, unique part goes last.
+
 ## 2. Search before you build (always, before any recipe or step)
 Strategies already in Titan — yours, shared with the user, and public ones — are the first choice. Search them:
 1. The whole job, two searches: (a) by tags — `find_strategies({query:{service:"<app or iphone>",
@@ -31,7 +35,7 @@ Strategies already in Titan — yours, shared with the user, and public ones —
    search per part, same way.
 3. Check each candidate on its EXACT release (the `releaseId` the search returned): `get_release` (what it does,
    its inputs, what it needs on the phone) and `get_strategy_run_readiness` for the user's phone. A candidate that
-   needs WDA on a phone without WDA does not fit. Read its steps before you judge: `get_strategy_overview` shows
+   needs WDA does not fit a new strategy. Read its steps before you judge: `get_strategy_overview` shows
    each step's card (what it looks at, what it may do, when it is done) and its prompt. Judge fit by what those
    steps really do, step by step: the whole job, or one part you can call as a sub-step. Not by its numbers. A
    candidate that is also in the recommended library (`find_recommended_strategies`, same filters, optional) is

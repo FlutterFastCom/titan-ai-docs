@@ -23,20 +23,26 @@ task. Always confirm with `list_tools` — never assume one exists.
 
 Give a step only the tools it needs: fewer tools, fewer wrong moves.
 
-### Base tools first — most phones have no WDA
-On iOS 18 and later, Titan drives the phone without WDA (base control). Most users' phones are like that, so build
-every step from tools that need nothing extra, and use a WDA tool only when the user's phone has WDA ready AND the
-job has no base way — then say so to the user. Which tools need what (Titan's own table):
-- **Need nothing extra:** `tap_by_pct`, `swipe_by_pct`, `long_press_by_pct`, `type_text`, `scroll`, `press_button`,
+### Base tools only
+Titan supports iOS 18 and later and drives the phone with base control. Build every step of a new strategy from the
+tools below and nothing else; never offer or mention WDA. A faster variant exists only when the user asks for one, and
+it is built from a proven base strategy. Tools a new strategy may use (Titan's own table):
+- **Base tools:** `tap_by_pct`, `swipe_by_pct`, `long_press_by_pct`, `type_text`, `scroll`, `press_button`,
   `launch_app`, `is_app_installed`, `open_url`, `verify_app_state`, `assert_field_value`, `select_music`,
   `apply_text_overlays`, `apply_stickers`, `analyze_picker_grid`, `tap_picker_circles`,
   `select_newest_photos_fast`, `wait_for_device_ready`, and the phone-free ones (`wait`, `take_screenshot`,
   `task_complete`, `uninstall_app`, `install_catalog_ipa`, `mediaPack`, `email_await_otp`).
-- **Need WDA:** `install_app`, `connect_vpn`, `share_photos`, `share_photos_to_tiktok`, `cycle_airplane_mode`,
+- **Never in a new strategy:** `install_app`, `connect_vpn`, `share_photos`, `share_photos_to_tiktok`, `cycle_airplane_mode`,
   `dismiss_alert`, `open_screen`, `clear_field`, the `raw_*` tools.
-- **Need WDA and a supervised phone:** `reset_network_settings`.
-A WDA tool can usually be replaced by an AI step that does the same with taps on screenshots (open the app, find the
-button, tap it, check the result). Below iOS 18 every phone uses WDA anyway.
+  `reset_network_settings`.
+What those do is done with an AI step that taps on screenshots instead (open the app, find the button, tap it, check
+the result).
+
+### Write steps that run on any phone and for anyone
+- Name a control by its role and place ("the red record button at the bottom"), never only by its quoted label: the
+  user's phone may show another language. Text in another script (Cyrillic) only inside quotes.
+- Never write a real account, email, phone number or code into a step, title or description; it comes from an input.
+- Many accounts are an account input plus a batch (`goals/run-at-scale`), never accounts written into the steps.
 
 ## 2. Write the instructions (prompt parts)
 `get_prompt_part_lookups` lists the choices. Roles: `system` (who the AI is), `task` (what to achieve in this step),

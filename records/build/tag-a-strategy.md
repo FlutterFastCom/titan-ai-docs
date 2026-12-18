@@ -3,7 +3,7 @@ id: build/tag-a-strategy
 kind: workflow
 title: "Tag or retag a release — say what it delivers"
 summary: "Read for: tag strategy, retag, app chip missing, no tags, wrong tags, after release, after change, user asks to retag"
-tools: ["get_strategy_overview", "find_strategies", "set_release_tags", "get_tag_vocabulary"]
+tools: ["get_release", "get_strategy_overview", "find_strategies", "set_release_tags", "get_tag_vocabulary"]
 links: ["build/4-make-it-live", "build/7-improve-it"]
 ---
 # Tag or retag a release — say what it delivers
@@ -13,7 +13,8 @@ asks, and when you notice a release you work with has none. A wrong tag hides a 
 so tag from what the steps really do, never from the name.
 
 ## 1. Read what the release really does
-`get_strategy_overview({path:{strategy_id}})`: each step's prompt text, the start app, the called strategies and
+`get_release` for the release you tag, then `get_strategy_overview` at its `strategyVersionNumber` (its `versionId`
+must match the release's): each step's prompt text, the start app, the called strategies and
 their exact releases. Ask yourself: at the END of a successful run, what is true that was not true before?
 
 ## 2. Write the outcome clauses: every action the strategy does (the first is the main job)

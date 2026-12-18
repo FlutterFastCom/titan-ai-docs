@@ -3,14 +3,14 @@ id: build/6-check-the-result
 kind: workflow
 title: "Step 6 — watch the run and read what happened"
 summary: "Read for: did it work, what happened, why did it fail, show the run, transcript"
-tools: ["get_user_run", "list_activity", "list_user_run_passes", "list_user_run_steps", "read_run_transcript", "wait_seconds"]
+tools: ["get_user_run", "list_activity", "list_user_run_passes", "list_user_run_steps", "read_run_transcript", "wait_for_run", "wait_seconds"]
 codes: ["transcript_changed"]
 links: ["build/7-improve-it", "goals/fix-a-failed-run"]
 ---
 # Step 6 — watch the run and read what happened
 
-- Progress: `get_user_run` every few seconds with `wait_seconds` (1–30) in between. Tell the user milestones, not every
-  poll: "Logging in… done. Uploading the photos now."
+- Progress: `wait_for_run` (answers when the status changes; send `since` from its previous answer), `get_user_run`
+  for the details. Tell the user milestones, not every change: "Logging in… done. Uploading the photos now."
 - Which step, which attempt: `list_user_run_passes`, `list_user_run_steps`; the activity feed: `list_activity`.
 - What the AI saw and did (full when you own the whole strategy chain or every piece you do not own is a READ release you may run; a granted administrator can also read the full transcript of a run they own, even when the strategy belongs to someone else): `read_run_transcript` with the step attempt's chat ID,
   page with `nextCursor` until null; on `transcript_changed` start again without a cursor. A screenshot of a moment:

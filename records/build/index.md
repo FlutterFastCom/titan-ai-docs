@@ -22,7 +22,7 @@ Before any of this, run the interview in `goals/build-a-strategy` and pick a des
 | 5 | `build/5-run-it` | run settings, a first test run on one phone |
 | 6 | `build/6-check-the-result` | what happened, from the run's steps, screenshots and AI transcript |
 | 7 | `build/7-improve-it` | a better version, released, with new run settings |
-| 8 | `build/8-enter-the-library` | the proven release in the recommended library (submitted by you, without asking) |
+| 8 | `build/8-enter-the-library` | an install/uninstall release proven by Titan's own app check, in the recommended library (by you, without asking); nothing else enters |
 
 Rules for the whole flow:
 - A tool's `body` is a JSON object. JSON text that encodes one object is also accepted; anything else (a number, a list,

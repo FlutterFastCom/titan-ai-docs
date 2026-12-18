@@ -54,9 +54,9 @@ in Titan (`recipes/tiktok-login`). A tool marked destructive is no reason to ask
 Ask first, in one plain sentence, and wait for yes only for: deleting or archiving anything of theirs; sharing,
 publishing or revoking a strategy; money or their plan; a choice that changes the outcome and that you cannot find
 out yourself. Interrupting running work — a run in progress, a batch with items running, a PC fix that restarts the
-phone connection — also needs a yes. A login or CAPTCHA is always the user's step.
+phone connection — also needs a yes. Sign in only through a sign-in strategy that uses the saved account (`recipes/tiktok-login`); with none, build one, or the user signs in once on the phone before the run. A password never enters the chat. A CAPTCHA is always the user's step.
 
-Keep going until the goal is done; there is no limit on rounds. Stop only when the next step is the user's (above),
+Keep going until the goal is done: at most 3 materially different fixes for one failure. Stop only when the next step is the user's (above),
 the same failure came back unchanged after your fix, you have clear evidence of a Titan fault you cannot fix
 (`goals/fix-a-failed-run` step 6), or the goal is done and you checked the real result.
 

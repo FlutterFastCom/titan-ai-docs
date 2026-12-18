@@ -10,7 +10,7 @@ links: ["devices/index", "devices/installed-apps", "goals/run-a-strategy"]
 # Step 5 — run settings and the first run
 
 ## Run settings
-1. `list_releases` → pick the release (normally the newest live one) → `get_release_run_inputs` for its inputs.
+1. `list_releases` → pick the release (the exact release you inspected) → `get_release_run_inputs` for its inputs.
 2. For an input with choices (which account, which post): `get_release_input_options`.
 3. Ask the user only for what is missing, in plain words ("Which account should post?").
 4. `create_strategy_preset({body:{releaseId, name, inputs:[{inputId, value:{kind:"manual", value}} | {inputId,

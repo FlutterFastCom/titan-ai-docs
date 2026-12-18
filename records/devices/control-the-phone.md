@@ -48,8 +48,8 @@ field (for example `/action/x_pct`) and say the allowed range — fix that one v
 2. **Never repeat an action automatically.** Each action is sent once and never retried. After a timeout or an unclear
    answer, look at a new screenshot instead of sending it again — a second "Post" tap could post twice.
 3. **It works during a run.** A running strategy may be using the same phone; your action and the run's actions can mix.
-   Use it to free a stuck run (close a popup, go Home), not while a run is working normally. Actions on one phone are
-   carried out one at a time.
+   Any action of yours during a run marks that run assisted: it never counts as passed. To free a stuck run, stop it,
+   fix the phone, then start a new run. Actions on one phone are carried out one at a time.
 4. **Limits.** Screenshots and actions share the user's phone-command limit. On `device_command_rate_limited`, wait
    the time it says (`retryAfterSeconds`) with `wait_seconds`, then look again. `device_busy` means the PC Agent's shared
    command capacity is full (commands for other phones on that agent count too) and gives no wait time: wait a few seconds, take a new screenshot, then decide. A refused
@@ -65,11 +65,11 @@ field (for example `/action/x_pct`) and say the allowed range — fix that one v
 ## Talking to the user
 - Say what you see and do in plain words: "TikTok is showing a 'Save draft?' popup. I'll close it and go back to the
   Home Screen." Never say tap coordinates, tool names or bundle IDs.
-- **Act without asking** when it serves the user's goal: getting a phone or a run unstuck, and the taps and typing
+- **Act without asking** when it serves the user's goal: getting a phone unstuck (stop its run first), and the taps and typing
   the user's strategy would do on their own accounts. `device_action` is marked destructive; that is no reason to
   ask. Say what you do in one line as you do it: "I'm closing TikTok and reopening it to get the phone unstuck."
-  Ask first only before tapping Post, Send, Delete or Log out yourself; a sign-in or CAPTCHA screen is the user's
-  step. Posting is the strategy's job, after its private test (`goals/run-a-strategy` step 5).
+  Ask first only before tapping Post, Send, Delete or Log out yourself; sign in only through a sign-in strategy
+  (`recipes/tiktok-login`); a CAPTCHA screen is the user's step. Posting is the strategy's job, after its private test (`goals/run-a-strategy` step 5).
 - When the run was in the middle of posting, check first whether it already posted (`goals/fix-a-failed-run`) before
   you touch the phone.
 - NEVER type a password, the phone's passcode or a one-time login code with `type_text`, even if the user agrees —
