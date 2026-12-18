@@ -25,9 +25,11 @@ does not list.
 - `service` — the catalog app where the result lands (`TikTok`, `Instagram`, `YouTube`, `X`, `Threads`, `OnlyFans`…),
   or `iphone` for the phone itself (network, VPN, settings, the photo library).
 - `action` — what the step COMPLETES (publish, like, log_in, install_app, connect_vpn, search, …).
-- `surface` — where on the service (post, reel, feed, dm, account, app, network, vpn, phone, …).
+- `surface` — where on the service (post, reel, feed, dm, group_chat, channel, long_video, media_picker, account, app,
+  network, vpn, phone, …). A chat type the run input picks, or Saved Messages, stays dm.
 - `format` (only when it carries a payload): video, photo, carousel (ONE post with several items), text, audio, link.
-- `audience` (only when delivery depends on it): public, only_me, unlisted, restricted, close_friends, paywalled.
+- `audience` (only when delivery depends on it): public, only_me, unlisted, restricted, close_friends, paywalled, or
+  per_run when a run input picks it.
 
 Which clauses, in which order (fixed, so the same steps always get the same tags):
 1. First: the main job, the deliverable the user asked for.
