@@ -4,7 +4,7 @@ kind: workflow
 title: "Step 3 — create the strategy and save its steps"
 summary: "Read for: strategy steps, save strategy, loop, repeat, sub-strategy, call another strategy"
 tools: ["create_strategy", "get_definition", "save_definition", "get_strategy_overview"]
-codes: ["strategy_version_conflict", "invalid_strategy_definition", "invalid_strategy_input", "preset_version_not_found", "strategy_dependency_not_found", "strategy_not_reusable", "strategy_step_copied", "payload_too_large"]
+codes: ["strategy_version_conflict", "invalid_strategy_definition", "invalid_strategy_input", "preset_version_not_found", "strategy_dependency_not_found", "strategy_not_reusable", "strategy_step_copied", "strategy_step_near_copy", "strategy_boost_tool_refused", "payload_too_large"]
 ---
 # Step 3 — create the strategy and save its steps
 
@@ -45,5 +45,8 @@ A loop counts as done when at least one pass succeeded — check every pass befo
 fix what the issue points at · `preset_version_not_found` / `strategy_dependency_not_found` → a pin is wrong or not
 yours · `strategy_not_reusable` → the called strategy's owner must allow reuse · `strategy_step_copied` → a step
 copies another strategy's step (the error names it): replace it with a `call` step pinned to that strategy and
-version; if you can read but not call it, write the step your own way · `payload_too_large` → simplify.
+version; if you can read but not call it, write the step your own way · `strategy_step_near_copy` (a warning) → a step is
+almost a copy of another strategy's step: call that strategy instead, unless your step really does something else ·
+`strategy_boost_tool_refused` → a step of a new strategy uses a tool outside the base set: rebuild it with base tools
+(`build/2-ai-steps`) · `payload_too_large` → simplify.
 Limits: 500 steps, 256 pinned versions, nesting depth 8 (combined 16), 1 MiB.

@@ -4,7 +4,7 @@ kind: workflow
 title: "Step 4 — make the saved steps live"
 summary: "Read for: publish, release, make it live, share strategy, make public"
 tools: ["update_strategy_metadata", "get_strategy_overview", "add_strategy_media", "set_strategy_cover", "create_release",  "list_releases", "get_release", "set_reusable", "add_shares", "remove_shares", "list_shares", "publish_strategy", "unpublish_strategy", "set_release_readable", "withdraw_strategy_release", "restore_strategy_release"]
-codes: ["strategy_presentation_incomplete", "strategy_tool_set_recapture_required", "invalid_share_recipients", "share_recipient_not_found"]
+codes: ["strategy_presentation_incomplete", "strategy_tool_set_recapture_required", "invalid_share_recipients", "share_recipient_not_found", "strategy_release_unproven"]
 ---
 # Step 4 — make the saved steps live
 
@@ -57,7 +57,8 @@ dependency; never point at "the latest" instead.
 ## Share or publish (offer it after a passing test; act on a yes)
 After a test run nobody helped passed, offer once: "Everyone on Titan can run it, call it from their strategies and
 see its steps — OK, or less?" Levels: run only (`publish_strategy`) · + call (`set_reusable`) · + see the steps
-(`set_release_readable`). Default is all three. Never offer it before such a test.
+(`set_release_readable`). Default is all three. Never offer it before such a test. A new strategy's release that has no such run is
+refused (`strategy_release_unproven`): run it once untouched, then try again.
 - Share with people: `add_shares({path:{strategy_id}, body:{userIds:[...]}})` (up to 100). They can run every live
   release; they see the steps and AI instructions only of a release you made readable (`set_release_readable`, READ). Undo: `remove_shares`.
 - Public for everyone: `publish_strategy`. Undo: `unpublish_strategy`.
