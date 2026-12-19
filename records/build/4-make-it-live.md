@@ -15,18 +15,17 @@ A strategy you create is not finished while its page shows an empty field. Fill 
 `update_strategy_metadata({path:{strategy_id}, body:{…}})` (or already in `create_strategy`), from the steps you built.
 Write every strategy text in English only, even when the user writes Russian (answer the user in their language; the
 app shows Russian users its own interface in Russian). Never write Russian copies.
-- `name` — the title, as `<App or iPhone> — <what it does>`, plus a condition only when it changes the result:
+- `name` — the title, at most 60 characters, as `<App or iPhone> — <what it does>`, plus a condition only when it changes the result:
   "TikTok — Install from the App Store", "iPhone — Reset network settings", "Instagram — Publish a Reel from
   Photos, signed in". Never put the control mode or test words in it: no "(HID)", "WDA", "test", "copy", "v2",
   step numbers or "S1 block:" — Titan shows WDA and supervision from the steps. Two strategies with the same result
   may differ in the condition, never in a mode word.
-- `description` — one plain sentence: where it starts, what it delivers, what the user sees after ("Starts on the
+- `description` — one or two plain sentences, at most 160 characters: where it starts, what it delivers, what the user sees after ("Starts on the
   home screen with TikTok signed in; posts the chosen video privately; the post shows under the lock tab"). Use the
   words a user would search with (post, upload, VPN, install). This sentence and the name are what search reads to
   find the strategy by meaning.
-- `fullDescription` — `{"en": …}`, Markdown, with these sections in this order: "How it works" (short bullets, one per
-  stage of the run), "What changes on the phone", "Before you start" (what the user must have ready: phone, account,
-  posts or other data). No raw HTML, no live facts (counts, dates, prices).
+- `fullDescription` — `{"en": …}`, Markdown, with these `##` sections in this order: "What it does" (short bullets,
+  one per stage of the run), "Start state", "Inputs", "What it changes on the phone", "How long", "When it fails". No raw HTML, no live facts (counts, dates, prices).
 - `estimatedMinutes` — your estimate of one run in whole minutes (1–1440), from the steps, loops and waits.
 
 Then read the strategy back with `get_strategy_overview` and check every field above is filled. Do not
@@ -34,14 +33,14 @@ release while one is empty: fill it first. Titan refuses such a release with `st
 name the empty fields — fill exactly those and send the same release again. The phone-changes notice and the run requirements (iPhone, account, other
 data) are computed by Titan from the steps; you do not write them.
 
-## Offer a cover image (always ask)
-After the fields are filled, ask the user once: "Should I make a cover image for this strategy?" Only on yes:
-1. Make a 16:9 illustration of what the strategy does: PNG, JPEG or WebP, at most 2 MiB. Never show private data
-   (real accounts, names, phone numbers, codes); the cover is visible to everyone a strategy is shared with and is
-   copied into clones.
-2. `add_strategy_media({path:{strategy_id}, body:{kind:"upload", dataBase64:…}})` → `mediaId`.
-3. `set_strategy_cover({path:{strategy_id}, body:{mediaId}})`.
-If you cannot make images, say so plainly and continue without a cover.
+## The picture: a screenshot of its own passing run (the user approves which)
+After a test run passed, offer the user a screenshot of that run that shows the result. On their yes:
+1. `add_strategy_media({path:{strategy_id}, body:{source:{kind:"runScreenshot", chatId, messageId}}})` → `mediaId`
+   (the chat and message of that run's step, from `list_user_run_steps`). Never one that shows private data (real
+   accounts, names, phone numbers, codes): the picture is visible to everyone a strategy reaches and is copied into
+   clones.
+2. `set_strategy_cover({path:{strategy_id}, body:{mediaId}})`.
+The release reply's `presentation` (`get_release`) says what the page still lacks; it is information only.
 
 ## Release
 1. Release every called sub-strategy first (each exact called version needs its own live release).
