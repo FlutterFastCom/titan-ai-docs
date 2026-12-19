@@ -21,7 +21,8 @@ Ask follow-ups only for what the chosen design needs.
 
 Before building anything, send the plan in one message: main job · done when (what is true at the end) · start state
 · inputs · parts (each an existing strategy and release you reuse, or a new part with the searches that found
-nothing) · open questions. Build only when open questions is empty. Reuse first; the new, unique part goes last.
+nothing) · open questions. Build only when open questions is empty. The same plan goes into `create_strategy` as
+`plan` (`reference/plan-schema`). Reuse first; the new, unique part goes last.
 
 ## 2. Search before you build (always, before any recipe or step)
 Strategies already in Titan — yours, shared with the user, and public ones — are the first choice. Search them:

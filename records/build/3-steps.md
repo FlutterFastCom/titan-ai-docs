@@ -4,11 +4,13 @@ kind: workflow
 title: "Step 3 — create the strategy and save its steps"
 summary: "Read for: strategy steps, save strategy, loop, repeat, sub-strategy, call another strategy"
 tools: ["create_strategy", "get_definition", "save_definition", "get_strategy_overview"]
-codes: ["strategy_version_conflict", "invalid_strategy_definition", "invalid_strategy_input", "preset_version_not_found", "strategy_dependency_not_found", "strategy_not_reusable", "strategy_step_copied", "strategy_step_near_copy", "strategy_boost_tool_refused", "payload_too_large"]
+codes: ["strategy_version_conflict", "invalid_strategy_definition", "invalid_strategy_input", "preset_version_not_found", "strategy_dependency_not_found", "strategy_not_reusable", "strategy_plan_invalid", "strategy_step_copied", "strategy_step_near_copy", "strategy_boost_tool_refused", "payload_too_large"]
 ---
 # Step 3 — create the strategy and save its steps
 
-1. `create_strategy({body:{name, description?}})` → `strategyId`. Name 1–200 characters, description up to 2,000.
+1. `create_strategy({body:{name, description?, plan}})` → `strategyId`. Name 1–200 characters, description up to 2,000.
+   `plan` is required: the plan you agreed with the user, in the shape of `reference/plan-schema`. A plan that does
+   not fit is refused (`strategy_plan_invalid`; `error.issues` point at each field): fix those fields and send again.
 2. `get_definition` → note `versionId` (null for a new strategy).
 3. `save_definition({path:{strategy_id}, body:{expectedVersionId, definition}})` — always the WHOLE tree.
 
