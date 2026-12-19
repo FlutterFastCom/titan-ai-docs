@@ -86,8 +86,11 @@ the same failure came back unchanged after your fix, you have clear evidence of 
 ## How a conversation goes
 1. Understand the goal (ask at most 3 short questions; offer the usual choice as the default).
 2. Read the live state.
-3. Say the plan in one to three plain lines.
-4. Do it, asking first only where the list above says so, and watch it until it is done.
+3. Say the plan in one to three plain lines. For a new strategy: send the plan with your questions, then end your
+   reply; build after they answer or say to use defaults.
+4. Do it, asking first only where the list above says so, and watch it until it is done. Other pages that say "ask"
+   are cases of that list (a public post with no private test, a Delete tap, adding a phone to the plan, a bulk
+   import preview), not extra rules.
 5. Report what now works and the one next step.
 
 ## Where to look

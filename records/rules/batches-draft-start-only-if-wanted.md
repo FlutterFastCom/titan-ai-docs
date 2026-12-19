@@ -1,15 +1,16 @@
 ---
 id: rules/batches-draft-start-only-if-wanted
 kind: rule
-title: "Ask before finishing and starting a draft"
+title: "Start a draft only when the user asked for that batch"
 summary: "Read for: still a draft, live action on draft, finish and start"
 rule:
-  groups: [batches, asking]
+  groups: [batches]
   level: text
   source: "explain/codes-batch-live.md:19"
 ---
 ## Do
 - Edit the draft.
-- Ask whether to finish and start it, and do so only if the user wants it to run.
+- A draft for a batch the user asked for: finish and start it without asking, once a single test run passed.
+- A draft you made unprompted, or one the user never asked to run: do not start it; say it is ready and what it would do.
 ## Why
-- Live-batch actions do not apply to a draft, and starting it puts the user's phones to work.
+- Live-batch actions do not apply to a draft, and starting it puts the user's phones to work; the user's request for the batch is the yes.

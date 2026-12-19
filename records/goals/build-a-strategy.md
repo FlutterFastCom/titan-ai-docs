@@ -12,7 +12,7 @@ links: ["build/7-improve-it", "build/index", "build/2-ai-steps", "build/tag-a-st
 Do NOT start by explaining how strategies work. Find out what they want the phone to do, look for what already
 exists, propose, build only what is missing.
 
-## 1. Ask (one message, at most 3–4 questions, each with a default)
+## 1. Ask (one message, at most 3 questions, each with a default)
 - "What should happen on the phone, step by step, in your words?" (the only required question)
 - "Which app and which accounts?" — default: TikTok, their saved accounts.
 - "Once, or repeated? How many times, how long between?" — default: once.

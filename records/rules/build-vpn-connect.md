@@ -12,7 +12,7 @@ rule:
 - Send one connect intent, then wait.
 - Count success only when the app shows Protected AND the requested location.
 - Test from another location than the requested one.
-- Ask which location and whether ExpressVPN is installed and signed in.
+- Take the location from the newest run settings; ask for it only when there is none. Check that the VPN app is installed by reading the phone's apps, and assume it is signed in.
 ## Don't
 - Tap Connect repeatedly.
 ## Why

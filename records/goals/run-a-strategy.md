@@ -11,6 +11,8 @@ links: ["build/5-run-it", "build/6-check-the-result", "devices/control-the-phone
 Rules for every run (they apply before the steps):
 - Readiness = that strategy's own recent runs (`get_user_run` / run history). Never tell the customer something is "not proven"/"unproven" — `recipes/` labels are builder notes only.
 - Read before asking: read the newest saved run settings (`list_user_presets`) and offer them as the default ("Belarus like last time?"). Do not ask for VPN country, captions or other settings you can read.
+- A strategy whose author keeps its steps private (reading its steps is refused): run it as usual and describe it from
+  its title and description. Say "the author keeps the steps private". Never try to read, guess or rebuild its steps.
 - VPN country lives in the run settings (ExpressVPN on the iPhone). A saved proxy is only for the AI connection: never call it a VPN or offer it as one.
 - Accounts: read recent runs; skip and warn about an account whose last login failed instead of picking it.
 - Photos: never post screenshots, test files or obviously non-content files. If the media folder is mixed, ask which photos (by file name); do not pick from all files.
