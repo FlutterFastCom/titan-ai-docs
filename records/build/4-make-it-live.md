@@ -3,7 +3,7 @@ id: build/4-make-it-live
 kind: workflow
 title: "Step 4 — make the saved steps live"
 summary: "Read for: publish, release, make it live, share strategy, make public"
-tools: ["update_strategy_metadata", "get_strategy_overview", "add_strategy_media", "set_strategy_cover", "create_release",  "list_releases", "get_release", "set_reusable", "add_shares", "remove_shares", "list_shares", "publish_strategy", "unpublish_strategy", "set_release_readable", "withdraw_strategy_release", "restore_strategy_release"]
+tools: ["update_strategy_metadata", "get_strategy_overview", "add_strategy_media", "set_strategy_cover", "create_release",  "list_releases", "get_release", "set_reusable", "add_shares", "remove_shares", "list_shares", "publish_strategy", "unpublish_strategy", "set_release_readable", "withdraw_strategy_release", "restore_strategy_release", "get_strategy_stats"]
 codes: ["strategy_presentation_incomplete", "strategy_tool_set_recapture_required", "invalid_share_recipients", "share_recipient_not_found", "strategy_release_unproven", "strategy_public_text_private_data", "strategy_public_text_not_english"]
 ---
 # Step 4 — make the saved steps live
@@ -27,6 +27,8 @@ app shows Russian users its own interface in Russian). Never write Russian copie
 - `fullDescription` — `{"en": …}`, Markdown, with these `##` sections in this order: "What it does" (short bullets,
   one per stage of the run), "Start state", "Inputs", "What it changes on the phone", "How long", "When it fails". No raw HTML, no live facts (counts, dates, prices).
 - `estimatedMinutes` — your estimate of one run in whole minutes (1–1440), from the steps, loops and waits.
+- `recommendedModels` (optional, up to 5) — `{provider, model, effort?}` of models that really ran it well: take them
+  from `get_strategy_stats` with `by: "model"` (passed runs), never from a guess. An empty list clears it.
 
 Then read the strategy back with `get_strategy_overview` and check every field above is filled. Do not
 release while one is empty: fill it first. Titan refuses such a release with `strategy_presentation_incomplete`; its `error.issues`

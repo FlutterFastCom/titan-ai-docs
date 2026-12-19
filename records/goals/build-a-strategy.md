@@ -3,7 +3,7 @@ id: goals/build-a-strategy
 kind: workflow
 title: "The user wants a new strategy"
 summary: "Read for: create strategy, build automation, make my phone do, new strategy, improve strategy"
-tools: ["find_recommended_strategies", "find_strategies", "get_release", "get_strategy_run_readiness", "create_strategy"]
+tools: ["find_recommended_strategies", "find_strategies", "get_release", "get_strategy_run_readiness", "create_strategy", "get_strategy_stats"]
 codes: ["strategy_authoring_disabled"]
 links: ["build/7-improve-it", "build/index", "build/2-ai-steps", "build/tag-a-strategy", "recipes/index", "goals/run-a-strategy", "build/8-enter-the-library"]
 ---
@@ -44,7 +44,9 @@ Strategies already in Titan — yours, shared with the user, and public ones —
    more runs means more use, and failures are often bugs since fixed. Never drop a candidate for few runs or a low
    success count. `facts` counts every user's finished runs of the last 30 days (totals only); `sufficient:false`
    with no numbers means fewer than 5 runs: too few to say, not broken. A run someone helped by hand never counts as
-   passed. Test strategies are hidden unless you ask (`includeTest: true`); prefer a real strategy. Read the top 5 or so hits this way, pick the best fit and use
+   passed. Search already lists equal matches by passed runs of the last 30 days, then by the shorter run. For a closer
+   look, `get_strategy_stats` (`by`: release, model or app-variant) gives totals, which release is proven and which
+   models ran it; tell the user totals only, never another user's run details. Test strategies are hidden unless you ask (`includeTest: true`); prefer a real strategy. Read the top 5 or so hits this way, pick the best fit and use
    it. A failed run is part of experimenting: say what failed, then fix it or try the next candidate.
 4. Decide, in this order: a candidate does the whole job → run it (`goals/run-a-strategy`) instead of building.
    Candidates do parts → build a new strategy that CALLS them by exact `strategyId` + `strategyVersionId` and build

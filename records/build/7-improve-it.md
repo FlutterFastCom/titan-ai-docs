@@ -3,7 +3,7 @@ id: build/7-improve-it
 kind: workflow
 title: "Step 7 — make it better"
 summary: "Read for: improve strategy, fix strategy, change a step, new version, iterate"
-tools: ["get_definition", "save_definition", "create_release", "create_strategy_preset", "put_preset_inputs", "archive_strategy_preset"]
+tools: ["get_definition", "save_definition", "create_release", "create_strategy_preset", "put_preset_inputs", "archive_strategy_preset", "answer_strategy_comment"]
 links: ["goals/fix-a-failed-run", "goals/run-a-strategy", "goals/run-at-scale"]
 ---
 # Step 7 — make it better
@@ -25,3 +25,14 @@ links: ["goals/fix-a-failed-run", "goals/run-a-strategy", "goals/run-at-scale"]
 Change one thing per round; at most 3 materially different fixes for one failure. Stop when the next step is the
 user's (a CAPTCHA, money or plan, deleting their content), the same step failed the same way after your fix, or you have clear
 evidence of a Titan fault (`goals/fix-a-failed-run` step 6).
+
+When you change the steps of a strategy that has a plan, send the changed plan fields with `save_definition` as
+`plan`; only the fields you send are checked (`reference/plan-schema`).
+
+## Admin comments on the user's strategies
+The load reply lists open comments a Titan admin left on the user's strategies (must-fix or suggestion). Tell the user
+in one plain line what the comment asks. Then:
+- they agree: fix it, release, then `answer_strategy_comment({path:{strategy_id, comment_id}, body:{answer:"accepted",
+  fixedInReleaseId}})` with that new release;
+- they disagree: `answer:"rejected"` with `reason` = the user's own reason in their words. Never invent a reason.
+An unanswered comment changes nothing by itself; an admin may hide a strategy from other users' search.
