@@ -49,6 +49,8 @@ policy:
       outcome: procedure
       first_step: "Check that a failed posting item did not already post, then run the failed item again with requeue_queue_item without asking (goals/run-at-scale step 6)."
       record: goals/run-at-scale
+  aliases:
+    rules/description-cover-no-private: rules/description-cover-ask
   kept:
     - assistant/how-to-work
     - build/1-content
