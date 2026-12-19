@@ -41,7 +41,7 @@ trusted observation; it has no evidence that the Trust question appeared on the 
 | `vision_unmeasured` | Titan has no usable screen reading yet; effect unknown | wait a few seconds, `get_device_screen` | nothing | same as above |
 | `app_catalog_unavailable` | Titan's list of known apps could not be read right now | wait, retry the same read once; still failing a few minutes later: read the PC (`devices/fix-on-the-pc`) | nothing | still failing after that: the Desktop zip (`devices/collect-logs`) |
 | `install_app_store_id_missing` | the app the step wanted to install has no App Store entry on file at Titan | nothing: you cannot add it | ask the user to install the app on the phone by hand, then `list_device_apps` | Titan must add the entry |
-| `tool_contract_unavailable` | one phone action of the strategy could not be prepared; it also happens when the strategy's saved tool contract or release lacks a tool the step uses | retry the run once; if the strategy is the user's own, re-save and re-release it with the tool included (`build/7-improve-it`) | if it is a shared strategy: "the person who made it has to fix it" | still failing after that: Titan support |
+| `tool_contract_unavailable` | one phone action of the strategy could not be prepared; it also happens when the strategy's saved tool contract or release lacks a tool the step uses | retry the run once; if the strategy is the user's own, re-save and re-release it with the tool included (`build/7-improve-it`) | if it is a shared strategy: fix your copy of its release (`goals/fix-a-failed-run` step 3) | still failing after that: Titan support |
 
 ## In REST/MCP phone-tool refusals (`device_action`, `get_device_screen`, `list_device_apps`)
 | code | meaning | you can | only Titan |
