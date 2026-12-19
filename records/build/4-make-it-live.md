@@ -18,7 +18,7 @@ app shows Russian users its own interface in Russian). Never write Russian copie
 - `name` — the title, at most 60 characters, as `<App or iPhone> — <what it does>`, plus a condition only when it changes the result:
   "TikTok — Install from the App Store", "iPhone — Reset network settings", "Instagram — Publish a Reel from
   Photos, signed in". Never put the control mode or test words in it: no "(HID)", "WDA", "test", "copy", "v2",
-  step numbers or "S1 block:" — Titan shows WDA and supervision from the steps. Two strategies with the same result
+  step numbers or "S1 block:" — Titan shows what the phone needs from the steps. Two strategies with the same result
   may differ in the condition, never in a mode word.
 - `description` — one or two plain sentences, at most 160 characters: where it starts, what it delivers, what the user sees after ("Starts on the
   home screen with TikTok signed in; posts the chosen video privately; the post shows under the lock tab"). Use the
