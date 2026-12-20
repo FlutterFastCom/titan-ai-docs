@@ -28,13 +28,18 @@ tools below and nothing else; never offer or mention WDA. A faster variant exist
 it is built from a proven base strategy. Tools a new strategy may use (Titan's own table):
 - **Base tools:** `tap_by_pct`, `swipe_by_pct`, `long_press_by_pct`, `type_text`, `scroll`, `press_button`,
   `launch_app`, `is_app_installed`, `open_url`, `verify_app_state`, `assert_field_value`, `select_music`,
-  `apply_text_overlays`, `apply_stickers`, `analyze_picker_grid`, `tap_picker_circles`,
-  `select_newest_photos_fast`, `wait_for_device_ready`, and the phone-free ones (`wait`, `take_screenshot`,
+  `apply_text_overlays`, `apply_stickers`, `terminate_app` (closes an app so it starts fresh),
+  `clear_field_without_a11y` (empties the focused text field), `continuous_drag_by_pct` (press, hold and drag, for
+  example to reorder slides), `wait_for_device_ready`, and the phone-free ones (`wait`, `take_screenshot`,
   `task_complete`, `uninstall_app`, `install_catalog_ipa`, `mediaPack`, `email_await_otp`).
 - **Never in a new strategy:** `install_app`, `connect_vpn`, `share_photos`, `share_photos_to_tiktok`, `cycle_airplane_mode`,
   `dismiss_alert`, `open_screen`, `clear_field`, the `raw_*` tools.
   `reset_network_settings`.
-What those do is done with an AI step that taps on screenshots instead (open the app, find the button, tap it, check
+- **Deprecated, do not use:** `select_newest_photos_fast`, `analyze_picker_grid`, `tap_picker_circles`. They choose media
+  inside TikTok's own gallery. Load the post's media with `mediaPack`, select it in the iPhone's Photos app and hand it
+  to the target app through the share sheet (`recipes/post-photos-logged-in`).
+
+What the tools on these two lists do is done with an AI step that taps on screenshots instead (open the app, find the button, tap it, check
 the result).
 
 ### Write steps that run on any phone and for anyone

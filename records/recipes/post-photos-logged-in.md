@@ -16,10 +16,12 @@ intended account. Other counts (1–9) are allowed by the tools; public audience
 1. **Prepare** — AI steps: set the profile description (if wanted) and prepare the post's media on the phone (the
    media-preparation tool). Start from a known screen: close TikTok first — a leftover post editor caused a
    "Save draft / Discard" loop.
-2. **Hand the photos to TikTok** — one AI step with base tools (`launch_app` Photos, `select_newest_photos_fast` or
-   taps, the share button, TikTok): selects the NEWEST N photos (by position, not by identity — so step 1 must have
-   just added exactly these) and shares them to TikTok; check that TikTok's editor opened with the right photos. NOT
-   proven yet end to end with base tools — test it once.
+2. **Hand the photos to TikTok** — one AI step with base tools: `terminate_app` then `launch_app` for TikTok and for
+   Photos, tap Select, tap the NEWEST N photos (the last N tiles of the last row; by position, not by identity — so
+   step 1 must have just added exactly these), tap the share button, tap TikTok. Close any share panel left over from an
+   earlier run first; never use it. Check that TikTok's editor opened with the right photos in the post's order.
+   PROVEN with 3 photos. Never choose the photos inside TikTok's own gallery: that way is deprecated and gave the
+   slides backwards.
 3. **Edit and post** — AI steps: choose **Photo** on TikTok's handoff sheet (a separate step — without it runs
    failed), skip overlays when there is no text, pick music, Next, fill the caption, set the audience, Post. Mark the
    Post step `irreversible`. Success = the post is visible on the account's own profile (for a private post, under the

@@ -11,6 +11,7 @@ rule:
 ---
 ## Do
 - Do the work of those tools with an AI step that taps on screenshots and checks the result.
+- To empty a text field use `clear_field_without_a11y`, not `clear_field`.
 ## Don't
 - Use install_app, connect_vpn, share_photos, share_photos_to_tiktok, cycle_airplane_mode, dismiss_alert, open_screen, clear_field, raw_* or reset_network_settings in a new strategy.
 ## Why
