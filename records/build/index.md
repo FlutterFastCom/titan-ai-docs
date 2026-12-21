@@ -16,8 +16,8 @@ Before any of this, run the interview in `goals/build-a-strategy` and pick a des
 | step | file | result you keep |
 |---|---|---|
 | 1 | `build/1-content` | the user's accounts, descriptions, posts saved as resources (or import them: `import/import-a-file`) |
-| 2 | `build/2-ai-steps` | for each AI step: a tool set version, prompt part versions, one prompt composition version |
-| 3 | `build/3-steps` | the strategy and its saved steps (a definition version) |
+| 2–3 | `build/3-steps` | the strategy and its steps in one `create_strategy` call, each AI step written inline (`kind:"ai"`) |
+| (2) | `build/2-ai-steps` | only when an inline step cannot do it: a tool set, prompt parts and a composition by hand |
 | 4 | `build/4-make-it-live` | a release (and shares, if wanted) |
 | 5 | `build/5-run-it` | run settings, a first test run on one phone |
 | 6 | `build/6-check-the-result` | what happened, from the run's steps, screenshots and AI transcript |

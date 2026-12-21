@@ -4,23 +4,34 @@ kind: workflow
 title: "Step 3 — create the strategy and save its steps"
 summary: "Read for: strategy steps, save strategy, loop, repeat, sub-strategy, call another strategy"
 tools: ["create_strategy", "get_definition", "save_definition", "get_strategy_overview"]
-codes: ["strategy_version_conflict", "invalid_strategy_definition", "invalid_strategy_input", "preset_version_not_found", "strategy_dependency_not_found", "strategy_not_reusable", "strategy_plan_invalid", "strategy_step_copied", "strategy_step_near_copy", "strategy_boost_tool_refused", "payload_too_large"]
+codes: ["strategy_inline_steps_unavailable", "strategy_create_steps_inline_only", "strategy_result_check_required", "strategy_version_conflict", "invalid_strategy_definition", "invalid_strategy_input", "preset_version_not_found", "strategy_dependency_not_found", "strategy_not_reusable", "strategy_plan_invalid", "strategy_step_copied", "strategy_step_near_copy", "strategy_boost_tool_refused", "payload_too_large"]
 ---
 # Step 3 — create the strategy and save its steps
 
-1. `create_strategy({body:{name, description?, plan}})` → `strategyId`. Name 1–200 characters, description up to 2,000.
-   `plan` is required: the plan you agreed with the user, in the shape of `reference/plan-schema`. A plan that does
-   not fit is refused (`strategy_plan_invalid`; `error.issues` point at each field): fix those fields and send again.
-2. `get_definition` → note `versionId` (null for a new strategy).
-3. `save_definition({path:{strategy_id}, body:{expectedVersionId, definition}})` — always the WHOLE tree.
+**The usual way: one call.** `create_strategy({body:{name, description, plan, planCode, definition}})` creates the
+strategy with its steps, or nothing. Write each AI step inline (`kind:"ai"`, below): Titan creates its texts, its tool
+set and its result check itself. Name 1–200 characters, description up to 2,000. `plan` and `planCode` come from
+`check_plan` (`reference/plan-schema`): one root step per plan part, in order; an AI step's `doneWhen` is its part's
+`doneWhen` word for word.
+
+To change steps later: `get_definition` → note `versionId`, then `save_definition({path:{strategy_id},
+body:{expectedVersionId, definition, plan, planCode}})`, always the WHOLE tree (`plan` and `planCode` when steps are
+added, removed or moved).
 
 ## The tree — only three step kinds
 ```
 root:  {kind:"group", name, arguments?, resourceBindings?, steps:[...]}
 group: {kind:"group", name, defaultLoop?, steps:[...]}
+ai:    {kind:"ai", name, whatItDoes, instructions, doneWhen, mustAvoid?, resultCheck?, bindings, autoRetries?, retryBackoffMs?, irreversible?}
 llm:   {kind:"llm", name, defaultLoop?, promptVersionId, bindings, autoRetries, retryBackoffMs, irreversible, emailOtp?}
 call:  {kind:"call", name, defaultLoop?, strategyId, strategyVersionId, bindings}
 ```
+- `ai` (use this): `whatItDoes` one line a person reads (≤ 300 characters); `instructions` the task for the phone AI;
+  `doneWhen` what is visible on screen when the step is done; `mustAvoid` what it must never do. The result check is on
+  by default and the last AI step may not turn it off. The phone AI drives the phone by screenshot and percent taps
+  with the base tools. `strategy_inline_steps_unavailable` (503): build the step the long way (`build/2-ai-steps`, then
+  an `llm` step in a later save).
+- `llm` pins a step you built the long way, or reuses an existing composition; never in a `create_strategy` definition.
 - `expectedVersionId`: null only the first time; afterwards the exact current `versionId` from `get_definition`.
 - Omit `key` on new steps. Keep a returned `key` only when the step stays under the same parent.
 - `bindings` maps a step's inputs to a literal or `{inherit:"<parent argument>"}`.
