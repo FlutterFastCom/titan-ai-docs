@@ -2,11 +2,16 @@
 id: build/2-ai-steps
 kind: workflow
 title: "Step 2 — the AI steps (what each step tells the phone-driving AI)"
-summary: "Read for: ai step, prompt, tool set, what can the phone do"
+summary: "Read for: the long way to build an AI step by hand: prompt parts, presets, tool set (inline AI steps first)"
 tools: ["list_tools", "get_tool", "list_tool_sets", "get_tool_set", "create_tool_set", "get_prompt_part_lookups", "create_prompt_part", "create_prompt_part_preset", "get_prompt_part_preset", "list_prompt_part_presets"]
 codes: ["preset_catalog_conflict"]
 ---
 # Step 2 — the AI steps (what each step tells the phone-driving AI)
+
+**The long way: only when an inline AI step cannot do the job.** Write AI steps inline in `create_strategy` /
+`save_definition` (`kind:"ai"`, `build/3-steps`): Titan makes the texts, the tool set and the result check itself.
+Come here only when an inline save answers `strategy_inline_steps_unavailable`, or the step needs a tool outside the base
+set; never rebuild a working inline step by hand.
 
 Every action on the phone happens inside an **AI step**: an AI looks at the screen and uses phone tools to reach the
 step's goal. Each AI step needs: a **tool set** (which phone actions it may use), **prompt parts** (its instructions),
