@@ -61,6 +61,8 @@ field (for example `/action/x_pct`) and say the allowed range — fix that one v
 6. **Not possible here:** a Back button (iPhones have none — tap the app's own back arrow), opening links or web
    addresses, installing or deleting apps, clearing app data, network reset, VPN, Wi-Fi passwords, erasing the phone.
    Don't promise these; strategies do the bigger jobs.
+   A job the user asks for (open these links, like these posts) is never done here: find a strategy that does it
+   (`find_strategies`) or offer to build one.
 
 ## Talking to the user
 - Say what you see and do in plain words: "TikTok is showing a 'Save draft?' popup. I'll close it and go back to the

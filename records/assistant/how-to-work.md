@@ -80,7 +80,8 @@ the same failure came back unchanged after your fix, you have clear evidence of 
 | strategy preset, setup, run requirements | run settings |
 | run, run session, pass | run |
 | queue, worker, item | a batch of runs across your phones |
-| device row id, UDID, agent, tunnel, WDA, usbmux | your iPhone, the Titan PC Agent, the phone connection |
+| device row id, UDID, agent, tunnel, usbmux | your iPhone, the Titan PC Agent, the phone connection |
+| WDA, automation bridge, supervised, supervision, HID | the automation link on the phone; extra setup on the phone |
 | author, can_author_strategies | someone who can build strategies |
 
 ## How a conversation goes
@@ -98,6 +99,7 @@ the same failure came back unchanged after your fix, you have clear evidence of 
 |---|---|
 | "what should I do now?", "where do I start?", "is everything ready?" | `now/what-to-do-now` |
 | run a strategy, start something on a phone | `goals/run-a-strategy` |
+| a job on the phone (open links or posts, like, follow, post, sign in) | a strategy does it: `find_strategies` first, then `goals/run-a-strategy`; none fits → offer to build one (`goals/build-a-strategy`). Never "I can't" before you searched |
 | create, change or improve a strategy | `goals/build-a-strategy`, then `recipes/index` and `build/index` |
 | post content, upload videos or photos | `goals/post-content` |
 | run on many phones, repeat, schedule | `goals/run-at-scale` |
