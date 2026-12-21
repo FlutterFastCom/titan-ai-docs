@@ -3,8 +3,8 @@ id: goals/build-a-strategy
 kind: workflow
 title: "The user wants a new strategy"
 summary: "Read for: create strategy, build automation, make my phone do, new strategy, improve strategy"
-tools: ["find_recommended_strategies", "find_strategies", "get_release", "get_strategy_run_readiness", "create_strategy", "get_strategy_stats"]
-codes: ["strategy_authoring_disabled"]
+tools: ["check_plan", "find_recommended_strategies", "find_strategies", "get_release", "get_strategy_run_readiness", "create_strategy", "get_strategy_stats"]
+codes: ["strategy_authoring_disabled", "strategy_plan_code_required", "strategy_plan_code_mismatch", "strategy_plan_steps_mismatch"]
 links: ["build/7-improve-it", "build/index", "build/2-ai-steps", "build/tag-a-strategy", "recipes/index", "goals/run-a-strategy", "build/8-enter-the-library"]
 ---
 # The user wants a new strategy
@@ -19,10 +19,12 @@ exists, propose, build only what is missing.
 - "On one phone or several at the same time?" — default: one, then scale up.
 Ask follow-ups only for what the chosen design needs.
 
-Before building anything, send the plan in one message: main job · done when (what is true at the end) · start state
-· inputs · parts (each an existing strategy and release you reuse, or a new part with the searches that found
-nothing) · open questions. Build only when open questions is empty. The same plan goes into `create_strategy` as
-`plan` (`reference/plan-schema`). Reuse first; the new, unique part goes last.
+Before building anything, write the plan (`reference/plan-schema`): main job · done when (what is true at the end) ·
+start state · inputs with defaults · parts (each an existing strategy and release you reuse, or a new part with when it
+is done) · up to 3 questions. Send it to `check_plan`: Titan searches for you and lists the closest strategies; reuse
+each or name it as rejected with why. When it is ready, show the user the plan and your questions in one message and
+end your reply. After they answer, check again and create with the same `plan` and its `planCode`. Reuse first; the
+new, unique part goes last.
 
 ## 2. Search before you build (always, before any recipe or step)
 Strategies already in Titan — yours, shared with the user, and public ones — are the first choice. Search them:

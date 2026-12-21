@@ -3,7 +3,7 @@ id: devices/index
 kind: reference
 title: "Phone problems — find the right page"
 summary: "Read for: phone problem, device not working, phone offline, connection problem, device not ready"
-tools: ["list_devices", "device_detail", "get_device_summary", "get_host_deps", "host_deps_action", "get_device_screen", "wait_seconds"]
+tools: ["get_phone_verdicts", "list_devices", "device_detail", "get_device_summary", "get_host_deps", "host_deps_action", "get_device_screen", "wait_seconds"]
 codes: ["devices_unavailable"]
 links: ["cases/index", "devices/agent-diagnostics", "devices/agent-update", "devices/automation-bridge", "devices/collect-logs", "devices/connect-a-phone", "devices/control-the-phone", "devices/device-states", "devices/fix-on-the-pc", "devices/host-deps", "devices/installed-apps", "devices/never-do", "devices/offline-or-flapping", "devices/pasted-ai-prompt", "devices/phone-locked", "devices/phone-not-detected", "devices/tunnel-down", "devices/usb-service-windows", "explain/device-and-app-codes", "explain/errors"]
 ---
@@ -17,6 +17,8 @@ connected, you can see its screen and do simple things on it (tap, go Home, clos
 stuck on the wrong screen, not for connection problems (`devices/control-the-phone`).
 
 ## First, always
+0. `get_phone_verdicts`: one answer per phone, the PC Agent's version first. When it names a cause, follow that
+   cause's page (`cases/index`); read further only when it cannot say.
 1. `get_device_summary`, then `list_devices` (small pages) and `device_detail` for the phone in question. Device tools
    take the phone's UDID (`deviceId`), not the numeric `rowId`.
 2. Check freshness before anything else: an old snapshot is not the phone's current state. A phone whose status says

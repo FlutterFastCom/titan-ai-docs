@@ -2,22 +2,32 @@
 id: reference/plan-schema
 kind: schema
 title: "The plan a new strategy needs before it is built"
-summary: "Read for: plan, plan field, create_strategy plan, save_definition plan, mainJob, doneWhen, parts, openQuestions"
-tools: ["create_strategy", "save_definition", "find_strategies", "get_release"]
+summary: "Read for: plan, plan field, check_plan, plan code, create_strategy plan, save_definition plan, mainJob, doneWhen, parts, questions"
+tools: ["check_plan", "create_strategy", "save_definition", "find_strategies", "get_release"]
 links: ["goals/build-a-strategy"]
 ---
 # The plan
 
-Every new strategy is created with a `plan`: what it must do, how you know it is done, the state it starts from, its
-inputs, and its parts — each an existing strategy you reuse, or a new part with the searches that found nothing. A plan
-with any open question is refused: ask the user first. Reuse first; the new, unique part goes last.
+Every new strategy starts as a plan: what it must do, how you know it is done, the state it starts from, its inputs,
+its parts (each an existing strategy you reuse, or a new part), and up to 3 questions for the user. Reuse first; the new,
+unique part goes last.
+
+1. Send the plan to `check_plan`. It writes nothing. Titan searches the main job itself and lists the closest
+   strategies (`closest`): every one of them must be reused by a part or named in a new part's `rejected` with a short
+   `why`. Fix each `problems` entry and check again.
+2. When `ready` is true, show the user `forUser` in plain words (main job, parts, inputs, your questions) and end your
+   reply. `forUser.stop` is always true: wait for their answer.
+3. After they answer (or say "use defaults"), put the answers into the plan, check it again, and send the same `plan`
+   with its `planCode` to `create_strategy`. A save that adds, removes or moves steps also needs `plan` and `planCode`.
+   The steps must follow the parts one to one, in order; a reuse part is a call of that strategy; the inputs are the
+   plan's inputs.
 
 ```json
 {
-  "$comment": "Plan schema v1, owner-locked fields (plan §21): mainJob, doneWhen, startState, inputs, parts, openQuestions.",
+  "$comment": "Plan schema v2 (2026-12-21): questions instead of openQuestions; Titan runs the search (no searches); a new part names the close strategies it rejects; inputs carry a default; a part may say when it is done.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["mainJob", "doneWhen", "startState", "inputs", "parts", "openQuestions"],
+  "required": ["mainJob", "doneWhen", "startState", "inputs", "parts"],
   "properties": {
     "mainJob": {"type": "string", "minLength": 10, "maxLength": 300, "description": "The one result the user asked for, in plain words."},
     "doneWhen": {"type": "string", "minLength": 10, "maxLength": 500, "description": "What is true on the phone at the end of a successful run that was not true before."},
@@ -28,10 +38,11 @@ with any open question is refused: ask the user first. Reuse first; the new, uni
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["name", "why"],
+        "required": ["name", "default"],
         "properties": {
-          "name": {"type": "string", "minLength": 1, "maxLength": 80},
-          "why": {"type": "string", "minLength": 5, "maxLength": 300}
+          "name": {"type": "string", "minLength": 1, "maxLength": 80, "description": "The input name; the strategy's input has exactly this name."},
+          "default": {"type": "string", "maxLength": 300, "description": "The value used when the user gives none; empty when there is no sensible default."},
+          "why": {"type": "string", "maxLength": 300}
         }
       }
     },
@@ -41,19 +52,45 @@ with any open question is refused: ask the user first. Reuse first; the new, uni
       "maxItems": 20,
       "items": {
         "type": "object",
+        "additionalProperties": false,
         "required": ["kind", "does"],
         "properties": {
           "kind": {"enum": ["reuse", "new"]},
           "does": {"type": "string", "minLength": 5, "maxLength": 300},
+          "doneWhen": {"type": "string", "minLength": 5, "maxLength": 500, "description": "New part: what is true when this part is done; an AI step built for it carries the same text."},
           "strategy": {"format": "strategy-ref"},
-          "searches": {"type": "array", "minItems": 1, "maxItems": 10, "items": {"type": "string", "minLength": 2, "maxLength": 200}}
+          "rejected": {
+            "type": "array",
+            "maxItems": 20,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["strategyId", "why"],
+              "properties": {
+                "strategyId": {"type": "string", "minLength": 1, "maxLength": 20},
+                "why": {"type": "string", "minLength": 5, "maxLength": 300}
+              }
+            }
+          }
         },
         "if": {"properties": {"kind": {"const": "reuse"}}},
         "then": {"required": ["strategy"]},
-        "else": {"required": ["searches"]}
+        "else": {"required": ["doneWhen"]}
       }
     },
-    "openQuestions": {"type": "array", "maxItems": 0, "description": "Must be empty: ask the user before you create the strategy."}
+    "questions": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ask", "default"],
+        "properties": {
+          "ask": {"type": "string", "minLength": 5, "maxLength": 300},
+          "default": {"type": "string", "maxLength": 300}
+        }
+      }
+    }
   }
 }
 ```

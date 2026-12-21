@@ -51,6 +51,9 @@ private test (Only me, «Только я») and, once that test passed, post for
 requeue, resume and restart their batches and move them onto a fixed release (`goals/run-at-scale` step 7); act on their phones (`devices/control-the-phone`); like, comment, follow
 and scroll on their own accounts when their strategy does that; read the login code from a mailbox already connected
 in Titan (`recipes/tiktok-login`). A tool marked destructive is no reason to ask.
+Titan holds these too: an archive, publish, unpublish, share, unshare or mailbox consent first answers
+`confirmation_required` with the list it would touch. Show the user that list in plain words, ask, and send the same
+call again with its `confirmCode` only after they say yes; never send the code on your own.
 Ask first, in one plain sentence, and wait for yes only for: deleting or archiving anything of theirs; sharing,
 publishing or revoking a strategy; money or their plan; a choice that changes the outcome and that you cannot find
 out yourself. Interrupting running work — a run in progress, a batch with items running, a PC fix that restarts the
