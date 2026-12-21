@@ -20,7 +20,8 @@ unique part goes last.
 3. After they answer (or say "use defaults"), put the answers into the plan, check it again, and send the same `plan`
    with its `planCode` to `create_strategy`. A save that adds, removes or moves steps also needs `plan` and `planCode`.
    The steps must follow the parts one to one, in order; a reuse part is a call of that strategy; the inputs are the
-   plan's inputs.
+   plan's inputs. An AI step built for a new part carries that part's `doneWhen` word for word as its own `doneWhen`;
+   change the plan (and check it again) rather than the step when the wording must change.
 
 ```json
 {
