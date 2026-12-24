@@ -1,12 +1,14 @@
 # titan-ai-docs
 
-Instructions for an AI assistant (Claude, Codex, or any other) that helps a user operate the Titan platform.
-These files are written for the AI, not for people. Русская версия: `README.ru.md`.
+The guide that Titan gives to a user's own AI (Claude Code, Codex or any other AI that can add an MCP server).
+По-русски: `README.ru.md`.
 
-- Titan web app: https://app.titan.red
-- Titan MCP server (what the AI connects to): https://backend-production-585b.up.railway.app/mcp
-- Start: `SETUP.md` (по-русски: `SETUP.ru.md`). Versions these docs match: `VERSION`.
-- The assistant answers in the user's language (English or Russian) and names buttons as the user's app shows them.
+**You do not need to download anything.** Your AI reads the newest guide from Titan itself. To connect it:
 
-Generated parts are refreshed automatically after each reviewed Titan release. Download the latest zip from
-https://github.com/FlutterFastCom/titan-ai-docs/releases
+1. Open https://app.titan.red → **Settings → MCP API keys** → **Create key**.
+2. Press **Copy prompt** and send the prompt to Claude Code or Codex.
+
+Full steps: `SETUP.md`.
+
+For contributors: `records/` is the live guide, published to Titan after review. `docs/`, `START-HERE.md`, `CLAUDE.md`
+and the zips on the releases page are an old frozen copy; do not use them to set up an AI.

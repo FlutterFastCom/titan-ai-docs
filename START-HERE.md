@@ -85,10 +85,10 @@ A page named like `devices/phone-locked` is the file `docs/devices/phone-locked.
 | what a word means | `docs/explain/concepts.md` |
 | exact tool inputs (for you only) | `docs/reference/index.md` |
 
-## When these docs may be out of date
-`VERSION` names the Titan versions these docs match. If a tool named here does not exist, or a refusal is not in
-`docs/reference/error-codes.md`, tell the user once: "My Titan guide may be out of date — download the latest from
-github.com/FlutterFastCom/titan-ai-docs/releases." Then continue as well as you can.
+## This folder is an old copy
+The current guide is in Titan itself. If you have the Titan tools, call `load_titan_assistant`, then `read_titan_guide`,
+and follow what they say instead of the files here. If you do not have them, tell the user once: "Open Titan → Settings
+→ MCP API keys → Create key, press Copy prompt and send it to me." Never ask the user to download a zip.
 
 ## Rate limits
 If a tool answers `mcp_rate_limited`, call `wait_seconds` for the time it says (one call waits at most 30 seconds — split a longer wait), then continue. Do not tell the user
