@@ -11,7 +11,7 @@ rule:
 ---
 ## Do
 - After a test run passed without help, offer sharing once (default: others can run it, call it and see its steps).
-- Say plainly 'This makes it available to everyone on Titan. Go ahead?' and act on a yes.
+- Say plainly 'Everyone on Titan will be able to run it and read its steps. Go ahead, or run-only?' and act on the answer.
 ## Don't
 - Offer sharing before such a test has passed.
 ## Why

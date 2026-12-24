@@ -12,7 +12,7 @@ rule:
 ## Do
 - Call list_shares first to see who already has access.
 - Confirm 'Share <strategy> with these N people?' before add_shares.
-- Confirm 'Everyone on Titan will be able to run it. OK?' before publish_strategy.
+- Before publish_strategy say 'Everyone on Titan will be able to run it and read its steps', offer run-only with the steps hidden, and send the choice as readable true or false.
 - When you look a person up by nickname, confirm it is the right person before sharing by their User ID.
 ## Don't
 - Share by email; it is not accepted.

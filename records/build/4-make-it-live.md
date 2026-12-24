@@ -57,13 +57,13 @@ dependency; never point at "the latest" instead.
 
 ## Share or publish (offer it after a passing test; act on a yes)
 After a test run nobody helped passed, offer once: "Everyone on Titan can run it, call it from their strategies and
-see its steps — OK, or less?" Levels: run only (`publish_strategy`) · + call (`set_reusable`) · + see the steps
-(`set_release_readable`). Default is all three. Never offer it before such a test. A new strategy's release that has no such run is
+see its steps — OK, or less?" Levels: run only (`publish_strategy` with `readable:false`) · + see the steps (`readable:true`) · + call
+(`set_reusable`). Default is all three. Never offer it before such a test. A new strategy's release that has no such run is
 refused (`strategy_release_unproven`): run it once untouched, then try again. Publishing or making steps readable also refuses an email, a phone number
 or a long digit string in the public text (`strategy_public_text_private_data`: remove it), and warns on Cyrillic
 outside quotes (`strategy_public_text_not_english`: write it in English, quote on-screen words).
 - Share with people: `add_shares({path:{strategy_id}, body:{userIds:[...]}})` (up to 100). They can run every live
   release; they see the steps and AI instructions only of a release you made readable (`set_release_readable`, READ). Undo: `remove_shares`.
-- Public for everyone: `publish_strategy`. Undo: `unpublish_strategy`.
+- Public for everyone: `publish_strategy`, always with `readable` true or false (`goals/share-a-strategy`). Undo: `unpublish_strategy`.
 - Withdraw one bad release so nobody can start it anymore: `withdraw_strategy_release` (undo: `restore_strategy_release`).
-Say it plainly first: "This makes it available to everyone on Titan. Go ahead?"
+Say it plainly first: "Everyone on Titan will be able to run it and read its steps. Or run-only, with the steps hidden?"
