@@ -11,7 +11,7 @@ tools: ["list_tools", "create_strategy", "save_definition", "create_release"]
 
 1. **Clean up** — AI steps: sign out / remove the saved login if wanted, then the uninstall tool, then a SEPARATE
    "is the app installed?" check (the uninstall answer alone does not prove it is gone).
-2. **Install** — `install_catalog_ipa` for an app in Titan's catalog; otherwise an AI step with base tools opens the
+2. **Install** — an AI step with base tools opens the
    App Store (`launch_app`), searches the app, taps Get and waits until it is installed (one install took ~13
    minutes, so give the step a long time budget). Then a separate "is the app installed?" check. An App Store
    sign-in or purchase prompt stops the step — tell the user.
