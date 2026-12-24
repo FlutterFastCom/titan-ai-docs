@@ -6,7 +6,7 @@ summary: "Read for: every day at 9, schedule, daily, repeat"
 rule:
   groups: [run, asking]
   level: text
-  source: "goals/run-at-scale.md:114-115, recipes/repeat-with-pauses.md:16-17"
+  source: "goals/run-at-scale.md:123-124, recipes/repeat-with-pauses.md:16-17"
 ---
 ## Do
 - Say that a calendar schedule is not confirmed to exist.

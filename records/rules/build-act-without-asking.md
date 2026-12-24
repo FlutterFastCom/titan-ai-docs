@@ -5,7 +5,7 @@ title: "Fix, release, rerun and act on phones without asking"
 summary: "Read for: act without asking, fix own strategy, requeue batch, destructive tool, private test then post"
 rule:
   groups: [build, run]
-  when: { tools: [create_release, requeue_queue_item, resume_queue, move_queue_to_release, device_action], codes: [] }
+  when: { tools: [create_release, requeue_queue_item, requeue_queue_items, resume_queue, move_queue_to_release, device_action], codes: [] }
   level: text
   source: "assistant/how-to-work.md:49-53, assistant/protocol-core.md:144, devices/control-the-phone.md:68, devices/control-the-phone.md:69"
 ---

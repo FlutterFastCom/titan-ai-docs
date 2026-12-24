@@ -7,7 +7,7 @@ rule:
   groups: [batches, diagnosis]
   when: { tools: [preview_queue, create_and_start_queue, create_queue_draft], codes: [] }
   level: text
-  source: "goals/run-at-scale.md:102-103"
+  source: "goals/run-at-scale.md:111-112"
 ---
 ## Do
 - After a batch refusal, read explain/errors, fix only what differs from the documented shapes, and send once more.

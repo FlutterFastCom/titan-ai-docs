@@ -6,7 +6,7 @@ summary: "Read for: many accounts one phone, switch account, rotation"
 rule:
   groups: [accounts, batches]
   level: text
-  source: "goals/run-at-scale.md:116, recipes/many-accounts.md:12-16"
+  source: "goals/run-at-scale.md:125, recipes/many-accounts.md:12-16"
 ---
 ## Do
 - Give each run a login step when several accounts share one phone, and clean up after it.

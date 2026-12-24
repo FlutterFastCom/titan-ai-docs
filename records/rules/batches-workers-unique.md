@@ -7,7 +7,7 @@ rule:
   groups: [batches, devices]
   when: { tools: [preview_queue, create_and_start_queue], codes: [] }
   level: refuse
-  source: "goals/run-at-scale.md:85"
+  source: "goals/run-at-scale.md:94"
 ---
 ## Do
 - List each phone once in workerDeviceRowIds.

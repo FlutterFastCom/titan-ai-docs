@@ -7,7 +7,7 @@ rule:
   groups: [batches, accounts]
   when: { tools: [get_release_run_inputs, get_release_input_options, preview_queue, create_and_start_queue], codes: [] }
   level: text
-  source: "goals/run-at-scale.md:61-65, recipes/many-accounts.md:12, tools/queues.md:14, tools/run-requirements.md:12"
+  source: "goals/run-at-scale.md:70-74, recipes/many-accounts.md:12, tools/queues.md:14, tools/run-requirements.md:12"
 ---
 ## Do
 - Send accounts, posts, descriptions and Wi-Fi as kind resource, with typeId and schemaVersion from get_release_run_inputs.

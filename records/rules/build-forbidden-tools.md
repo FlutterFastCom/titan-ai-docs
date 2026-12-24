@@ -15,6 +15,6 @@ rule:
 - To go back use `tap_by_pct` on the visible back or close button, or `swipe_by_pct` from the left edge.
 ## Don't
 - Use install_app, connect_vpn, share_photos, share_photos_to_tiktok, cycle_airplane_mode, dismiss_alert, clear_field, raw_* or reset_network_settings in a new strategy.
-- Use tap, fill, swipe, press_back, list_elements, analyze_screen, search_with_spotlight or select_newest_photos in any strategy, although list_tools shows them.
+- Use tap, fill, swipe, press_back, list_elements, analyze_screen, search_with_spotlight or select_newest_photos in any strategy, also when an older tool set still holds them.
 ## Why
 - The first group is outside Titan's base tool table for new strategies; the second is never given to the AI on the phone, so its calls are refused.

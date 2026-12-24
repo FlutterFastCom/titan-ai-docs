@@ -3,7 +3,7 @@ id: goals/run-at-scale
 kind: workflow
 title: "Run on many phones / for many accounts / repeatedly"
 summary: "Read for: many phones, all accounts, batch, repeat, schedule, every day, queue, run for each account"
-tools: ["preview_queue", "create_and_start_queue", "create_queue_draft", "finalize_queue_draft", "start_queue", "list_queues", "list_queue_items", "list_queue_workers", "pause_queue_worker", "requeue_queue_item", "resume_queue", "soft_pause_queue", "stop_queue", "move_queue_to_release"]
+tools: ["preview_queue", "create_and_start_queue", "create_queue_draft", "finalize_queue_draft", "start_queue", "list_queues", "get_queue_summary", "list_queue_items", "get_queue_item", "list_queue_item_steps", "list_queue_item_inputs", "list_queue_workers", "pause_queue_worker", "requeue_queue_item", "requeue_queue_items", "resume_queue", "soft_pause_queue", "stop_queue", "move_queue_to_release"]
 links: ["build/3-steps", "build/7-improve-it", "explain/codes-batch-drafts", "explain/codes-batch-live", "explain/errors", "goals/fix-a-failed-run", "goals/run-a-strategy"]
 ---
 # Run on many phones / for many accounts / repeatedly
@@ -27,9 +27,18 @@ links: ["build/3-steps", "build/7-improve-it", "explain/codes-batch-drafts", "ex
    account — starting now."
 4. `create_and_start_queue` with the same body plus `expectedItemCount` — this STARTS it. Want to prepare without
    starting? `create_queue_draft` → … → `finalize_queue_draft` → `start_queue` later.
-5. Watch: `list_queues`, `list_queue_items`, `list_queue_workers`; report progress every few minutes, not every poll.
-6. Run failed items again (`requeue_queue_item`) without asking, once you checked that a failed posting item did not
-   already post (a requeue reruns the batch's own release):
+5. Watch: `get_queue_summary` gives the whole batch in numbers (items by status, average time of a passed one); never
+   page the item list to count. Phones: `list_queue_workers`. Report progress every few minutes, not every poll.
+   One item: `get_queue_item` (its phone and every attempt, with result, reason and run ID), `list_queue_item_steps`
+   (how far it got; a step in state `unknown`, or `stepHistory` "none", means nobody knows: never say "not started"),
+   `list_queue_item_inputs` (what it was given; "hidden" is a typed value Titan does not show, not a missing one).
+6. Run failed items again without asking, once you checked that a failed posting item did not already post (a requeue
+   reruns the batch's own release). Failed ones first: `list_queue_items` with `view:"full"` and `sort:"attention"`
+   (any `sort` needs `view:"full"`). Check EACH posting item by itself, also when you put back many: its attempts in
+   `get_queue_item`, then the steps of that run. Cannot tell for one: leave it out and tell the user which one.
+   One item: `requeue_queue_item`. Several: `requeue_queue_items` (up to 100), for each its `itemId`, `claimGeneration`
+   as `expectedClaimGeneration` and `scheduleVersion` as `expectedScheduleVersion` (`null` stays `null`). It answers
+   one result per item: read them all; sending the same request again is safe. What happens next:
    - batch still running (`active`): it stays active and the item runs again soon, by itself;
    - batch finished (`completed`): it becomes `waiting` with all its phones free and does NOT start by itself —
      `resume_queue` starts it again (no question either);

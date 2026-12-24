@@ -7,7 +7,7 @@ rule:
   groups: [build, diagnosis]
   when: { tools: [clone_strategy_release, suggest_strategy_fix, list_releases], codes: [] }
   level: text
-  source: "goals/fix-a-failed-run.md:33-37, goals/run-at-scale.md:42"
+  source: "goals/fix-a-failed-run.md:33-37, goals/run-at-scale.md:51"
 ---
 ## Do
 - When the release is readable (isReadable in list_releases), copy it with clone_strategy_release, fix the copy and run it, without asking.

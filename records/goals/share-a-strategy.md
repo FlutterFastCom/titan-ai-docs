@@ -38,6 +38,11 @@ Stop sharing: `remove_shares` (on a public strategy it removes only that named s
    a new question. Say it and wait for a yes again.
 5. Say what is true now: "Public. Others can run it and read its steps", or "Public, steps hidden".
 
+The user can also do it in the app: **Strategies** → the **⋯** menu of their strategy → **Publish** (**Опубликовать**).
+The box **Let others read the steps** (**Разрешить читать шаги**) is ticked; unticked = run-only. Possible secrets in
+the steps are listed there and need **Publish them anyway** (**Всё равно открыть**). For a run-only strategy other
+people see its name, owner and description, and "The author hid the steps".
+
 Undo: `unpublish_strategy`. Already public: to change only whether others read the steps, send `publish_strategy` with
 the other choice.
 

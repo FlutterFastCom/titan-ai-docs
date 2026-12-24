@@ -7,7 +7,7 @@ rule:
   groups: [batches]
   when: { tools: [get_release_run_inputs, preview_queue, create_and_start_queue, create_queue_draft, create_run, play_run], codes: [run_queue_invalid_request, run_queue_draft_invalid_request] }
   level: refuse
-  source: "tools/recovery.md:15, goals/run-at-scale.md:49-51, goals/run-at-scale.md:53-57, goals/run-at-scale.md:112-113, explain/codes-batch-live.md:18, explain/codes-batch-drafts.md:17"
+  source: "tools/recovery.md:15, goals/run-at-scale.md:58-60, goals/run-at-scale.md:62-66, goals/run-at-scale.md:121-122, explain/codes-batch-live.md:18, explain/codes-batch-drafts.md:17"
 ---
 ## Do
 - Use exactly one whole-strategy input marked canBeDriver (direct) or canBeDraftDriver (draft) as the driver.

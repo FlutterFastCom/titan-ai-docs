@@ -6,7 +6,7 @@ summary: "Read for: pause between runs, stop on failure, batch limits, phone lim
 rule:
   groups: [batches, asking]
   level: text
-  source: "goals/run-at-scale.md:108-111"
+  source: "goals/run-at-scale.md:117-120"
 ---
 ## Do
 - Before starting, say that a batch has no pause between runs and no stop after the first failure.

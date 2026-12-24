@@ -7,7 +7,7 @@ rule:
   groups: [batches]
   when: { tools: [create_queue_draft, create_and_start_queue], codes: [] }
   level: text
-  source: "goals/run-at-scale.md:98-100"
+  source: "goals/run-at-scale.md:107-109"
 ---
 ## Do
 - Give a draft driver.selector, copied only from queueArgument.selector.

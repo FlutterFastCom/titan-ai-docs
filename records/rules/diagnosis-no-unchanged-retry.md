@@ -5,7 +5,7 @@ title: "Never rerun a failed run unchanged more than once"
 summary: "Read for: retry run, run it again, posting step repeat, requeue"
 rule:
   groups: [diagnosis, posting]
-  when: { tools: [create_run, requeue_queue_item, wait_for_run], codes: [] }
+  when: { tools: [create_run, requeue_queue_item, requeue_queue_items, wait_for_run], codes: [] }
   level: text
   source: "goals/fix-a-failed-run.md:49-51"
 ---

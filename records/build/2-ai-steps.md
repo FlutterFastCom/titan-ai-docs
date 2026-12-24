@@ -41,8 +41,8 @@ it is built from a proven base strategy. Tools a new strategy may use (Titan's o
 - **Never in a new strategy:** `install_app`, `connect_vpn`, `share_photos`, `share_photos_to_tiktok`, `cycle_airplane_mode`,
   `dismiss_alert`, `clear_field`, the `raw_*` tools, `reset_network_settings`.
 - **Dead names:** `tap`, `fill`, `swipe`, `press_back`, `list_elements`, `analyze_screen`, `search_with_spotlight`,
-  `select_newest_photos`. `list_tools` still shows them, but the AI on the phone never gets them: a call is refused
-  (`tool_not_enabled`). Do not put them in a tool set or in a text, and take them out when you change an old strategy.
+  `select_newest_photos`. `list_tools` leaves them out; older tool sets still hold them, but the AI on the phone never
+  gets them: a call is refused (`tool_not_enabled`). Do not put them in a tool set or in a text, and take them out when you change an old strategy.
   Going back is `tap_by_pct` on the visible back or close button, or `swipe_by_pct` from the left edge to the middle.
 - **Deprecated, do not use:** `select_newest_photos_fast`, `analyze_picker_grid`, `tap_picker_circles`. They choose media
   inside TikTok's own gallery. Load the post's media with `mediaPack`, select it in the iPhone's Photos app and hand it
