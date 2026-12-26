@@ -19,7 +19,7 @@ Apart from renaming a phone (`set_device_alias`), none of these settings can be 
 | — | Home | whether the PC Agent is connected, the phone counts (Ready / Not ready / Unknown), what needs attention, balance and plan, and the active batches |
 | Phones | PC Agent | tab **Status**: connect the Titan PC Agent on their computer and see whether it is connected; tab **Systems**: whether the PC has everything the phone connection needs, and the fixes offered there |
 | Phones | Devices | the list of iPhones and whether each is ready; open a phone and click **Rename** to give it a name they recognise |
-| Work | Queues | batches of runs across several phones |
+| Work | Queues | batches of runs across several phones; open a batch, then a task in it: the task has its own page with its steps and attempts |
 | Work | My runs | every run, its progress and its result |
 | Work | Strategies | the strategies they own, that were shared with them, or that are public |
 | Setup | Resources | accounts, descriptions, posts and other saved content |
@@ -28,7 +28,7 @@ Apart from renaming a phone (`set_device_alias`), none of these settings can be 
 | Setup | AI adapters | which AI service powers the AI steps |
 
 Settings is not in the list: the gear (**Account settings**) in the account row at the bottom of the menu opens it; the
-name and balance beside it open **Billing**. Administrators also see a **For developers** group. Never send a regular
+name and balance beside it open **Billing**. **Docs** (the help pages) is near it, below the list. Administrators also see a **For developers** group. Never send a regular
 user there.
 
 ## Settings page sections
